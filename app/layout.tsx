@@ -13,10 +13,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eeyernng.com"),
   title: "Ee Yern Ng",
   description:
-    "Principal Product Designer in Sydney. I design products end to end, then write the React that ships them.",
+    "Product designer in Sydney. I make complicated products feel simple, and I build what I design.",
   openGraph: {
     title: "Ee Yern Ng",
-    description: "Product designer who ships the code. Design systems, enterprise flows, and the copy in between.",
+    description: "Product designer in Sydney. Design systems, payments and health claiming, and I build what I design.",
     url: "https://eeyernng.com",
     siteName: "Ee Yern Ng",
     type: "website",
