@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { cardArt, type Frame } from "@/content/card-art";
 
-// Plays once when the card scrolls into view; hovering the card replays it.
+// Plays once when the card scrolls into view. Hover is handled in CSS as a gentle wave.
 function usePlay<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
@@ -15,17 +15,7 @@ function usePlay<T extends HTMLElement>() {
       }
     }, { threshold: 0.35 });
     io.observe(el);
-    const card = el.closest(".card");
-    const replay = () => {
-      el.classList.remove("play");
-      void el.offsetWidth;
-      el.classList.add("play");
-    };
-    card?.addEventListener("mouseenter", replay);
-    return () => {
-      io.disconnect();
-      card?.removeEventListener("mouseenter", replay);
-    };
+    return () => io.disconnect();
   }, []);
   return ref;
 }
