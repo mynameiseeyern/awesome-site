@@ -159,7 +159,7 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "shots",
         dir: "/work/dibby/screens",
-        ratio: "400/867",
+        ratio: "390/844",
         items: [["hello.webp", "Hello"], ["what.webp", "What"], ["when.webp", "When"], ["name.webp", "Your name"]],
         alt: "Four iOS screens: Dibby says hello, what are we doing with Dumplings in Haymarket typed in, when are we going with Friday 4 December at 8pm picked, and last thing, what's your name",
         caption: "Hello, what, when and your name. Where sits between when and name: a spot you know, a vote, or three spots from Dibby",
@@ -178,7 +178,7 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "shots",
         dir: "/work/dibby/screens",
-        ratio: "440/954",
+        ratio: "390/844",
         items: [["its-on.webp", "It's on"], ["guest.webp", "The guest"], ["vote.webp", "The vote"]],
         alt: "Three iOS screens: It's on, with a share to the group chat button; a guest landing on the plan with You coming and I'm in; and the crew vote with Din Tai Fung in front on three votes",
         caption: "It's on, the guest's first view, and the vote. The guest never sees a sign-up screen",
