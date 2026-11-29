@@ -555,3 +555,13 @@ a.card{color:inherit}
   .dl-loop li::after{display:none}
   .dl-tier.dl-four{grid-template-columns:1fr 1fr}
 }
+
+/* Case study pages: the top bar and footer line up with the reading column and label, and body text is one size */
+.col.wide,.cs .foot{width:min(100% - 40px,1100px)}
+@media (max-width:1099px){.col.wide,.cs .foot{width:min(100% - 40px,760px)}}
+.cs article>p,.cs article>ul.ticks,.cs article>ol{max-width:62ch}
+.cs article>ul.ticks li,.cs article>ol{font-size:16.5px;line-height:1.65;color:var(--ink-2)}
+.cs article>ul.ticks{gap:6px}
+.cs article>ul.ticks .chk{margin-top:5px}
+.cs .decision dd{font-size:15.5px;color:var(--ink-2)}
+.cs .decision dd.chose{color:var(--ink)}

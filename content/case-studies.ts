@@ -372,10 +372,9 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Have a play" },
       {
         type: "p",
-        text: "Picasso can be re-themed five ways: colour, corner roundness, spacing, main font and code font. Below is a small piece of a real Clarion screen. Switch to dark mode, change the roundness or spacing, and watch everything follow. None of the parts know their own colours.",
+        text: "Picasso can be re-themed five ways: colour, corner roundness, spacing, main font and code font. Below is a small piece of a real Clarion screen. Switch to dark mode, change the roundness or spacing, and watch everything follow. None of the parts know their own colours. Click any colour to copy it.",
       },
       { type: "picasso" },
-      { type: "note", text: "click a colour to copy it" },
       { type: "h2", text: "A new brand is a few choices, not a copy" },
       {
         type: "p",
@@ -391,9 +390,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Colour was the hard part. Some colours are too light for white text on a button. The easy fix is dark text instead, but then buttons look different in every brand. So Picasso darkens the colour just enough for white text to pass the accessibility standard. Between brands, only the hue changes.",
+        text: "Colour was the hard part. Some colours are too light for white text on a button. The easy fix is dark text instead, but then buttons look different in every brand. So Picasso darkens the colour just enough for white text to pass the accessibility standard. Between brands, only the hue changes. And a red brand doesn't change what red means: errors stay red everywhere.",
       },
-      { type: "note", text: "a red brand doesn't make errors green" },
       { type: "h2", text: "Rules an AI can read" },
       {
         type: "p",
@@ -548,7 +546,6 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "When the connection drops, the last readings stay on screen with the time they were taken. So the agent never stares at a blank panel. Or worse, an old green tick.",
       },
-      { type: "note", text: "the green tick has to be earned" },
       {
         type: "p",
         text: "To show it to stakeholders and customers, I built a clickable demo. It's a pretend agent's desktop in the middle of a video call. Open Clarion from the tray, switch agents and problems, and see exactly what each person would see.",
@@ -694,7 +691,6 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "So we did two things. We designed everything once for a pretend bank called Gecko Bank. Then we built a way to swap the whole thing into any real bank's brand.",
       },
-      { type: "note", text: "the yellow bank, the blue bank, the red bank" },
       { type: "p", text: "The four problems we were solving:" },
       {
         type: "list",
@@ -744,7 +740,6 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Each bank has its own Figma file built from the same library, with its colours and logos swapped in. When Westpac's health claiming app needed things payments didn't, like showing which patients are on a claim, it got its own health library beside Chameleon instead of a copy of it.",
       },
-      { type: "note", text: "design in Gecko, ship in every bank's colours" },
       { type: "h2", text: "What changed" },
       {
         type: "p",
@@ -834,12 +829,8 @@ export const caseStudies: CaseStudy[] = [
         text: "The GP worried about anything that broke the practice's routine. The patient hated waiting and confusing bills. And HICAPS's weak spots were a complicated screen, poor links to other software and slow processing.",
       },
       {
-        type: "note",
-        text: "the patient only cares about getting their claim, then getting out",
-      },
-      {
         type: "p",
-        text: "That line, from our requirements, became the test for every screen. Fewer taps for staff, because every tap is time the patient spends waiting.",
+        text: "One line in our requirements summed it up: the patient only cares about getting their claim, then getting out. That became the test for every screen. Fewer taps for staff, because every tap is time the patient spends waiting.",
       },
       { type: "h2", text: "Call 1: claim and pay in one go" },
       {
@@ -991,7 +982,6 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "That shapes everything. The person using it is usually serving someone, so every extra tap or confusing word costs time at the counter. Screens are fixed sizes. Buttons need to be bigger than usual for quick fingers. And no screen can include a bank's colour or logo directly, because the same app ships to every bank.",
       },
-      { type: "note", text: "a queue at the counter is the real constraint" },
       {
         type: "figure",
         src: "/work/merchant-app/home-keypad.webp",
@@ -1138,9 +1128,8 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "A two-day prototype that won a client" },
       {
         type: "p",
-        text: "Boutique fitness studios, many using a competitor called Mindbody, wanted bookings and payments on their own websites. I made a clickable version of that in two days, so sales could show it before it was built.",
+        text: "Boutique fitness studios, many using a competitor called Mindbody, wanted bookings and payments on their own websites. I made a clickable version of that in two days, so sales could show it before it was built. It helped win a client with four sites.",
       },
-      { type: "note", text: "built in 2 days, closed a 4-site client" },
       {
         type: "figure",
         src: "https://framerusercontent.com/images/vHmKGmqeQH8B40aLdp81cQ9PpU.png",

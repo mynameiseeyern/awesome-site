@@ -144,7 +144,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <Nav />
+      <Nav wide />
       <main id="top" className="cs">
         <div className="cs-layout">
         <article>
@@ -188,7 +188,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <Link key={o.slug} href={`/work/${o.slug}`}>
                 <span>Next case study</span>
                 <b>
-                  {o.title}, {o.subtitle.toLowerCase()}
+                  {o.title}, {o.subtitle.charAt(0).toLowerCase() + o.subtitle.slice(1)}
                 </b>
               </Link>
             ))}
