@@ -59,9 +59,9 @@ export const caseStudies: CaseStudy[] = [
     role: "Founder, designer and engineer",
     cover: {
       src: "/work/dibby/cover.webp",
-      width: 1600,
-      height: 1000,
-      alt: "Three screens from the Dibby iPhone app: the welcome screen with Dibby waving, the where are we going step, and friends voting on three dumpling spots",
+      width: 3200,
+      height: 2000,
+      alt: "A group chat where someone says we should catch up soon, everyone is keen, then nothing for three weeks. An arrow leads to the Dibby app, where ten people are in and voting on three dumpling spots, with Dibby waving beside it",
     },
     summary:
       "Every group chat has a \"we should catch up\" that never happens. Nobody wants to be the one who picks a day, chases replies and books the table. Dibby does that job. Make a plan, drop one link in the chat, and your mates vote and say they're in, with no app and no account. I built it on my own in under two months: the idea, the design, the code, the brand and the launch.",
