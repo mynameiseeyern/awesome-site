@@ -4,6 +4,7 @@ import { CasePoster } from "@/components/CardArt";
 import { ChapterSpy } from "@/components/ChapterSpy";
 import { cardArt } from "@/content/card-art";
 import { notFound } from "next/navigation";
+import { CaseNav } from "@/components/CaseNav";
 import type { Metadata } from "next";
 import { caseStudies, getCaseStudy, type Block } from "@/content/case-studies";
 import { Nav } from "@/components/Nav";
@@ -173,7 +174,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const cs = getCaseStudy(slug);
   if (!cs) notFound();
-  const others = caseStudies.filter((c) => c.slug !== cs.slug);
 
   return (
     <>
@@ -229,16 +229,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {cs.body.map((b, i) => (
             <Render key={i} b={b} />
           ))}
-          <nav className="next" aria-label="More case studies">
-            {others.map((o) => (
-              <Link key={o.slug} href={`/work/${o.slug}`}>
-                <span>Next case study</span>
-                <b>
-                  {o.title}, {o.subtitle.charAt(0).toLowerCase() + o.subtitle.slice(1)}
-                </b>
-              </Link>
-            ))}
-          </nav>
+          <CaseNav slug={cs.slug} />
         </article>
         <aside className="bag-side" aria-label="Project label, floating">
           <Label cs={cs} />
