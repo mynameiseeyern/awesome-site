@@ -16,6 +16,7 @@ export type Block =
   | { type: "code"; text: string; caption?: string } // monospace block
   | { type: "links"; items: { label: string; href: string }[] } // external links, e.g. a live demo
   | { type: "screens"; text: string } // dashed slot for screens still to be added, like the peek panel's
+  | { type: "diagram"; name: "blueprint" | "mids" | "failures" | "passcodes" | "patients" } // components/HealthDiagrams.tsx
   | { type: "decision"; problem: string; chose: string; why: string; instead?: string }; // one design call, stated plainly
 
 export type CaseStudy = {
@@ -561,14 +562,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "I started with research: two personas, a GP and a patient, empathy maps for each, and journey maps for four roles. The roles were the practitioner signing up, the patient getting care and claiming, the practitioner at the counter, and Westpac running the service behind it. Then a service blueprint that follows one claim from check-in to the fund and back.",
       },
-      {
-        type: "figure",
-        src: "/work/westpac-health/service-blueprint.webp",
-        alt: "Service blueprint for a patient claiming at a GP: customer actions, frontstage, backstage and support processes, separated by the lines of interaction, visibility and internal interaction",
-        caption: "The service blueprint. One claim crosses the clinic, the terminal, Westpac, HealthPoint and the patient's fund while the patient waits",
-        width: 2000,
-        height: 1532,
-      },
+      { type: "diagram", name: "blueprint" },
       {
         type: "p",
         text: "It changed how we saw the problem. Claiming isn't a screen. It's a moment at reception with the patient watching, a queue behind them and a fund deciding in real time. The GP persona was stressed about anything that would disrupt the practice's routine; the patient hated waiting for admin and unclear bills. The incumbent's weak points were a complex interface, limited integration and slow processing.",
@@ -602,27 +596,13 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Most of the speed came from not asking. Item fees are remembered per provider, so repeat services don't need re-keying. Favourites sit above the full item list. The date of service carries over to the next item. And when staff add another family member to a claim, the patient number defaults to the next one that isn't already on it.",
       },
-      {
-        type: "figure",
-        src: "/work/westpac-health/patient-number-defaults.webp",
-        alt: "Four scenarios for adding a patient to a claim, each showing which patient number is pre-selected",
-        caption: "Patients 01 and 03 are on the claim, so adding a patient defaults to 02. The rule is the lowest number not already used",
-        width: 2000,
-        height: 1350,
-      },
+      { type: "diagram", name: "patients" },
       { type: "h2", text: "Decision 3: one terminal, many providers" },
       {
         type: "p",
         text: "A dental practice might have a dentist and a hygienist on one terminal, each with their own provider number, sometimes billing under different merchant IDs. In an external workshop with Westpac we mapped every combination of providers and merchant IDs, using a made-up Smile Dental as the example, and agreed the rules before anyone drew a screen.",
       },
-      {
-        type: "figure",
-        src: "/work/westpac-health/multi-mid-matrix.webp",
-        alt: "Workshop matrix of four set-ups: single provider with multiple merchant IDs, single provider with one merchant ID, a standalone merchant ID, and multiple providers sharing one merchant ID",
-        caption: "From the multi-merchant workshop: four ways providers and merchant IDs combine, including the extreme edge case",
-        width: 1600,
-        height: 1538,
-      },
+      { type: "diagram", name: "mids" },
       {
         type: "decision",
         problem: "Terminal settings, settlements and payments could apply to one merchant or all of them, and the wrong scope moves real money.",
@@ -633,11 +613,13 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Passcodes followed the same thinking. A practice can set one passcode for all providers, and any provider who sets their own becomes self-managed and leaves the group. We named it 'All providers' rather than 'Provider group' because that is what staff would look for. We also worked through the awkward case: a new provider added later joins as an individual, and can join the group by entering the All providers passcode.",
       },
+      { type: "diagram", name: "passcodes" },
       { type: "h2", text: "Decision 4: design for when it goes wrong" },
       {
         type: "p",
         text: "A claim depends on a terminal, a network, HealthPoint and a health fund, and any of them can fail mid-transaction with a patient standing there. I ran an error-handling workshop to sort failures by cause before designing them: a hard decline, a soft decline on some items, a technical failure that should void automatically, and a timeout that goes into an offline queue.",
       },
+      { type: "diagram", name: "failures" },
       {
         type: "figure",
         src: "/work/westpac-health/healthpoint-timeouts.webp",
@@ -645,15 +627,6 @@ export const caseStudies: CaseStudy[] = [
         caption: "When HealthPoint doesn't answer, the claim is marked Unknown rather than guessed, and staff are told what to do next",
         width: 2000,
         height: 657,
-      },
-      {
-        type: "list",
-        items: [
-          "A claim with no answer is given an 'Unknown' status, never shown as approved or declined",
-          "The store-and-forward queue became 'stored advices' in the app, a term providers already understand",
-          "Health fund claims need a printed receipt for audit, so when the printer runs out of paper staff can get the patient to sign the printed copy, or continue and print later",
-          "When a claim can't go through at all, the screen tells staff to try again or help the patient claim directly with their fund",
-        ],
       },
       { type: "h2", text: "A component library for health" },
       {
@@ -704,6 +677,12 @@ export const caseStudies: CaseStudy[] = [
     duration: "Ongoing feature work across two squads",
     squad: "Ee with two product squads and Android engineers",
     role: "Lead IC across two squads",
+    cover: {
+      src: "/work/merchant-app/cover.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Three merchant app screens: the CBA-branded home screen, a confirm tip amount prompt, and the terminal settings menu",
+    },
     summary:
       "The merchant experience app is the Android app on mx51's payment terminals: the screens a merchant uses to take payments, settle, run reports and set up the device. Every bank and acquirer on mx51 ships it in their own brand. I led merchant-facing features across two squads, including tipping, receipts and stored advice. Usage of what we shipped rose by about 60% and related support tickets fell by about 30%.",
     label: {
@@ -743,7 +722,14 @@ export const caseStudies: CaseStudy[] = [
         text: "That shapes everything. The merchant is usually mid-service with a customer waiting, so every extra tap or unclear word costs time at the counter. Screens are fixed sizes, not responsive. Touch targets need to be bigger than Material 3's minimums. And no screen can hard-code a brand colour or logo, because the same build ships to every tenant.",
       },
       { type: "note", text: "a queue at the counter is the real constraint" },
-      { type: "screens", text: "Home, keypad and transaction screens go here." },
+      {
+        type: "figure",
+        src: "/work/merchant-app/home-keypad.webp",
+        alt: "Home screen in CBA branding, the purchase keypad in mx51's Gecko brand, and payment configuration toggles for cashout, split bill, surcharges and tipping",
+        caption: "The same app in two brands: CBA's home screen, the Gecko keypad, and payment configuration",
+        width: 1600,
+        height: 860,
+      },
       { type: "h2", text: "Start where merchants call for help" },
       {
         type: "p",
@@ -754,13 +740,33 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Tipping is common in hospitality, and it happens in front of the customer. I redesigned the tipping flow and its settings, including tip limits so a merchant can protect against a mistyped tip without slowing every normal one down.",
       },
-      { type: "screens", text: "Tipping flow and tip limit settings go here." },
+      {
+        type: "decision",
+        problem: "The original label for the confirmation limit was \"exorbitant ceiling amount\". Most merchants wouldn't know what that means, or how it differs from the maximum tip.",
+        chose: "Two plainly named settings: a tip amount that asks the merchant to confirm, and a maximum that rejects.",
+        why: "A $300 tip on a $2,000 bill might be right, so it should prompt, not block. The prompt says exactly what happened: \"A tip of $300 has been entered. Verify the amount is correct to proceed.\"",
+      },
+      {
+        type: "figure",
+        src: "/work/merchant-app/tipping-limits.webp",
+        alt: "Tipping settings with a maximum tipping amount and a tip amount warning, a confirm tip amount prompt for a $300 tip, and transaction limits with a read-only section",
+        caption: "Tipping settings, the confirmation when a tip looks too high, and limits with read-only values kept separate",
+        width: 1600,
+        height: 860,
+      },
       { type: "h2", text: "Receipts and stored advice" },
       {
         type: "p",
         text: "Receipt settings were a common reason for support calls: what prints, when, and for whom. I reorganised them around what merchants actually wanted to change. Stored advice, where a terminal holds transactions while it's offline and sends them later, needed a UI that showed merchants what was waiting and what had gone through, so an offline moment didn't turn into a panic call.",
       },
-      { type: "screens", text: "Receipt settings and stored advice screens go here." },
+      {
+        type: "figure",
+        src: "/work/merchant-app/receipts.webp",
+        alt: "Terminal settings menu, receipt printing preferences, and a dialog to set a custom receipt footer",
+        caption: "Receipts moved into one place in settings: printing preferences and a custom footer",
+        width: 1600,
+        height: 860,
+      },
       { type: "h2", text: "Words as UI" },
       {
         type: "p",
