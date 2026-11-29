@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
       alt: "A group chat where someone says we should catch up soon, everyone is keen, then nothing for three weeks. An arrow leads to the Dibby app, where ten people are in and voting on three dumpling spots, with Dibby waving beside it",
     },
     summary:
-      "Every group chat has a \"we should catch up\" that never happens. Nobody wants to be the one who picks a day, chases replies and books the table. Dibby does that job. Make a plan, drop one link in the chat, and your mates vote and say they're in, with no app and no account. I built it on my own in under two months: the idea, the design, the code, the brand and the launch.",
+      "Every group chat has a \"we should catch up\" that never happens, because nobody wants to be the one who picks a day, chases everyone and books the table. Dibby does that bit for you. You make a plan, drop one link in the chat, and your mates vote and say they're in without downloading anything or signing up. I built it on my own in under two months, from the idea through to the code, the brand and the launch.",
     label: {
       origin: "A short trip to Melbourne. Dibby was born a week later",
       producer: "Ee, on my own",
@@ -83,7 +83,7 @@ export const caseStudies: CaseStudy[] = [
     recipe: [
       { k: "Dose", v: "One link, one plan, one crew. Everything else waits until a plan needs it" },
       { k: "Grind", v: "Two people to design for: whoever's organising, and everyone else" },
-      { k: "Temperature", v: "Sounds like a group chat, not a bank" },
+      { k: "Temperature", v: "Written the way my friends actually talk" },
       { k: "Time", v: "Hackathon in October 2026, website beta the same month, iPhone beta in late November" },
       { k: "Yield", v: "A website, an app for iPhone and Android, a mascot and a launch film" },
     ],
@@ -91,8 +91,8 @@ export const caseStudies: CaseStudy[] = [
       "Live at dibby.social, with the iPhone app in beta testing",
       "164 updates shipped since late October, with a short email to testers every fortnight",
       "Your mates go from a link to \"I'm in\" with just their name",
-      "The website and the app always match, because one file holds every colour and font and checks they're readable",
-      "Dibby the character has 16 poses, and each one has a job: loading, empty screens, errors",
+      "The website and the app take their colours and fonts from one file, so they don't drift apart",
+      "Dibby, the character, has 16 poses, and each one is used somewhere specific, like loading or an empty screen",
     ],
     body: [
       { type: "h2", text: "The 60-second version" },
@@ -100,102 +100,102 @@ export const caseStudies: CaseStudy[] = [
         type: "video",
         src: "https://www.youtube-nocookie.com/embed/g_aLxWdFYg8?rel=0",
         title: "Dibby launch film",
-        caption: "The launch film, made with Runway. The last line is the whole product in four words",
+        caption: "The launch film, which I made with Runway. Stick around for the last line",
       },
       { type: "h2", text: "Everyone's keen. Nobody locks it in" },
       {
         type: "p",
-        text: "Making plans with friends isn't hard because of the restaurant. It's hard because of the group chat.",
+        text: "Picking a restaurant is the easy part of making plans with friends. Getting a group chat to commit to a day is where it falls apart.",
       },
       {
         type: "p",
-        text: "Someone says \"we should catch up\". Six thumbs up. Then nothing. Picking a day, chasing replies and booking a table is a job, and it's nobody's job. Polls get buried under memes, and nobody downloads an app for one dinner.",
+        text: "Someone says \"we should catch up\", six people react with a thumbs up, and then nothing happens. Someone has to pick a day, chase replies and book the table, and nobody wants that job. Polls get buried under memes, and nobody's downloading an app for one dinner.",
       },
       {
         type: "p",
-        text: "I wanted to build the thing that does that job, right inside the group chat people already have.",
+        text: "I wanted something that does that job for you, inside the group chat you're already in.",
       },
       { type: "h2", text: "Who it's for" },
       {
         type: "p",
-        text: "Uni students and Gen Z in Australia, Sydney first. So Dibby talks like them: arvo, sesh, chuck in. And it's free.",
+        text: "It's for uni students and Gen Z in Australia, starting with Sydney. Dibby talks the way they do, with words like arvo, sesh and chuck in, and it's free.",
       },
       {
         type: "p",
-        text: "There are really two people. The organiser wants it sorted without nagging. Everyone else will give the plan about ten seconds, from inside a chat. Dibby has to work for both, whether they have the app, just an email, or nothing at all.",
+        text: "I designed for two people. The organiser just wants it sorted without having to nag anyone, and everyone else will give the plan about ten seconds from inside a chat. Dibby has to work for both of them, whether they have the app, just an email, or nothing at all.",
       },
       { type: "diagram", name: "ladder" },
       { type: "h2", text: "Four calls that shaped it" },
       {
         type: "p",
-        text: "One fact drove most of Dibby: in any group, only one person chose it. Everyone else just got a link. So every call came down to the same question. Would a friend who never asked for this app still get from the link to \"I'm in\"?",
+        text: "Most of the big decisions came back to one thing: in a group, only one person actually chose Dibby. Everyone else just got sent a link. So for each call I asked whether a friend who never asked for this app would still get from the link to \"I'm in\".",
       },
       { type: "h3", text: "1. Guests need nothing" },
       {
         type: "decision",
-        problem: "The organiser is happy to download an app. Their mates aren't. If voting needs an app or an account, the plan stalls on the friend who can't be bothered, and that's the plan dying in the chat all over again.",
+        problem: "The organiser is happy to download an app, but their mates aren't. If you need an app or an account to vote, the plan stalls on whoever can't be bothered, and it dies in the chat like it always did.",
         instead: "Download the app, or make an account, before you can vote",
-        chose: "Guests need nothing. The link opens in any browser, they type a name and tap I'm in. They can vote and say they're coming without an account.",
-        why: "A plan only works if the whole group gets in, so the slowest friend sets the bar.",
-        cost: "With no accounts, Dibby can't tell that two Sams are the same Sam. Messenger and Instagram open links in their own little browser, and testers ended up on a plan twice. So the page offers to open in Safari, and the organiser can merge doubles.",
+        chose: "Guests don't need anything. The link opens in any browser, they type their name and tap I'm in, and they can vote without an account.",
+        why: "A plan only works if the whole group gets in, so I designed for the least interested friend.",
+        cost: "Without accounts, Dibby can't tell that two Sams are the same person. Testers who opened the link inside Messenger or Instagram sometimes ended up on a plan twice, so now the page offers to open in Safari, and the organiser can merge the doubles.",
       },
-      { type: "h3", text: "2. Earn every sign-up" },
+      { type: "h3", text: "2. Only ask for more when it gives more" },
       {
         type: "decision",
-        problem: "Every app wants your email on the first screen. But nobody owes Dibby anything before it's helped them.",
+        problem: "Most apps want your email on the first screen, before they've done anything for you.",
         instead: "A sign-up wall in front of everything",
-        chose: "Each step up is earned. A name gets you into the plan. An email unlocks the group chat. An account puts plans in your calendar. The app adds saved crews and notifications.",
-        why: "People hand over details once something has already worked for them, not before. Each step asks for a little more only when it gives a little more.",
-        cost: "Crews and notifications only live in the app, so plenty of guests will never see them. That's fine. They still got to the plan.",
+        chose: "Each step asks for a bit more and gives a bit more back. Your name gets you into the plan, an email unlocks the group chat, an account puts plans in your calendar, and the app adds saved crews and notifications.",
+        why: "I think people are happy to hand over details once something has already worked for them.",
+        cost: "Crews and notifications only live in the app, so a lot of guests will never see them. I'm fine with that, because they still made it to the plan.",
       },
-      { type: "h3", text: "3. A vote you can trust" },
+      { type: "h3", text: "3. A vote that actually picks something" },
       {
         type: "decision",
-        problem: "Polls in a group chat don't decide anything. Everyone ticks every option to be nice, it ends in a tie, and the plan goes back to \"whatever works for everyone\".",
+        problem: "Polls in a group chat rarely decide anything. Everyone ticks every option to be nice, it ends in a tie, and the plan goes back to \"whatever works for everyone\".",
         instead: "A plain poll where you can tick as many options as you like",
-        chose: "Everyone going gets up to three picks, but never as many as there are options, so you always have to leave something out. The top pick wins. Anyone who's in can add a place, and the organiser can switch to one vote each, or ask people to cross out the days they can't do.",
-        why: "A vote only helps if it can actually pick a winner. Making people choose is what turns \"I'm easy\" into a booking.",
-        cost: "It's more rules than a poll, and someone's second favourite will always lose.",
+        chose: "Everyone going gets up to three picks, but never as many as there are options, so you have to leave something out. The top pick wins. Anyone who's in can add a place, and the organiser can switch to one vote each, or ask people to cross out the days they can't do.",
+        why: "If a vote can't pick a winner, it's not much use. Making people choose is what gets a table booked.",
+        cost: "There are more rules than a normal poll, and someone's second favourite always loses.",
       },
       { type: "h3", text: "4. Money without the awkwardness" },
       {
         type: "decision",
-        problem: "The night ends with one person on the card and everyone owing them. Chasing mates for money is the most awkward part of any plan, and doing it in the group chat makes it worse.",
+        problem: "At the end of the night one person has paid and everyone owes them. Chasing friends for money is awkward, and it's worse in front of the whole group chat.",
         instead: "Taking payments inside the app",
-        chose: "Dibby works out who owes what and shows the PayID. You pay in your own bank app. Only you and the person who paid see your share. Everyone else sees a summary like \"4 of 6 settled\".",
-        why: "Nobody should be called out in front of the group. And an app that never touches your money is one less thing to trust.",
-        cost: "Dibby never sees the money, so it can't take a cut of it. And for groups that don't want to do the maths, there's a wheel: spin it, and the loser shouts.",
+        chose: "Dibby works out who owes what and shows the PayID, and you pay in your own banking app. Only you and the person who paid can see your share. Everyone else just sees something like \"4 of 6 settled\".",
+        why: "Nobody should get called out in front of the group. It also means Dibby never touches your money, which is one less thing to trust it with.",
+        cost: "Dibby never handles the money, so it can't take a cut. For groups that don't want to do the maths, there's a wheel you can spin to pick who shouts.",
       },
       {
         type: "p",
-        text: "Money stays out of planning too. Dibby is free, with no premium tier. If ads ever come, they'll live in Places, a separate part of Dibby for finding spots, and never in the planning flow or the vote.",
+        text: "Dibby is free, with no premium tier. If ads ever come, they'll live in Places, a separate part of Dibby for finding spots, and they'll stay out of planning and voting.",
       },
       {
         type: "p",
-        text: "One more wasn't up for debate. A plan anyone can open from a link is an open door for spam, so guests can vote but only people with an email can post in the chat. Reporting, blocking and a banned-words filter were in before the app went to Apple, not patched in after the first nasty message.",
+        text: "Safety was the one thing I never treated as optional. A plan anyone can open from a link could easily attract spam, so guests can vote, but only people who've added an email can post in the chat. Reporting, blocking and a banned-words filter were all in before I sent the app to Apple.",
       },
       { type: "h2", text: "One loop, start to finish" },
       {
         type: "p",
-        text: "I didn't plan Dibby as a list of features. I planned it as one loop. A plan gets made, shared, voted on, locked in, attended, paid for and remembered. Then the recap asks: same crew again?",
+        text: "Rather than a list of features, I planned Dibby as one loop. A plan gets made, shared, voted on, locked in, attended, paid for and remembered, and then the recap asks if you want to go again with the same crew.",
       },
       {
         type: "p",
-        text: "If a feature didn't help a plan get to the next step, it waited. That's how one person ships.",
+        text: "If a feature didn't help a plan get to the next step, it went on the later list. That list is very long, which is probably the only reason one person has managed to ship this.",
       },
       { type: "diagram", name: "loop" },
       { type: "h2", text: "Making a plan, one question at a time" },
       {
         type: "p",
-        text: "This took three goes. First it was a form. It worked, but it felt like admin.",
+        text: "This took me three goes. The first version was a form, which worked but felt like filling in paperwork.",
       },
       {
         type: "p",
-        text: "Then I made it a chat. You type \"dumplings fri arvo near Newtown\" and Dibby fills in the what, when and where. Fun, but I wasn't sure it was better. So I kept the form as the default and put the chat on its own page to compare, instead of arguing with myself.",
+        text: "Next I tried a chat. You type \"dumplings fri arvo near Newtown\" and Dibby fills in the what, when and where. It was fun, but I couldn't tell if it was actually better, so I kept the form as the default and put the chat on its own page to compare the two properly.",
       },
       {
         type: "p",
-        text: "The app now does a bit of both. One question per screen, big text, and Dibby asks each one in a different pose. You can still type the whole plan on the first screen. Times are parts of the day, like arvo or late, because plans aren't always dinner. Your name comes last, once you've already made something.",
+        text: "The app now does a bit of both. There's one question per screen in big text, and Dibby asks each one in a different pose, but you can still type the whole plan on the first screen if you'd rather. Times are parts of the day, like arvo or late, because not every plan is dinner. Your name comes last, once you've already made something.",
       },
       {
         type: "shots",
@@ -207,14 +207,14 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "decision",
-        problem: "Dibby can turn a sentence into a plan. But if it guesses Friday wrong, people turn up on the wrong night.",
-        chose: "Dibby only uses the day and time you actually typed. It never guesses. If you don't say where, it asks.",
-        why: "An assistant that's confidently wrong costs more trust than one that asks.",
+        problem: "Dibby can turn a sentence into a plan, but if it gets Friday wrong, people turn up on the wrong night.",
+        chose: "It only uses the day and time you actually typed and never fills in a guess. If you don't say where, it asks.",
+        why: "I'd rather Dibby ask a question than be confidently wrong.",
       },
       { type: "h2", text: "One link, everyone's in" },
       {
         type: "p",
-        text: "The organiser shares one link. Your mates open it and see the plan like a ticket: when, where, who's going, and \"You coming?\"",
+        text: "The organiser shares one link. When your mates open it, they see the plan laid out like a ticket, with when, where, who's going and a big \"You coming?\".",
       },
       {
         type: "p",
@@ -226,7 +226,7 @@ export const caseStudies: CaseStudy[] = [
         ratio: "390/844",
         items: [["its-on.webp", "It's on"], ["guest.webp", "The guest"], ["vote.webp", "The vote"]],
         alt: "Three iPhone screens: It's on, with a share to the group chat button; a guest landing on the plan with You coming and I'm in; and the vote with Din Tai Fung in front on three votes",
-        caption: "It's on, what your mates see first, and the vote. Nobody sees a sign-up screen",
+        caption: "The plan once it's on, what your mates see when they open the link, and the vote. There's no sign-up screen anywhere",
       },
       { type: "h2", text: "Meet Dibby" },
       {
@@ -235,19 +235,19 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The first logo, a hands-up mark, never looked right. So I redid it as Dibby waving on violet. Then I changed the face to open eyes and a small smile, because the first one read wrong.",
+        text: "The first logo, a hands-up mark, never looked right, so I redid it as Dibby waving on violet. Later I changed the face to open eyes and a small smile, because the first one looked a bit off.",
       },
       {
         type: "figure",
         src: "/work/dibby/dibby-poses.webp",
         alt: "Eight poses of Dibby, a lime 3D character, on violet: waving, on a phone, thinking, pointing, cheering, shrugging, reading a map and asleep",
-        caption: "Every pose has a job. Thinking while Dibby searches. Shrugging when it finds nothing. Map upside down on a page that doesn't exist",
+        caption: "Each pose shows up somewhere specific: thinking while Dibby searches, shrugging when it finds nothing, and holding the map upside down on a page that doesn't exist",
         width: 1540,
         height: 820,
       },
       {
         type: "p",
-        text: "Dibby isn't decoration. Thinking means it's working. Cheering means your plan's made. Movement is kept to loading and a few small moments, and if your phone is set to reduce motion, Dibby keeps still.",
+        text: "The poses tell you what's going on. Thinking means it's working, and cheering means your plan's been made. I kept movement to loading and a few small moments, and if your phone is set to reduce motion, Dibby stays still.",
       },
       { type: "h2", text: "Keeping the website and app in step" },
       {
@@ -256,17 +256,17 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Every colour and font lives in one file. A script turns it into styles for the website and the app, and checks every bit of text is readable in light and dark mode. So the two can't drift apart. Where they do the same job, the website is the reference, and I fix the app to match.",
+        text: "Every colour and font lives in one file. A script turns that into styles for both the website and the app, and checks that all the text is readable in light and dark mode, so the two can't drift apart. Where they do the same job, I treat the website as the reference and fix the app to match.",
       },
       { type: "h2", text: "How one person keeps it running" },
       {
         type: "p",
-        text: "You don't need to know this to use Dibby, but it's why one person can run it. The website and the app share the same code for the fiddly bits: splitting bills, counting votes, who can see a plan. Both talk to the same server, so a fix lands in both at once.",
+        text: "You don't need to know this to use Dibby, but it's the reason one person can run it. The website and the app share the same code for the fiddly parts, like splitting bills, counting votes and working out who can see a plan. They also talk to the same server, so when I fix something, it's fixed in both.",
       },
       { type: "diagram", name: "stack" },
       {
         type: "p",
-        text: "Privacy was built in from day one. Your location is rounded to about 100 metres, only used to find places nearby, and never saved or sent to the AI. Dibby asks before anything goes to Anthropic, the company behind the AI. And a small dashboard shows me what the AI costs per plan, so free stays affordable.",
+        text: "I built privacy in from the start. Your location is rounded to about 100 metres, only used to find places nearby, and never saved or sent to the AI. Dibby asks before anything goes to Anthropic, the company behind the AI it uses. I also have a small dashboard that shows what the AI costs per plan, so I can keep it free.",
       },
       { type: "h2", text: "Getting it out there" },
       {
@@ -284,7 +284,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Plans start in the group chat, so that's where the brand should be. Every time someone sends a Dibby sticker, the whole group sees Dibby, even if they've never heard of the app.",
+        text: "Plans start in the group chat, so I wanted Dibby to be there too. Whenever someone sends a Dibby sticker, the whole group sees it, even if they've never heard of the app.",
       },
       {
         type: "stickerchat",
@@ -304,11 +304,11 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "list",
         items: [
-          "Design for the people who didn't choose your app. In a group, that's almost everyone",
-          "Stuck between two versions? Put both live and compare. Don't argue with yourself",
-          "When you're the designer and the engineer, the hard calls are about what to leave out",
-          "A mascot only earns its place if it does a job",
-          "It isn't finished. Crews, Android and the bigger launch are still ahead",
+          "In a group app, most people didn't choose to be there. Designing for them mattered more than designing for the organiser",
+          "When I couldn't decide between two versions, putting both live and comparing them was quicker than going back and forth in my head",
+          "Doing both the design and the engineering, my hardest calls were about what to leave out",
+          "I only used Dibby's poses where they told people something",
+          "It isn't finished. Crews, Android and the bigger launch are still to come",
         ],
       },
       { type: "h2", text: "Try it" },
@@ -324,7 +324,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "picasso",
     title: "Picasso",
-    subtitle: "One designer, one set of rules, and every IR product looking like the same company",
+    subtitle: "Getting every IR product to look like it came from the same company, as the only designer",
     date: "2026",
     duration: "April 2026 to now, version 2 shipped October 2026",
     squad: "Ee, with IR's front-end engineers",
@@ -336,7 +336,7 @@ export const caseStudies: CaseStudy[] = [
       alt: "A Clarion screen fragment built on Picasso",
     },
     summary:
-      "When I joined Integrated Research, there was no design team. Each product looked like whoever built it, with its own blues, buttons and error messages. I was the only designer, and I couldn't be in every meeting. So I built Picasso: a shared set of colours, ready-made parts and rules that makes the right screen the easiest one to build. People read it, and so do AI coding tools.",
+      "When I joined Integrated Research there was no design team, so each product looked like whoever had built it, with its own blues, buttons and error messages. I was the only designer and couldn't be in every meeting. Picasso is what I built instead: a shared set of colours, ready-made parts and rules that make the right screen the easiest one to build. Engineers use it, and so do the AI coding tools they work with.",
     label: {
       origin: "Integrated Research, Sydney",
       producer: "Ee, one designer, built with IR's front-end engineers",
@@ -358,7 +358,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     impact: [
       "One set of colours and parts behind Clarion, the provisioning portal and IR's future cloud products",
-      "A new brand is a short list of choices, not a copy of the whole system",
+      "Adding a brand means making a few choices, rather than copying the whole system",
       "AI coding tools read the same rules as engineers, so they can't make up a colour",
       "Every part shows up live in the docs, with examples and the words to use",
       "746 automatic checks catch unreadable text, broken right-to-left layouts and off-brand colours before anyone reviews the work",
@@ -367,30 +367,30 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "One designer, lots of teams" },
       {
         type: "p",
-        text: "I joined IR in April 2026 as its first product designer. IR is a listed software company with several products, including Prognosis and Clarion. Until then, whoever built a product designed it. So every product had its own blues, its own buttons, and its own way of saying something went wrong.",
+        text: "I joined IR in April 2026 as its first product designer. IR is a listed software company with several products, including Prognosis and Clarion, and until then whoever built a product also designed it. So every product had its own blues, its own buttons and its own way of saying something had gone wrong.",
       },
       {
         type: "p",
-        text: "I couldn't sit in every team's meetings. So the question wasn't what one screen should look like. It was how to make the right screen the easy one to build, even when I'm not in the room.",
+        text: "I couldn't sit in on every team's meetings, so designing screens one at a time was never going to keep up. I needed the right screen to be the easiest one to build, even when I wasn't in the room.",
       },
       { type: "h2", text: "How I built it" },
       {
         type: "numbered",
         items: [
-          "Found the mess. I went through every product and the old Figma files and wrote down what was broken: a see-through button with a background, a pop-up message with both a button and a close. That list became the things Picasso must never do.",
-          "Colours and spacing first, written as code. Figma gets a copy, instead of being where the decisions are made.",
-          "Parts in order. Buttons first, because they sit inside almost everything else. Then forms, pop-ups and tables. Then the monitoring parts off-the-shelf kits don't have, like gauges, small charts and a threshold slider.",
-          "Docs at the same time. A part isn't done until it has guidance, plus the words for its empty, loading and error states.",
+          "First I went through every product and the old Figma files and wrote down everything that was broken, like a see-through button that somehow had a background, or a pop-up with both a button and a close. That list became the things Picasso must never do.",
+          "Then colours and spacing, written as code first, with Figma getting a copy rather than being where decisions were made.",
+          "Then the parts, starting with buttons because they sit inside almost everything. After that came forms, pop-ups and tables, then the monitoring parts you can't get off the shelf, like gauges, small charts and a threshold slider.",
+          "I wrote the docs alongside the parts. A part wasn't done until it had guidance and the words for its empty, loading and error states.",
         ],
       },
       {
         type: "p",
-        text: "I built it with IR's front-end engineers, not for them. Figma decides how a part behaves. The code decides the exact values. Neither side changes the other without checking.",
+        text: "I built it with IR's front-end engineers. We agreed that Figma decides how a part behaves and the code decides the exact values, and neither side changes the other without checking.",
       },
-      { type: "h2", text: "The code is the source of truth" },
+      { type: "h2", text: "Keeping Figma and code in sync" },
       {
         type: "p",
-        text: "Most design systems start in Figma and get copied into code, and the two slowly drift apart. Picasso works the other way. Everything lives in code, the docs show the real parts, and Figma is synced from the same values. A change lands once and shows up everywhere.",
+        text: "Most design systems start in Figma and get copied into code, and the two slowly drift apart. I did it the other way round. Everything lives in code, the docs show the real parts, and Figma is synced from the same values, so a change only has to be made once.",
       },
       {
         type: "figure",
@@ -400,16 +400,16 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "Have a play" },
+      { type: "h2", text: "Try it" },
       {
         type: "p",
-        text: "Picasso can be re-themed five ways: colour, corner roundness, spacing, main font and code font. Below is a small piece of a real Clarion screen. Switch to dark mode, change the roundness or spacing, and watch everything follow. None of the parts know their own colours. Click any colour to copy it.",
+        text: "Picasso can be re-themed five ways: colour, how round the corners are, spacing, the main font and the code font. Below is a small piece of a real Clarion screen. Try dark mode, or change the roundness or spacing, and everything follows along, because none of the parts know their own colours. You can click any colour to copy it.",
       },
       { type: "picasso" },
-      { type: "h2", text: "A new brand is a few choices, not a copy" },
+      { type: "h2", text: "Adding a new brand" },
       {
         type: "p",
-        text: "A brand is one small file. It picks a colour, warm or cool greys, roundness, spacing and fonts, and gets everything else for free. I proved it worked with a second test brand, Vantage, before anyone needed one.",
+        text: "Each brand is one small file. It picks a colour, warm or cool greys, roundness, spacing and fonts, and everything else follows. I tested it with a second brand, Vantage, before anyone actually needed one.",
       },
       {
         type: "figure",
@@ -421,16 +421,16 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Colour was the hard part. Some colours are too light for white text on a button. The easy fix is dark text instead, but then buttons look different in every brand. So Picasso darkens the colour just enough for white text to pass the accessibility standard. Between brands, only the hue changes.",
+        text: "Colour was the hardest part. Some brand colours are too light to put white text on, and the easy fix is to switch to dark text, but then buttons look different in every brand. So Picasso darkens the colour just enough for white text to pass the accessibility standard, and the only thing that changes between brands is the hue.",
       },
       {
         type: "p",
         text: "Status colours never change with the brand. Green always means healthy, amber means a warning and red means something's wrong, whatever colour the brand is.",
       },
-      { type: "h2", text: "Rules an AI can read" },
+      { type: "h2", text: "Written for AI tools too" },
       {
         type: "p",
-        text: "Every docs page also comes as plain text that AI tools can read. When Claude Code or Figma's AI builds a screen for IR, it reads Picasso's rules first. If it has the colour list, it can't make up a colour. The writing rules come along too, so the words sound like IR.",
+        text: "Every docs page also comes as plain text for AI tools. When Claude Code or Figma's AI builds a screen for IR, it reads Picasso's rules first. Because it has the full colour list, it doesn't make colours up, and the writing rules come along too, so the words sound like IR.",
       },
       {
         type: "code",
@@ -439,11 +439,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The full set grew past half a megabyte, which is a lot for an AI to read before it starts. So Picasso also has a small helper the AI can ask about one part at a time. It gets about twenty lines back: how to use it, the options, and the do's and don'ts.",
+        text: "The full set grew past half a megabyte, which is a lot for an AI to read before it starts. So I added a small helper the AI can ask about one part at a time, which sends back about twenty lines on how to use it, its options, and the do's and don'ts.",
       },
       {
         type: "p",
-        text: "If an AI still gets it wrong, I treat that as the docs' fault, not the AI's. We note which rule was broken, and fix where it was, or wasn't, written down.",
+        text: "When an AI still gets something wrong, I treat it as a gap in the docs. We note which rule was broken and fix the place where it was, or wasn't, written down.",
       },
       { type: "h2", text: "Hard to get wrong" },
       {
@@ -456,7 +456,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Rules people have to remember don't scale. Automatic checks do.",
+        text: "People forget rules, so as much as possible gets checked automatically.",
       },
       {
         type: "list",
@@ -464,10 +464,10 @@ export const caseStudies: CaseStudy[] = [
           "Code that uses a made-up colour, or ignores the layout rules, gets rejected before review",
           "746 automatic tests, including every text and background pair in light and dark",
           "Works right to left from day one for Arabic, Hebrew and Persian, with numbers and addresses kept left to right",
-          "Movement has to earn it. Most things don't move, and anything that does respects people who turn motion off",
+          "Most things don't move, and anything that does respects people who've turned motion off",
         ],
       },
-      { type: "h2", text: "More than buttons" },
+      { type: "h2", text: "What's in it" },
       {
         type: "list",
         items: [
@@ -481,8 +481,8 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "list",
         items: [
-          "One designer supporting many teams through a system, not more meetings",
-          "Problems caught on screen, not by customers: unreadable text and off-brand colours fail before review",
+          "One designer supporting several teams without having to be in all their meetings",
+          "Unreadable text and off-brand colours get caught before review, rather than by customers",
           "Clarion and the provisioning portal now look like one company",
           "Still to measure: how much new work uses Picasso, and how often off-brand work gets reported",
         ],
@@ -491,10 +491,10 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "list",
         items: [
-          "Build it with engineers, not for them. The best rules came from engineers asking why they couldn't just do something",
+          "Build it with engineers. A lot of the best rules came from an engineer asking why they couldn't just do something",
           "If I have to look up what a name means, so will everyone else",
           "Check a number against the source before repeating it, including my own",
-          "A rule nobody checks is just a suggestion",
+          "If a rule isn't checked automatically, people eventually stop following it",
         ],
       },
       { type: "h2", text: "Where it lives" },
@@ -519,7 +519,7 @@ export const caseStudies: CaseStudy[] = [
       alt: "The Clarion overview: active computers, open alerts, an overall health score and a world map of computers by region",
     },
     summary:
-      "In a call centre, a bad call often isn't the agent's fault. Their headset drops out or the Wi-Fi wobbles, and the customer hears it first. Clarion is a new product from Integrated Research that catches this early. A small app on each computer tells the agent whether they're ready for calls, and a dashboard shows IT which of a thousand computers needs help first. I designed both and built them in React, as IR's only product designer.",
+      "In a call centre, a bad call often isn't the agent's fault. Their headset drops out or the Wi-Fi gets patchy, and the customer hears it before anyone else does. Clarion is a new product from Integrated Research that catches this early: a small app on each computer tells the agent whether they're ready for calls, and a dashboard shows IT which of a thousand computers needs help first. As IR's only product designer, I designed both and built them in React.",
     label: {
       origin: "Integrated Research, Sydney",
       producer: "Ee, the only designer, with the Clarion team",
@@ -541,7 +541,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     impact: [
       "Agents get one clear answer, ready for calls or not, with the reason in plain words",
-      "Every in-between state designed, like waiting for data or reconnecting, not just working and broken",
+      "The in-between states are designed too, like waiting for data or reconnecting",
       "IT sees which computers need help and why, without opening each one",
       "Each customer decides what counts as a warning, measure by measure",
       "Light and dark mode and every status colour come from Picasso, IR's shared design rules",
@@ -550,11 +550,11 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "When a bad call isn't your fault" },
       {
         type: "p",
-        text: "In a call centre, a bad call often isn't the agent's fault. A headset drops out, the Wi-Fi gets patchy, or the calling app can't connect. The customer hears it before anyone knows why. The agent logs a ticket, IT goes looking, and by then the call is over.",
+        text: "A headset drops out, the Wi-Fi gets patchy, or the calling app can't connect, and the customer hears it before anyone knows why. By the time the agent has logged a ticket and IT has gone looking, the call is long over.",
       },
       {
         type: "p",
-        text: "Clarion keeps an eye on each agent's headset, network, computer and calling apps, like Teams, Zoom, Webex, Genesys Cloud and NICE CXone. It's for two people. The agent needs to know if they're ready for calls. IT needs to know which of a thousand computers needs help first.",
+        text: "Clarion keeps an eye on each agent's headset, network, computer and calling apps, like Teams, Zoom, Webex, Genesys Cloud and NICE CXone. It's for two people: the agent, who needs to know if they're ready for calls, and IT, who needs to know which of a thousand computers to help first.",
       },
       { type: "h2", text: "For the agent: one answer, in plain words" },
       {
@@ -563,7 +563,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "When something goes wrong, that part turns amber or red and says what happened in words an agent can act on. Your headphones disconnected, so the call fell back to your laptop speakers. No error codes, no jargon.",
+        text: "When something goes wrong, that part turns amber or red and explains what happened in words an agent can act on. For example, it'll tell you your headphones disconnected and the call fell back to your laptop speakers, without any error codes.",
       },
       {
         type: "figure",
@@ -575,15 +575,15 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Before drawing anything, I listed every state the app can be in. Not just working and broken, but checking the licence, not licensed, waiting for first data, failing to collect data and reconnecting. Each one got its own design.",
+        text: "Before drawing anything, I listed every state the app could be in. Working and broken were the obvious ones, but there was also checking the licence, not licensed, waiting for first data, failing to collect data and reconnecting, and each got its own design.",
       },
       {
         type: "p",
-        text: "When the connection drops, the last readings stay on screen with the time they were taken. So the agent never stares at a blank panel. Or worse, an old green tick.",
+        text: "When the connection drops, the last readings stay on screen with the time they were taken, so the agent isn't left staring at a blank panel, or worse, an old green tick.",
       },
       {
         type: "p",
-        text: "To show it to stakeholders and customers, I built a clickable demo. It's a pretend agent's desktop in the middle of a video call. Open Clarion from the tray, switch agents and problems, and see exactly what each person would see.",
+        text: "To show it to stakeholders and customers, I built a clickable demo of an agent's desktop in the middle of a video call. You can open Clarion from the tray, switch between agents and problems, and see exactly what each person would see.",
       },
       {
         type: "figure",
@@ -600,7 +600,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Below that is a list of computers that need attention, worst first, with the reason on the row. Lost data on the network, a slow connection, a broken audio driver, a calling app that can't be reached. Click one and its details open beside the list, so IT can sort it out without losing their place.",
+        text: "Below that is a list of the computers that need attention, worst first, with the reason on each row, like lost data on the network, a slow connection, a broken audio driver or a calling app that can't be reached. Clicking one opens its details beside the list, so IT can sort it out without losing their place.",
       },
       {
         type: "figure",
@@ -613,15 +613,15 @@ export const caseStudies: CaseStudy[] = [
       { type: "h3", text: "Working through the list from the keyboard" },
       {
         type: "p",
-        text: "When something goes wrong at a site, IT doesn't look at one computer. They work down the list, one after another. Closing a panel, finding the next row and opening it again gets old by the tenth computer.",
+        text: "When something goes wrong at a site, IT usually works down the list one computer after another. Closing a panel, finding the next row and opening it again gets old by about the tenth computer.",
       },
       {
         type: "p",
-        text: "So once a computer is open, the up and down arrow keys move to the previous or next one without closing the panel. A counter shows where you are, like 3 of 8. The page link changes with each computer, so you can send a colleague exactly what you're looking at. Escape closes the panel. There are buttons for the same moves, named for screen readers as previous and next endpoint, so nobody has to know the shortcut.",
+        text: "So once a computer is open, the up and down arrow keys move to the previous or next one without closing the panel. A counter shows where you are, like 3 of 8, and the page link updates with each computer, so you can send a colleague exactly what you're looking at. Escape closes the panel. There are also buttons for the same moves, labelled for screen readers, so you don't need to know the shortcut.",
       },
       {
         type: "p",
-        text: "Have a go. Click a computer below, then use the arrow keys. Everything in it is made up.",
+        text: "You can try it below. Click a computer, then use the arrow keys. All the data in it is made up.",
       },
       { type: "clarionKeys" },
       {
@@ -635,7 +635,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Each customer sets the rules" },
       {
         type: "p",
-        text: "What counts as a warning in one call centre is normal in another. So each customer sets their own limits for network quality, Wi-Fi signal, processor, memory and disk. Each has a warning point and a critical point on a slider, with a note saying whether higher or lower is worse.",
+        text: "What counts as a warning in one call centre might be normal in another, so each customer sets their own limits for network quality, Wi-Fi signal, processor, memory and disk. Each one has a warning point and a critical point on a slider, with a note saying whether higher or lower is worse.",
       },
       {
         type: "figure",
@@ -648,7 +648,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Built on Picasso" },
       {
         type: "p",
-        text: "Clarion was the first product built on Picasso, IR's shared design rules, and the two grew up together. The status colours, health tiles, gauges and sliders all come from Picasso. Dark mode wasn't designed separately. It comes for free from the same colours.",
+        text: "Clarion was the first product built on Picasso, IR's shared design rules, and the two grew up together. The status colours, health tiles, gauges and sliders all come from Picasso, and dark mode didn't need designing separately, because it comes from the same colours.",
       },
       {
         type: "figure",
@@ -673,9 +673,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "list",
         items: [
-          "The in-between moments are the product. Working and broken are easy. Waiting, reconnecting and out of date are where trust is won or lost",
-          "Building it in code made the states real. A demo with a dropped headset did more than any static mock-up",
-          "Building a product and its design rules at the same time keeps the rules honest",
+          "Working and broken are the easy states to design. Waiting, reconnecting and out of date are where people decide whether to trust it",
+          "Building in code made the states feel real. Showing someone a demo where the headset drops out landed better than any static mock-up",
+          "Building the product and the design system together meant the rules got tested on real screens straight away",
         ],
       },
       { type: "h2", text: "See it" },
@@ -704,7 +704,7 @@ export const caseStudies: CaseStudy[] = [
       alt: "The provisioning portal's tenants list: IR customers with their tenant IDs, email domains, status and the products they have",
     },
     summary:
-      "Iris is the platform under all of IR's new cloud products, starting with Clarion and then Vantage. Before a customer can use any of them, they need a tenancy: a sign-in page, a data region, the email domains that route people to it, a first admin, and the products and licences they've bought. I designed both sides of that. The provisioning portal is where IR's DevSecOps team stands customers up and looks after them. Iris Admin is where a customer's own admins run users, access, sign-in and billing. Both are working prototypes in code.",
+      "Iris is the platform under IR's new cloud products, starting with Clarion and then Vantage. Before a customer can use any of them, they need a tenancy, which is their own space on the platform: a sign-in page, a data region, the email domains that send people to it, a first admin, and the products and licences they've bought. I designed both sides of this. The provisioning portal is where IR's DevSecOps team sets customers up and looks after them, and Iris Admin is where a customer's own admins manage users, access, sign-in and billing. Both are working prototypes in code.",
     label: {
       origin: "Integrated Research, Sydney",
       producer: "Ee, with DevSecOps",
@@ -715,7 +715,7 @@ export const caseStudies: CaseStudy[] = [
       harvest: "2026",
       roast: "Working prototypes; the access model is still a proposal",
     },
-    notes: ["Shared control plane", "Access by group", "Where every value comes from"],
+    notes: ["One place for every product", "Access by group", "Where every value comes from"],
     blend: { research: 15, systems: 35, ui: 30, code: 20 },
     recipe: [
       { k: "Dose", v: "One tenancy first, then products on top of it" },
@@ -732,19 +732,19 @@ export const caseStudies: CaseStudy[] = [
       "Customer admins run users, groups, locations, roles and single sign-on themselves, in one access model shared by every Iris product",
     ],
     body: [
-      { type: "h2", text: "The problem" },
+      { type: "h2", text: "Every product needed the same setup" },
       {
         type: "p",
         text: "Clarion was the first product on Iris, and Vantage, for high-value payments monitoring, was next. Every new customer needed the same groundwork before either product was any use, and that groundwork belonged to neither product. If each team built its own version, a customer with two products would be set up twice, and nobody at IR would have one view of them.",
       },
       {
         type: "p",
-        text: "So the portal is a shared control plane across all of IR's cloud products, not a Clarion admin page. It has two audiences: IR's DevSecOps team, who create and look after tenancies, and the customer's own admins, who should never have to ask IR to add a user.",
+        text: "So I designed the portal to be shared across all of IR's cloud products, rather than a Clarion admin page. It has two audiences: IR's DevSecOps team, who create and look after tenancies, and each customer's own admins, who shouldn't have to ask IR every time they want to add a user.",
       },
-      { type: "h2", text: "For IR: provision first, products after" },
+      { type: "h2", text: "For IR: set up the customer first, then the products" },
       {
         type: "p",
-        text: "Creating a tenancy does one job. It sets up the company, the data region, the email domains that route people to the right sign-in page, and the first client admin, who is invited and can invite everyone else. Products come afterwards, on the tenant's Products tab. Keeping the two apart means a tenancy exists, and can be checked, before anyone starts arguing about licences.",
+        text: "Creating a tenancy does one job. It sets up the company, the data region, the email domains that send people to the right sign-in page, and the first client admin, who gets an invite and can then invite everyone else. Products get added afterwards, on the tenant's Products tab. Keeping the two apart means the tenancy exists, and can be checked, before anyone starts arguing about licences.",
       },
       {
         type: "figure",
@@ -769,7 +769,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Changing a plan is deliberate. Licences, billing cycle and expiry sit in one form, and the page says plainly that nothing changes for the customer until you save.",
+        text: "Changing a plan is deliberate. Licences, billing cycle and expiry are all in one form, and the page says clearly that nothing changes for the customer until you hit save.",
       },
       {
         type: "figure",
@@ -782,7 +782,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Where does this value come from?" },
       {
         type: "p",
-        text: "Feature flags can be set in three places: a global default for every tenant, an override for one tenant, or the customer's product plan. The tenant's flag list shows which one won for every flag, and sends you to the right place to change it. A tenant override beats the global default; a plan value is changed on Products, not here.",
+        text: "Feature flags, the switches that turn features on and off, can be set in three places: a global default for every tenant, an override for one tenant, or the customer's product plan. The tenant's flag list shows which one won for each flag and links to the right place to change it. A tenant override beats the global default, and plan values get changed on the Products tab.",
       },
       {
         type: "figure",
@@ -803,7 +803,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Across every tenant" },
       {
         type: "p",
-        text: "DevSecOps also needs the view across customers. Product plans lists every live subscription with the state that needs attention on the row: behind the latest version, a failed sync, licences nearly full, an expiry coming up. Plans can be selected and resynced, or moved to another version, in one go.",
+        text: "DevSecOps also needs to see across customers. Product plans lists every live subscription, with anything that needs attention on the row, like being behind the latest version, a failed sync, licences nearly full or an expiry coming up. You can select plans and resync them, or move them to another version, in one go.",
       },
       {
         type: "figure",
@@ -816,7 +816,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "For the customer: Iris Admin" },
       {
         type: "p",
-        text: "On the other side, the customer's admins get Iris Admin. Accounts and sign-in belong to Iris, not to Clarion, so this console is branded Iris and every product sits under it. It opens on the tenancy, the products and how many licences are left.",
+        text: "On the other side, customer admins get Iris Admin. Accounts and sign-in belong to Iris rather than Clarion, so this console is branded Iris, with every product sitting under it. It opens on the tenancy, the products and how many licences are left.",
       },
       {
         type: "figure",
@@ -829,12 +829,12 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Access by group, not by person" },
       {
         type: "p",
-        text: "Access is one model shared by every Iris product. IR owns a fixed set of roles, three for running Iris itself and three per product, and customers give them to groups, for the whole tenant or for one product. A product role can be limited to locations, so a manager in Sydney sees Sydney's data and nothing else.",
+        text: "Access works the same way across every Iris product. IR sets a fixed list of roles, three for running Iris itself and three for each product, and customers give those roles to groups, either for the whole tenant or for one product. A product role can be limited to certain locations, so a manager in Sydney only sees Sydney's data.",
       },
       { type: "diagram", name: "access" },
       {
         type: "p",
-        text: "Both lists are flat on purpose. Identity providers send only direct members when they share groups, so a nested group would silently lose people the day a customer turns on SCIM. And instead of a tree of country, area and office, a group simply lists the locations it covers. Access is enforced on the server, including lists, search, the map and exports; hiding something in the interface is for usability only.",
+        text: "I kept both lists flat on purpose. When a company syncs its groups from its sign-in provider, only direct members come across, so nested groups would quietly lose people the day a customer turned that sync on. And rather than a tree of country, area and office, a group just lists the locations it covers. Access is checked on the server too, in lists, search, the map and exports, so hiding something on screen is only there to keep things tidy.",
       },
       {
         type: "figure",
@@ -854,7 +854,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "A few safeguards hold the model together: there's always at least one Tenant Admin, you can't give more access than you hold, you can't remove your own admin access, and break-glass accounts are always Tenant Admin. Anyone given a role directly, rather than through a group, is flagged as an exception.",
+        text: "A few safeguards hold it together. There's always at least one Tenant Admin, you can't give anyone more access than you have, you can't remove your own admin access, and emergency (break-glass) accounts are always Tenant Admin. Anyone given a role directly, instead of through a group, gets flagged as an exception.",
       },
       {
         type: "figure",
@@ -867,7 +867,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Single sign-on, tested before it's live" },
       {
         type: "p",
-        text: "Most customers will want people signing in with the work account they already use. The setup page explains it in the customer's terms first: one less password, access ends when someone leaves, and a test sign-in runs before it's switched on, with an emergency way in kept for admins. It works with Entra ID, Okta, Google Workspace, Ping and any SAML or OIDC provider, and the setup can be sent straight to the customer's IT team.",
+        text: "Most customers want their people signing in with the work account they already have. The setup page explains why in plain terms first: one less password, and access ends when someone leaves. A test sign-in runs before it's switched on, and admins keep an emergency way in. It works with Entra ID, Okta, Google Workspace, Ping and any provider that uses the standard sign-in protocols (SAML or OIDC), and the setup can be sent straight to the customer's IT team.",
       },
       {
         type: "figure",
@@ -914,7 +914,7 @@ export const caseStudies: CaseStudy[] = [
       alt: "The Iris prototype beside a Prognosis phone systems page. Iris answers how many endpoints are down, shows the working, says where each number came from, and flags where its count differs from the page",
     },
     summary:
-      "Iris is the AI chat inside Prognosis, IR's monitoring product. Operators who watch phone systems and payment switches can ask it questions about what's on their screen. I was asked to work out how to make it better for clients, with no brief beyond that. So I used it the way an operator would, checked every answer against the page it was reading, and found that the real problem wasn't missing features. It was trust. I turned what I found into four plain questions, ran a workshop where the product managers ranked them, and built a clickable prototype of what better looks like.",
+      "Iris is the AI chat inside Prognosis, IR's monitoring product, where operators who watch phone systems and payment switches can ask questions about what's on their screen. I was asked to work out how to make it better for clients, with no brief beyond that. So I used it the way an operator would and checked every answer against the page it was reading. The biggest problem turned out to be trust rather than missing features. I turned what I found into four plain questions, ran a workshop where the product managers ranked them, and built a clickable prototype of what better could look like.",
     label: {
       origin: "Integrated Research, Sydney",
       producer: "Ee, the only designer, with the Iris team",
@@ -938,7 +938,7 @@ export const caseStudies: CaseStudy[] = [
       "Four themes the team agreed on, each written as an operator's question, not a feature",
       "The product managers ranked them: trust first, then context, then help with Prognosis, then readability",
       "A shared checklist of 45 failures, each with the exact question, the answer and what the page showed",
-      "A clickable prototype covering all four themes, so the team could see better, not just read about it",
+      "A clickable prototype covering all four themes, so the team could try the fixes for themselves",
       "Every finding tagged as seen, inferred or assumed, so nobody acts on a guess",
     ],
     body: [
@@ -955,7 +955,7 @@ export const caseStudies: CaseStudy[] = [
         type: "decision",
         problem: "The ticket already had answers in it. If I read it first, I'd go looking for those answers.",
         chose: "I tested Iris myself first, and read the ticket afterwards to see where it agreed.",
-        why: "A list of features tells you what someone asked for. Watching the product fail tells you why.",
+        why: "Seeing where the product actually fails tells you why people are asking for those features in the first place.",
         instead: "Starting from the feature list and designing each request",
       },
       { type: "h2", text: "Using it like an operator" },
@@ -984,27 +984,27 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Iris presented a guess the same way as a number read from the page. For someone about to act on an alarm, or hand over to the next shift, that's the real problem.",
+        text: "The common thread was that Iris presented a guess the same way as a number it had read from the page. For someone about to act on an alarm, or hand over to the next shift, that's a real problem.",
       },
       { type: "h2", text: "Checking my own work" },
       {
         type: "p",
-        text: "The demo environment has live, jumpy data. So before playing anything back, I re-tested every finding with clean conversations and asked: is this a real problem, or just the demo data moving?",
+        text: "The demo environment has live data that jumps around, so before playing anything back, I re-tested every finding in fresh conversations to check whether it was a real problem or just the data moving.",
       },
       {
         type: "p",
-        text: "That changed the story. My first reading was that Iris contradicted the page. The re-test showed something more useful: Prognosis's own pages disagreed with each other, and Iris answered from its own data without saying which source or how old it was. The operator had no way to tell which number to trust.",
+        text: "That changed the story. At first I thought Iris was contradicting the page. The re-test showed something more useful: Prognosis's own pages disagreed with each other, and Iris answered from its own data without saying which source it used or how old it was. An operator had no way of knowing which number to trust.",
       },
       {
         type: "decision",
         problem: "A finding that turns out to be wrong in front of the team undoes all the others.",
         chose: "Every claim in the playback was tagged: seen on screen, inferred from what Iris said, or assumed from how these systems usually work. Anything not seen got an asterisk.",
-        why: "The team could argue with the ranking, but not with the evidence.",
+        why: "People could disagree about priorities, but nobody had to wonder whether a finding was real.",
       },
-      { type: "h2", text: "Four questions, not forty features" },
+      { type: "h2", text: "Four questions an operator would ask" },
       {
         type: "p",
-        text: "My first playback had six problem areas holding twelve problems. Too many for a room to hold. So I grouped them by the question an operator is really asking:",
+        text: "My first playback had six problem areas and twelve problems, which was too much for a room to take in. So I regrouped them around the question an operator is really asking:",
       },
       {
         type: "numbered",
@@ -1017,27 +1017,27 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Each theme came with what we saw, one real example, and what needs to be true afterwards. Keyboard and screen-reader gaps didn't fit a theme, so I kept them separate rather than force them in. The page-sharing toggle couldn't be reached with the Tab key, so a keyboard user couldn't turn on the one setting that lets Iris see the page.",
+        text: "Each theme came with what we saw, one real example, and what needs to be true afterwards. Keyboard and screen-reader gaps didn't fit any theme, so I kept them separate instead of forcing them in. For example, the page-sharing toggle couldn't be reached with the Tab key, so a keyboard user had no way to turn on the setting that lets Iris see the page.",
       },
       {
         type: "decision",
-        problem: "The ticket asked for saved conversations and charts. It was tempting to write those up as problems with new names.",
-        chose: "The playback stayed on what and why, never how. Every feature request was traced back to the operator question it answered. Solution ideas went to a parking lot.",
-        why: "Saved conversations sit under Context, and charts under Readability. Nothing in the ticket touched Trust, the theme that decides whether people use Iris at all.",
+        problem: "The ticket asked for saved conversations and charts, and it was tempting to write those up as problems with new names.",
+        chose: "I kept the playback on what was wrong and why, and left how to fix it for later. Each feature request was traced back to the operator question it answered, and solution ideas went into a parking lot.",
+        why: "Saved conversations fit under Context and charts under Readability. Nothing in the ticket touched Trust, which is the theme that decides whether people use Iris at all.",
       },
       { type: "h2", text: "What the others do" },
       {
         type: "p",
-        text: "I looked at four other monitoring tools with AI chat: Grafana, Datadog, Dynatrace and New Relic. Most were strong on context, knowing the page or alert you started from, and Datadog acts on requests instead of turning them away. None of them clearly showed where a number came from or how fresh it was. Trust was a gap everywhere, which made it an opening for Iris, not just a catch-up.",
+        text: "I also looked at four other monitoring tools with AI chat: Grafana, Datadog, Dynatrace and New Relic. Most were good at context, knowing which page or alert you'd started from, and Datadog will act on a request rather than turning it away. None of them clearly showed where a number came from or how fresh it was, so trust looked like an opening for Iris rather than something to catch up on.",
       },
       { type: "h2", text: "A workshop for people who don't use Iris" },
       {
         type: "p",
-        text: "The product managers who'd decide priorities rarely used Iris. They were focused on other parts of Prognosis. So the workshop couldn't depend on knowing the product.",
+        text: "The product managers deciding priorities rarely used Iris, since they were focused on other parts of Prognosis. So the workshop couldn't depend on knowing the product.",
       },
       {
         type: "p",
-        text: "I ran it as one hour on a FigJam board, in four zones you work through in order: a 15-minute walkthrough of the four themes, 20 minutes ranking them, 15 minutes discussing where votes split, and 10 minutes on what we still didn't know. The ground rules sat at the top of the board: themes, not features; one idea per sticky; no Iris experience needed; and findings come from a demo environment, so they're observations, not measurements.",
+        text: "I ran it as a one-hour session on a FigJam board with four zones, in order: 15 minutes walking through the four themes, 20 minutes ranking them, 15 minutes on where the votes split, and 10 minutes on what we still didn't know. The ground rules sat at the top: themes rather than features, one idea per sticky, no Iris experience needed, and a reminder that the findings came from a demo environment, so they were observations rather than measurements.",
       },
       {
         type: "figure",
@@ -1054,8 +1054,8 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "decision",
         problem: "If ranking needs Iris experience, the one person who knows it best sets the order.",
-        chose: "Everyone ranked on two questions anyone can answer: how bad is it when it happens, and how often would an operator hit it? Votes were silent stamps, thumbs up for high impact and thumbs down for lower, then we talked about where they split.",
-        why: "The product managers know their customers. They didn't need to know Iris to judge what would hurt them.",
+        chose: "Everyone ranked on two questions anyone can answer: how bad is it when it happens, and how often would an operator run into it? People voted silently with stamps, thumbs up for high impact and thumbs down for lower, and then we talked about where the votes split.",
+        why: "The product managers know their customers, so they could judge what would hurt them without knowing Iris.",
       },
       {
         type: "figure",
@@ -1071,11 +1071,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "In the discussion, people added what was missing. Answers should show their sources, the way some AI search tools do. Answers should be easy to export and share. And the same answer should work for someone who knows the system well and someone who doesn't, with just enough detail to act on.",
+        text: "In the discussion, people added things I'd missed. Answers should show their sources, the way some AI search tools do, and they should be easy to export and share. An answer should also work both for someone who knows the system well and someone who doesn't, with just enough detail to act on.",
       },
       {
         type: "p",
-        text: "Solution ideas weren't banned, just parked. Anything that started with \"we need\" went to a parking lot under the theme it would help, so the ranking stayed about problems. The session closed on what we still didn't know:",
+        text: "Solution ideas weren't banned, just parked. Anything starting with \"we need\" went into a parking lot under the theme it would help, which kept the ranking about problems. We finished on what we still didn't know:",
       },
       {
         type: "list",
@@ -1091,7 +1091,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Showing what better looks like" },
       {
         type: "p",
-        text: "Agreeing on problems is half the job. I built a clickable prototype in code that matches Prognosis's current look, with scripted answers and the demo data recreated, so the team could try each fix. It has eight screens across the four themes, and each one is linked to the failures it fixes.",
+        text: "Agreeing on the problems was only half the job. I built a clickable prototype in code that matches Prognosis's current look, with scripted answers and recreated demo data, so the team could try each fix. It has eight screens across the four themes, and each one links back to the failures it fixes.",
       },
       {
         type: "note",
@@ -1139,7 +1139,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Where we didn't know something yet, like exactly how Iris counts a device as down, the prototype says so in brackets instead of making it up. The same rule I wanted for Iris.",
+        text: "Where we didn't know something yet, like exactly how Iris counts a device as down, the prototype says so in brackets rather than making it up, which is what I wanted Iris to do too.",
       },
       { type: "h2", text: "What I left behind" },
       {
@@ -1166,10 +1166,10 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "list",
         items: [
-          "With AI, trust is the product. An answer that's right most of the time, and sounds sure all of the time, is worse than one that admits what it doesn't know",
-          "Read the feature requests after you've seen the problem, not before",
-          "Check your own findings as hard as you check the product. My first reading of the biggest problem was wrong",
-          "People don't need to know a product to rank its problems. They need the right questions",
+          "With an AI tool, an answer that's usually right but always sounds sure can do more harm than one that admits what it doesn't know",
+          "I'll keep reading feature requests after I've seen the problem for myself",
+          "Check your own findings as hard as you check the product. My first read of the biggest problem was wrong",
+          "People can rank a product's problems without knowing it well, as long as they have the right questions to judge by",
           "Still to measure: once fixes ship, whether operators act on Iris's answers without checking the dashboard first",
         ],
       },
@@ -1190,7 +1190,7 @@ export const caseStudies: CaseStudy[] = [
       alt: "Chameleon parts shown in three bank brands",
     },
     summary:
-      "mx51 makes the payment apps and dashboards that Australian banks and payment companies give to the businesses they serve. Every bank wants it all in its own brand. Chameleon is the design system that made that easy: a shared kit of colours, ready-made parts and rules. We design something once, and it shows up in every bank's colours. It let a small team keep up with fast growth without things getting messy, hard to use or slow.",
+      "mx51 makes the payment apps and dashboards that Australian banks and payment companies give to the businesses they work with, and every bank wants all of it in its own brand. Chameleon is the design system that made that manageable: a shared kit of colours, ready-made parts and rules, so we could design something once and have it show up in every bank's colours. It helped a small team keep up as the company grew quickly.",
     label: {
       origin: "mx51, Sydney",
       producer: "Ee, 2 designers, 3 engineers, 1 delivery manager",
@@ -1220,11 +1220,11 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Growing fast without getting messy" },
       {
         type: "p",
-        text: "As mx51 signed big Australian banks and more than a hundred point-of-sale partners, the companies behind shop tills, the old way stopped working. Each product had grown its own look. Every new bank meant rebuilding screens by hand in their colours. And accessibility was checked by hand at the end, instead of built in.",
+        text: "As mx51 signed big Australian banks and more than a hundred point-of-sale partners (the companies behind shop tills), the old way of working stopped holding up. Each product had grown its own look, every new bank meant rebuilding screens by hand in its colours, and accessibility was checked by hand at the end rather than built in.",
       },
       {
         type: "p",
-        text: "So we did two things. We designed everything once for a pretend bank called Gecko Bank. Then we built a way to swap the whole thing into any real bank's brand.",
+        text: "So we designed everything once for a pretend bank called Gecko Bank, and then built a way to swap the whole thing into any real bank's brand.",
       },
       { type: "p", text: "The four problems we were solving:" },
       {
@@ -1240,7 +1240,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "One place everyone works from" },
       {
         type: "p",
-        text: "Chameleon became the one place design and engineering both work from at mx51. It holds the colours and spacing, a library of ready-made parts, and docs that say how to use them. A bank's branding is generated in minutes, not rebuilt by hand.",
+        text: "Chameleon became the one place design and engineering both work from at mx51. It holds the colours and spacing, a library of ready-made parts and docs on how to use them, and a bank's branding gets generated in minutes instead of being rebuilt by hand.",
       },
       {
         type: "list",
@@ -1260,7 +1260,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "What's inside" },
       {
         type: "p",
-        text: "Chameleon is built on Material 3, Google's design system for Android. The terminals run Android, so every part in Figma has a matching part engineers already know. It's organised from smallest to biggest:",
+        text: "Chameleon is built on Material 3, Google's design system for Android. The terminals run Android, so every part in Figma has a matching part the engineers already know. It's organised from smallest to biggest:",
       },
       {
         type: "list",
@@ -1278,7 +1278,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "What changed" },
       {
         type: "p",
-        text: "Setting up a new bank went from two weeks to half a day. Building got noticeably faster, so updates came out sooner. And daily chats between design and engineering moved from pixels to product decisions, because the basics were already agreed.",
+        text: "Setting up a new bank went from two weeks to half a day. Building got noticeably faster, so updates shipped sooner, and day-to-day conversations between design and engineering moved on from pixels to product decisions, because the basics were already agreed.",
       },
       {
         type: "p",
@@ -1339,7 +1339,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Taking on the default" },
       {
         type: "p",
-        text: "HICAPS is the default. Reception staff know it, patients expect it, and switching means a practice changing its routines.",
+        text: "HICAPS is the default. Reception staff know it, patients expect it, and switching means a practice has to change how it works.",
       },
       {
         type: "p",
@@ -1348,16 +1348,16 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Standing at the front desk" },
       {
         type: "p",
-        text: "I started with research. Two typical people, a GP and a patient, and what each was thinking and feeling. Then journey maps for four roles: the practitioner signing up, the patient getting care, staff at the desk, and Westpac running it all behind the scenes.",
+        text: "I started with research into two typical people, a GP and a patient, and what each of them was thinking and feeling. Then I mapped the journeys of four roles: the practitioner signing up, the patient getting care, staff at the desk, and Westpac running it all behind the scenes.",
       },
       {
         type: "p",
-        text: "Then a service blueprint: a map of everything that happens for one claim, in front of the patient and behind the counter. It follows a claim from check-in to the fund and back.",
+        text: "After that came a service blueprint, which maps everything that happens for one claim, in front of the patient and behind the counter, from check-in to the fund and back.",
       },
       { type: "diagram", name: "blueprint" },
       {
         type: "p",
-        text: "It changed how we saw the job. Claiming isn't a screen. It's a moment at reception, with the patient watching, a queue behind them and a fund deciding in real time.",
+        text: "It changed how we thought about the job. A claim happens at reception, with the patient watching, a queue building behind them, and a health fund deciding in real time.",
       },
       {
         type: "p",
@@ -1365,7 +1365,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "One line in our requirements summed it up: the patient only cares about getting their claim, then getting out. That became the test for every screen. Fewer taps for staff, because every tap is time the patient spends waiting.",
+        text: "One line in our requirements summed it up: the patient only cares about getting their claim and getting out. That became the test for every screen, and it meant fewer taps for staff, because every tap is time the patient spends waiting.",
       },
       { type: "h2", text: "Call 1: claim and pay in one go" },
       {
@@ -1385,7 +1385,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Call 2: fewer taps by remembering things" },
       {
         type: "p",
-        text: "Most of the speed came from not asking. Fees are remembered for each practitioner, so repeat items don't need typing again. Favourites sit above the full list. The date carries over to the next item. And when staff add another family member, the terminal picks the next patient number that isn't already on the claim.",
+        text: "Most of the speed came from not asking staff for things the terminal already knew. Fees are remembered for each practitioner, so repeat items don't need typing again. Favourites sit above the full list. The date carries over to the next item. And when staff add another family member, the terminal picks the next patient number that isn't already on the claim.",
       },
       { type: "diagram", name: "patients" },
       { type: "h2", text: "Call 3: one terminal, lots of practitioners" },
@@ -1412,7 +1412,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "So I ran a workshop to sort failures by cause before designing them. A full decline. A partial decline on some items. A technical fault that should cancel itself. And a timeout, which waits in a queue to be sent later.",
+        text: "So I ran a workshop to sort failures by cause before designing any of them: a full decline, a partial decline on some items, a technical fault that should cancel itself, and a timeout, which waits in a queue to be sent later.",
       },
       { type: "diagram", name: "failures" },
       {
@@ -1455,9 +1455,9 @@ export const caseStudies: CaseStudy[] = [
         type: "list",
         items: [
           "A new product starts with rules that don't exist yet. The workshops that settled them saved more time than any screen",
-          "When there are regulations, they're part of the design, not a check at the end",
-          "Design for the person watching the screen, not just the one tapping it",
-          "Things going wrong is where trust is won. \"Unknown\" is an honest answer",
+          "Regulations belong in the design from the start, rather than as a check at the end",
+          "Think about the person watching the screen as well as the one tapping it",
+          "How a product handles failure matters as much as the happy path. Showing \"Unknown\" was more honest than guessing",
         ],
       },
     ],
@@ -1515,7 +1515,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "That shapes everything. The person using it is usually serving someone, so every extra tap or confusing word costs time at the counter. Screens are fixed sizes. Buttons need to be bigger than usual for quick fingers. And no screen can include a bank's colour or logo directly, because the same app ships to every bank.",
+        text: "That changes how you design. The person using it is usually serving someone, so every extra tap or confusing word costs time at the counter. Screens are fixed sizes, buttons need to be bigger than usual for quick fingers, and no screen can include a bank's colour or logo directly, because the same app ships to every bank.",
       },
       {
         type: "shots",
@@ -1527,7 +1527,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Start where people ask for help" },
       {
         type: "p",
-        text: "We had two teams and more requests than time. So I picked work by asking where businesses were getting stuck. Interviews, testing, recordings of real sessions and support tickets kept pointing at the same three things: tipping, receipts and offline payments. Features that existed, but people couldn't find or didn't trust.",
+        text: "We had two teams and more requests than time, so I picked work by looking at where businesses were getting stuck. Interviews, testing, recordings of real sessions and support tickets kept pointing at the same three things: tipping, receipts and offline payments. They were features that already existed, but people couldn't find them or didn't trust them.",
       },
       { type: "chapter", id: "home-screen", title: "A home screen for standalone terminals", short: "Home screen" },
       {
@@ -1554,7 +1554,7 @@ export const caseStudies: CaseStudy[] = [
         problem: "Only about 60% of testers found where to change the home screen. Many looked under operating mode instead.",
         instead: "Leaving it under its own heading in terminal settings",
         chose: "Moved the home screen setting under operating mode, where people were already looking.",
-        why: "The setting was where it made sense to us, not where people went to find it.",
+        why: "We'd put the setting where it made sense to us, rather than where people looked for it.",
       },
       {
         type: "decision",
@@ -1564,7 +1564,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Not every result led to a change. For split bills, 71% of testers preferred tiles and 29% the keypad, and plenty entered the amount first and chose split bill after. That's a preference, not a problem, so we left both ways working. It did show that some people weren't sure what a split bill is, so the prompt was worth rewording from \"Enter split bill amount\" to \"Enter total amount\".",
+        text: "Not every result led to a change. For split bills, 71% of testers preferred tiles and 29% the keypad, and plenty entered the amount first and chose split bill after. We saw that as a preference rather than a problem, so we left both ways working. It did show that some people weren't sure what a split bill is, so the prompt was worth rewording from \"Enter split bill amount\" to \"Enter total amount\".",
       },
       { type: "chapter", id: "reporting", title: "Terminal reporting: shifts, sales and running totals", short: "Reporting" },
       {
@@ -1620,7 +1620,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "It's a small feature with a long tail. It touched settings, the home screen, every printed report, and how the business could find the terminal again when talking to support.",
+        text: "It sounds like a small feature, but it touched settings, the home screen, every printed report, and how a business could identify the terminal when talking to support.",
       },
       { type: "chapter", id: "secure-mode", title: "Secure mode: a terminal that can't be changed by accident", short: "Secure mode" },
       {
@@ -1637,7 +1637,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Locked shouldn't mean silent. If something goes wrong while the terminal is locked, like losing its connection to the point of sale, it still says so. And if someone tries to change a setting, it tells them why they can't: \"Terminal must be unlocked to make any changes\". The work also covered the lock and unlock flow, the idle screen, getting back to the Android launcher, the status bar and a revamp of network settings.",
+        text: "Being locked doesn't stop it telling you things. If something goes wrong while the terminal is locked, like losing its connection to the point of sale, it still says so. And if someone tries to change a setting, it tells them why they can't: \"Terminal must be unlocked to make any changes\". The work also covered the lock and unlock flow, the idle screen, getting back to the Android launcher, the status bar and a revamp of network settings.",
       },
       { type: "chapter", id: "dx6000", title: "DX6000: a new terminal for CBA", short: "DX6000" },
       {
@@ -1658,7 +1658,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Each terminal maker also has its own SDK and its own payment app. The screens that read the card belong to that payment app, not to us. So a purchase is really a handoff: our app takes the amount, hands over to the terminal to read the card, then picks the result back up. Part of the job was making that seam invisible.",
+        text: "Each terminal maker also has its own SDK and its own payment app. The screens that read the card belong to that payment app, not to us. So a purchase is really a handoff: our app takes the amount, hands over to the terminal to read the card, then picks the result back up. Part of my job was making that handoff feel like one smooth flow.",
       },
       { type: "diagram", name: "terminals" },
       {
@@ -1710,7 +1710,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Words do a lot of the work" },
       {
         type: "p",
-        text: "A lot of the drop in support requests came from words. I rewrote the messages, labels and errors in plain language. Each one says what happened and what to do next. On a small screen, a clear sentence often beats a new screen.",
+        text: "A lot of the drop in support requests came from better wording. I rewrote the messages, labels and errors in plain language, so each one says what happened and what to do next. On a small screen, fixing a sentence is often quicker than designing a new screen.",
       },
       { type: "h2", text: "One design, every bank" },
       {
@@ -1730,9 +1730,9 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "list",
         items: [
-          "Support tickets are research. They tell you which screen to fix first",
-          "On a terminal, the fastest fix is often a better sentence",
-          "Designing for many brands at once makes you separate the decision from the decoration",
+          "Support tickets are some of the best research you can get. They show you which screen to fix first",
+          "On a terminal, rewriting a sentence is often the fastest fix",
+          "Designing for many brands at once forced us to separate how something works from how it looks",
         ],
       },
     ],
@@ -1829,7 +1829,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Getting everyone into design" },
       {
         type: "p",
-        text: "A weekly design update went to the whole company: what was changing, and why. It invited feedback from people outside design. Teams talked to each other more, non-designers got a real say, and the work felt more open.",
+        text: "I sent a weekly design update to the whole company, covering what was changing and why, and asked for feedback from people outside design. Teams talked to each other more, and people who weren't designers got a real say.",
       },
       { type: "h2", text: "What I took away" },
       {
