@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { site } from "@/content/site";
 import { Portrait } from "./Portrait";
+import { Coffee } from "./Coffee";
 
 export function Hero() {
   // Load sequence: everything marked .ld rises in once, right after mount.
@@ -25,7 +26,10 @@ export function Hero() {
         </a>
       </div>
       </div>
-      <Portrait />
+      <div className="portrait-wrap">
+        <Portrait />
+        <Coffee />
+      </div>
       </div>
     </section>
   );
