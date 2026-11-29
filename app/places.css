@@ -55,12 +55,10 @@ body,body.ruled,body.plain{background-image:none;font-size:16px}
 .hero h1{display:block;font-family:var(--font-serif);font-weight:300;font-size:clamp(38px,5.6vw,58px);line-height:1.06;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
 .hero .sub{margin-top:20px;font-size:17px;line-height:1.55;color:var(--ink-2);max-width:44ch}
 .cta{margin-top:30px}
-.portrait{rotate:0deg;border-radius:var(--radius);width:clamp(180px,22vw,250px);aspect-ratio:4/5;box-shadow:none;background:var(--paper-2)}
-.portrait .photo{opacity:1;object-position:50% 20%}
-.portrait .face{opacity:0}
+.portrait{rotate:0deg;border-radius:var(--radius);width:clamp(180px,22vw,250px);aspect-ratio:1;box-shadow:none;background:var(--paper-2)}
+.portrait .photo{opacity:1;object-position:50% 30%}
 .portrait:hover{rotate:0deg;scale:1;background:var(--paper-2)}
-.portrait:hover .photo{opacity:0}
-.portrait:hover .face{opacity:1}
+.portrait:hover .photo{opacity:1}
 
 /* buttons: ink pills, one accent never used as a fill */
 .btn{height:44px;padding-inline:20px;border-radius:999px;border-color:var(--rule);background:transparent;font-weight:500}
@@ -162,3 +160,4 @@ body,body.ruled,body.plain{background-image:none;font-size:16px}
 .card .thumb.wide img{object-fit:contain;padding:6%}
 /* one serif headline per section: the contact line drops to body size */
 .contact .big{font-family:var(--font-sans);font-weight:400;font-size:clamp(18px,2vw,21px);letter-spacing:-.005em;line-height:1.5;color:var(--ink-2);max-width:34ch}
+@media (max-width:820px){.hero-grid .portrait{display:block;width:112px;order:-1;margin-bottom:8px}}
