@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const cs = getCaseStudy(slug);
   if (!cs) return {};
-  return { title: `${cs.title}, ${cs.subtitle}`, description: cs.summary, openGraph: { images: ["/og.png"] } };
+  return { title: `${cs.title}, ${cs.subtitle}`, description: cs.summary };
 }
 
 const Check = () => (
