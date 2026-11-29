@@ -6,7 +6,7 @@ export function Experience() {
       <h2 id="experience">Experience</h2>
       <div className="xp rv">
         {site.experience.map((r) => (
-          <div className={`r${r.current ? " now" : ""}`} key={r.when + r.role}>
+          <div className="r" key={r.when + r.role}>
             <span className="y">{r.when}</span>
             <div>
               <b>

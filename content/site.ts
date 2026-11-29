@@ -6,8 +6,8 @@ export const site = {
   url: "https://eeyernng.com",
   location: "Sydney, Australia",
   hero: {
-    lede: "I design products end to end, then write the React that ships them.",
-    sub: "Principal Product Designer at Integrated Research in Sydney. Design systems, gnarly enterprise flows, and the copy in between.",
+    lede: "I make complicated products feel simple.",
+    sub: "Product designer in Sydney, most recently Principal at Integrated Research. Design systems, payments and health claiming, and I build what I design.",
   },
   how: [
     {
@@ -24,7 +24,7 @@ export const site = {
     },
   ],
   experience: [
-    { when: "Apr 2026 - now", role: "Principal Product Designer", where: "at Integrated Research (ASX: IRI)", current: true },
+    { when: "Apr - Nov 2026", role: "Principal Product Designer", where: "at Integrated Research (ASX: IRI)" },
     { when: "Jun 2022 - Mar 2026", role: "Senior Product Designer", where: "at mx51, Series B fintech" },
     { when: "Feb - Jun 2022", role: "Founding Designer / Product Owner", where: "at Zenbly / XODA" },
     { when: "Feb 2021 - Feb 2022", role: "UX Growth and Marketing Lead", where: "at WithYouWithMe" },

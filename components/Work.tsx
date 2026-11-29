@@ -4,6 +4,8 @@ import { projects, type Project } from "@/content/projects";
 import Link from "next/link";
 import Image from "next/image";
 import { getCaseStudy } from "@/content/case-studies";
+import { CardArt } from "./CardArt";
+import { cardArt } from "@/content/card-art";
 
 const Check = () => (
   <svg className="chk" viewBox="0 0 18 18" aria-hidden="true">
@@ -48,8 +50,10 @@ export function Work() {
             const cover = getCaseStudy(p.slug)?.cover;
             const inner = (
               <>
-                <div className={`thumb${cover ? " photo" : ""}${cover && cover.width / cover.height > 1.9 ? " wide" : ""}`} style={{ ["--tint" as string]: `var(--${p.tint})` }}>
-                  {cover ? (
+                <div className={`thumb${cardArt[p.slug] ? " art" : cover ? " photo" : ""}${!cardArt[p.slug] && cover && cover.width / cover.height > 1.9 ? " wide" : ""}`} style={{ ["--tint" as string]: `var(--${p.tint})` }}>
+                  {cardArt[p.slug] ? (
+                    <CardArt slug={p.slug} fallback={<p.Sketch />} />
+                  ) : cover ? (
                     <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes="(max-width: 560px) 100vw, 560px" />
                   ) : (
                     <p.Sketch />
