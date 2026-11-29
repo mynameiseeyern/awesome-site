@@ -134,3 +134,13 @@
 .cs .plate .dl-side{color:var(--pi2)}
 .plate .dl-side b{color:var(--pi);font-weight:400}
 @media (max-width:560px){.shots.n4 .shots-row{display:flex}}
+
+/* provisioning: access model */
+.am{min-width:520px;display:flex;flex-direction:column;gap:6px}
+.am-row{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:6px;align-items:stretch}
+.am-row>span{padding:11px 12px;border-radius:8px;background:var(--pcell);font-size:13.5px;line-height:1.4;color:var(--pi)}
+.am-h>span{background:none;padding:0 12px 4px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--pi3)}
+.am-row .am-role{background:#fff;color:var(--plate);font-weight:500}
+.am-where{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.am-where i{font-style:normal;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid var(--pi2)}
+.am-where i.all{background:#fff;color:var(--plate);border-color:#fff}

@@ -39,7 +39,9 @@ export const cardArt: Record<string, CardArt> = {
   "provisioning-portal": {
     plate: "#1F4F3C",
     field: ["#D5E2D8", "#3E8E68", "#A9D3B5", "#1F4F3C"],
-    label: "Provisioning portal", // no screens cleared yet: a plain skeleton, no invented content
+    label: "Provisioning portal",
+    frames: [f("provisioning.webp", 890, 1040)],
+    toast: "In sync",
   },
   "westpac-health-claiming": {
     plate: "#1F1C4F", // Westpac GEL Hero navy

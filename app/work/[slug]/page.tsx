@@ -12,8 +12,9 @@ import { Label, Recipe } from "@/components/Label";
 import { PicassoShowcase } from "@/components/PicassoShowcase";
 import { healthDiagrams } from "@/components/HealthDiagrams";
 import { dibbyDiagrams } from "@/components/DibbyDiagrams";
+import { provisioningDiagrams } from "@/components/ProvisioningDiagrams";
 
-const diagrams = { ...healthDiagrams, ...dibbyDiagrams };
+const diagrams = { ...healthDiagrams, ...dibbyDiagrams, ...provisioningDiagrams };
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));

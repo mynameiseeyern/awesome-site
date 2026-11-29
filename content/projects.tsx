@@ -107,8 +107,8 @@ export const projects: Project[] = [
   {
     slug: "provisioning-portal",
     title: "Provisioning portal",
-    blurb: "The internal control plane DevSecOps uses to stand up and manage customer tenants.",
-    notes: ["Tenant lifecycle","Shared control plane","DevSecOps"],
+    blurb: "Two consoles for the Iris platform: IR provisions a customer, then the customer runs their own access.",
+    notes: ["Tenant lifecycle","Shared control plane","Access model"],
     company: "Integrated Research",
     years: "2026",
     role: "Product designer, working directly with DevSecOps",
@@ -120,6 +120,7 @@ export const projects: Project[] = [
       "Admin permissions and audit visibility",
     ],
     tint: "mint",
+    href: "/work/provisioning-portal",
     Sketch: () => (
       <svg viewBox="0 0 380 170" aria-hidden="true">
         <rect className="fill" x="40" y="34" width="300" height="104" rx="5" />
