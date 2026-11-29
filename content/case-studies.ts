@@ -261,6 +261,10 @@ export const caseStudies: CaseStudy[] = [
           "A launch film made with Runway, about the night out rather than a tour of screens",
         ],
       },
+      {
+        type: "p",
+        text: "Dibby also lives in the chat itself, as a WhatsApp sticker pack. Plans start in the group chat, so that's where the brand should be. Every time someone sends a Dibby sticker, the whole group sees Dibby, even if they've never heard of the app.",
+      },
       { type: "h2", text: "What I did" },
       {
         type: "list",
