@@ -9,6 +9,9 @@ import { BrandProcess } from "@/components/BrandProcess";
 import { Label, Recipe } from "@/components/Label";
 import { PicassoShowcase } from "@/components/PicassoShowcase";
 import { healthDiagrams } from "@/components/HealthDiagrams";
+import { dibbyDiagrams } from "@/components/DibbyDiagrams";
+
+const diagrams = { ...healthDiagrams, ...dibbyDiagrams };
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -95,7 +98,7 @@ function Render({ b }: { b: Block }) {
     case "note":
       return <blockquote className="aside">{b.text}</blockquote>;
     case "diagram": {
-      const D = healthDiagrams[b.name];
+      const D = diagrams[b.name];
       return <D />;
     }
     case "decision":

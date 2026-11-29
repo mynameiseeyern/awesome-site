@@ -19,6 +19,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "dibby",
+    title: "Dibby",
+    blurb: "My own social app for group plans that actually happen, taken from idea to App Store on my own.",
+    notes: ["No app to join", "0 to 1", "Web and iOS"],
+    company: "Personal project",
+    years: "2026",
+    role: "Founder, designer and engineer",
+    lead:
+      "A group-planning app for uni students and Gen Z. Make a plan, drop one link in the group chat, and your mates vote and say they're in with no app or account. I did the research, product calls, design system, brand, code and launch.",
+    did: [
+      "Product strategy, scope and launch plan",
+      "Every flow on web and iOS, plus the design system",
+      "Brand, Dibby the character and the launch film",
+      "Next.js web app and Expo iOS and Android app",
+    ],
+    tint: "yellow",
+    href: "/work/dibby",
+    Sketch: () => (
+      <svg viewBox="0 0 380 170" aria-hidden="true">
+        <rect className="fill" x="146" y="18" width="88" height="134" rx="12" />
+        <path d="M160 46h44M160 60h58M160 74h30" />
+        <rect className="fill" x="160" y="122" width="60" height="16" rx="5" />
+        <rect className="fill" x="52" y="44" width="70" height="26" rx="8" />
+        <rect className="fill" x="258" y="80" width="70" height="26" rx="8" />
+        <path d="M62 57h40M268 93h34" />
+        <circle cx="300" cy="44" r="7" />
+      </svg>
+    ),
+  },
+  {
     slug: "clarion",
     title: "Clarion",
     blurb: "An endpoint widget plus a fleet dashboard for contact-centre IT, on IR's Iris AI platform.",
