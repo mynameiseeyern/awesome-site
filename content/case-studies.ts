@@ -139,9 +139,9 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "decision",
-        problem: "When an app is free, people wonder how it makes money.",
-        chose: "Every feature is free, and the website answers \"so what's the catch?\" up front. If places ever pay to be suggested, they'll be clearly marked, and they still won't get extra votes.",
-        why: "The vote only works if it's fair. If a restaurant could pay to win, nobody would trust it.",
+        problem: "For uni students, any cost is a reason not to join. And a group plan only works if everyone in the group can get in.",
+        chose: "Every feature is free, so there's nothing stopping anyone from joining. Money can come later from student deals and a few useful ads, handpicked for what students actually need, and never able to change a vote.",
+        why: "A group app is only as good as the number of friends on it. Free gets more people signing up and building their crews first. Useful deals make sense once there's a community to offer them to.",
       },
       {
         type: "decision",
