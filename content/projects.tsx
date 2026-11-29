@@ -132,6 +132,36 @@ export const projects: Project[] = [
     ),
   },
   {
+    slug: "iris",
+    title: "Iris AI chat",
+    blurb: "Why operators couldn't trust IR's AI chat, four questions to fix it, and a prototype of what better looks like.",
+    notes: ["Trust in AI", "Evidence first", "Prototype"],
+    company: "Integrated Research",
+    years: "2026",
+    role: "Product designer: testing, workshop and prototype",
+    lead:
+      "An open-ended look at Iris, the AI chat inside Prognosis. I tested it like an operator, checked every answer against the page, and found the real problem was trust, not missing features. The product managers ranked four themes, and I built a clickable prototype of the fixes.",
+    did: [
+      "Operator-style testing, re-tested to rule out demo data",
+      "Four themes written as operators' questions",
+      "Ranking workshop for product managers",
+      "Clickable prototype and a shared failure checklist",
+    ],
+    tint: "rose",
+    href: "/work/iris",
+    Sketch: () => (
+      <svg viewBox="0 0 380 170" aria-hidden="true">
+        <rect className="fill" x="40" y="30" width="190" height="110" rx="5" />
+        <path d="M40 50h190M58 70h80M58 86h110M58 102h64" />
+        <rect className="fill" x="248" y="30" width="92" height="110" rx="5" />
+        <rect className="fill" x="276" y="44" width="54" height="16" rx="8" />
+        <rect className="fill" x="258" y="70" width="72" height="40" rx="5" />
+        <path d="M266 82h48M266 94h30" />
+        <circle cx="266" cy="124" r="5" />
+      </svg>
+    ),
+  },
+  {
     slug: "westpac-health-claiming",
     title: "Westpac Health: Claim Now",
     blurb: "A 0 to 1 health claiming terminal for Westpac, built to take on HICAPS.",

@@ -43,6 +43,13 @@ export const cardArt: Record<string, CardArt> = {
     frames: [f("provisioning.webp", 890, 1040)],
     toast: "In sync",
   },
+  iris: {
+    plate: "#5A1F3C",
+    field: ["#EBD8DE", "#C24A78", "#E9A9BF", "#5A1F3C"],
+    label: "Iris",
+    frames: [f("iris.webp", 378, 962)],
+    toast: "From your Prognosis data",
+  },
   "westpac-health-claiming": {
     plate: "#1F1C4F", // Westpac GEL Hero navy
     field: ["#E9D5CC", "#D9381E", "#E9A27A", "#7A2140"],
