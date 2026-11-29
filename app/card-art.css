@@ -36,10 +36,18 @@
 .ca-skel span i:first-child{width:34%}.ca-skel span i:nth-child(2){width:22%}
 .ca-skel span em{margin-left:auto;width:14%;height:44%;border-radius:999px;background:#CFE6D8}
 .ca-skel span:nth-child(4) em{background:#F2DDC4}
-.ca.play .ca-pane{animation:ca-in 1s .15s var(--ease) forwards}
-.ca.play .ca-stage.fan .ca-pane:last-child{animation-delay:.32s}
+/* hover: the glass rides a slow wave. --amp eases in and out, so nothing snaps or restarts */
+@property --amp{syntax:"<number>";inherits:true;initial-value:0}
+.ca{--amp:0;transition:--amp .7s var(--ease)}
+.card:hover .ca{--amp:1}
+.ca.play .ca-pane{animation:ca-in 1s .15s var(--ease) forwards,ca-wave 3.6s ease-in-out infinite}
+.ca.play .ca-stage.fan .ca-pane:last-child{animation-delay:.32s,-1.2s}
 .ca.play .ca-press{animation:ca-press .5s 1.35s ease}
-.ca.play .ca-toast{animation:ca-in .7s 1.7s var(--ease) forwards}
+.ca.play .ca-toast{animation:ca-in .7s 1.7s var(--ease) forwards,ca-wave 3.6s -.9s ease-in-out infinite}
+@keyframes ca-wave{
+  0%,100%{translate:0 0;rotate:0deg}
+  25%{translate:0 calc(var(--amp) * -6px);rotate:calc(var(--amp) * -.6deg)}
+  75%{translate:0 calc(var(--amp) * 3px);rotate:calc(var(--amp) * .6deg)}}
 .ca.play .f2{animation:ca-swap 7s 1.8s ease-in-out infinite}
 @keyframes ca-in{to{opacity:1;transform:rotate(var(--tilt,0deg))}}
 @keyframes ca-press{0%{opacity:0}35%{opacity:.35}100%{opacity:0}}
