@@ -5,6 +5,7 @@ import { ChapterSpy } from "@/components/ChapterSpy";
 import { cardArt } from "@/content/card-art";
 import { notFound } from "next/navigation";
 import { CaseNav } from "@/components/CaseNav";
+import { StickerChat } from "@/components/StickerChat";
 import type { Metadata } from "next";
 import { caseStudies, getCaseStudy, type Block } from "@/content/case-studies";
 import { Nav } from "@/components/Nav";
@@ -107,6 +108,8 @@ function Render({ b }: { b: Block }) {
       const D = diagrams[b.name];
       return <D />;
     }
+    case "stickerchat":
+      return <StickerChat caption={b.caption} />;
     case "decision":
       return (
         <div className="decision">

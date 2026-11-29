@@ -19,6 +19,7 @@ export type Block =
   | { type: "links"; items: { label: string; href: string }[] } // external links, e.g. a live demo
   | { type: "screens"; text: string } // dashed slot for screens still to be added, like the peek panel's
   | { type: "diagram"; name: "blueprint" | "mids" | "failures" | "passcodes" | "patients" | "loop" | "ladder" | "stack" | "access" | "terminals" } // components/HealthDiagrams.tsx, components/DibbyDiagrams.tsx
+  | { type: "stickerchat"; caption?: string } // the Dibby sticker chat, components/StickerChat.tsx
   | { type: "decision"; problem: string; chose: string; why: string; instead?: string }; // one design call, stated plainly
 
 export type CaseStudy = {
@@ -270,12 +271,8 @@ export const caseStudies: CaseStudy[] = [
         text: "Plans start in the group chat, so that's where the brand should be. Every time someone sends a Dibby sticker, the whole group sees Dibby, even if they've never heard of the app.",
       },
       {
-        type: "figure",
-        src: "/work/dibby/stickers.webp",
-        alt: "A mock-up of a WhatsApp group chat called The crew. Mia asks about dinner on Friday, Sam replies with a heaps keen sticker and Kai with 47 messages, Jordan asks who is organising, and the reply says a plan is on Dibby, with an on it sticker. The sticker tray shows dibs, I'm in, locked in, spin for it, split to the cent, MVP, ate no crumbs, main character, we're cooked and no cap",
-        caption: "The real stickers in a mock-up chat. Each one is something people already say when making plans",
-        width: 3200,
-        height: 2000,
+        type: "stickerchat",
+        caption: "Try it: pick a sticker and send it to the group. These are the real packs, in a pretend chat",
       },
       { type: "h2", text: "What I did" },
       {

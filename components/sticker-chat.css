@@ -1,0 +1,43 @@
+/* The Dibby sticker chat (components/StickerChat.tsx): a pretend WhatsApp group on the case study plate. */
+.sticker-chat .sc-phone{border-radius:16px;overflow:hidden;background:#EFE7DE;color:#111;font-family:var(--font-sans);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+.sc-top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F6F6F6;border-bottom:1px solid #E2E2E2}
+.sc-avatar{width:38px;height:38px;flex:none;border-radius:50%;background:#E4E0F7;display:grid;place-items:center;font-size:19px}
+.sc-title{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.sc-title b{font-size:15.5px;font-weight:600}
+.sc-title small{font-size:12.5px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-reset{margin-left:auto;flex:none;font:inherit;font-size:12.5px;color:#555;background:#fff;border:1px solid #DDD;border-radius:999px;padding:5px 12px;cursor:pointer}
+.sc-reset:hover{color:#111;border-color:#BBB}
+
+.sc-log{height:clamp(300px,42vw,380px);overflow-y:auto;padding:16px 18px 10px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth;
+  background-image:radial-gradient(rgba(120,95,70,.08) 1.2px,transparent 1.3px);background-size:18px 18px;overscroll-behavior:contain}
+.sc-msg{display:flex;flex-direction:column;align-items:flex-start;max-width:78%}
+.sc-msg.me{align-self:flex-end;align-items:flex-end}
+.sc-name{font-size:12px;font-weight:600;margin:0 0 2px 4px}
+.sc-bubble{background:#fff;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:15px;line-height:1.35;box-shadow:0 1px 1px rgba(0,0,0,.07)}
+.sc-msg.me .sc-bubble{background:#D9FDD3;border-radius:14px 14px 4px 14px}
+.sc-msg.st img{width:clamp(96px,16vw,128px);height:auto;display:block}
+.sc-msg.me.st img{animation:sc-pop .35s cubic-bezier(.34,1.56,.64,1) both}
+.sc-msg:not(.me).st img{animation:sc-pop .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes sc-pop{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+.sc-typing .sc-bubble{display:flex;gap:4px;padding:12px 14px}
+.sc-typing .sc-bubble i{width:6px;height:6px;border-radius:50%;background:#999;animation:sc-dot 1s infinite ease-in-out}
+.sc-typing .sc-bubble i:nth-child(2){animation-delay:.15s}.sc-typing .sc-bubble i:nth-child(3){animation-delay:.3s}
+@keyframes sc-dot{0%,80%,100%{opacity:.3;translate:0 0}40%{opacity:1;translate:0 -3px}}
+
+.sc-tray{background:#F6F6F6;border-top:1px solid #E2E2E2;padding:10px 12px 12px}
+.sc-tabs{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.sc-tabs button{font:inherit;font-size:13px;color:#555;background:none;border:0;border-radius:999px;padding:5px 11px;cursor:pointer}
+.sc-tabs button i{font-style:normal;color:#999;margin-left:3px}
+.sc-tabs button.on{background:#fff;color:#111;box-shadow:0 0 0 1px #DDD}
+.sc-hint{margin-left:auto;font-size:12px;color:#888}
+.sc-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:clamp(72px,11vw,92px);gap:4px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding-bottom:4px;overscroll-behavior-x:contain}
+.sc-pick{scroll-snap-align:start;border:0;background:none;padding:4px;border-radius:12px;cursor:pointer;transition:background .2s,scale .2s}
+.sc-pick:hover{background:#E9E9E9}
+.sc-pick:active{scale:.92}
+.sc-pick:focus-visible,.sc-tabs button:focus-visible,.sc-reset:focus-visible{outline:2px solid #4B36C9;outline-offset:2px}
+.sc-pick img{width:100%;height:auto;display:block}
+
+@media (max-width:560px){.sc-hint{display:none}.sc-msg{max-width:88%}}
+@media (prefers-reduced-motion:reduce){.sc-msg.st img,.sc-typing .sc-bubble i{animation:none}.sc-log{scroll-behavior:auto}}
