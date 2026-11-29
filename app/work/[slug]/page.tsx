@@ -125,6 +125,25 @@ function Render({ b }: { b: Block }) {
           {b.text}
         </div>
       );
+    case "shots":
+      return (
+        <figure className={`plate shots n${b.items.length}`}>
+          <div className="plate-top" aria-hidden="true" />
+          <div className="shots-row" role="img" aria-label={b.alt}>
+            {b.items.map(([file, label], i) => (
+              <div className="shot" key={file}>
+                <div className="shot-img">
+                  <Image src={`${b.dir}/${file}`} alt="" width={360} height={640} sizes="(max-width: 800px) 45vw, 240px" />
+                </div>
+                <span className="shot-label">
+                  <i>{String(i + 1).padStart(2, "0")}</i> {label}
+                </span>
+              </div>
+            ))}
+          </div>
+          {b.caption && <figcaption>{b.caption}</figcaption>}
+        </figure>
+      );
     case "figure":
       return (
         <figure className="plate shot">
