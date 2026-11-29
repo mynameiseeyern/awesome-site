@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CasePoster } from "@/components/CardArt";
+import { cardArt } from "@/content/card-art";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies, getCaseStudy, type Block } from "@/content/case-studies";
@@ -126,8 +127,11 @@ function Render({ b }: { b: Block }) {
       );
     case "figure":
       return (
-        <figure>
-          <Image src={b.src} alt={b.alt} width={b.width} height={b.height} sizes="(max-width: 800px) 100vw, 760px" />
+        <figure className="plate shot">
+          <div className="plate-top" aria-hidden="true" />
+          <div className="plate-img">
+            <Image src={b.src} alt={b.alt} width={b.width} height={b.height} sizes="(max-width: 800px) 100vw, 760px" />
+          </div>
           {b.caption && <figcaption>{b.caption}</figcaption>}
         </figure>
       );
@@ -143,7 +147,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <>
       <Nav />
-      <main id="top" className="cs">
+      <main id="top" className="cs" style={{ ["--plate" as string]: cardArt[cs.slug]?.plate ?? "#1D2228", ["--plate-name" as string]: JSON.stringify(cs.title) }}>
         <div className="cs-layout">
         <article>
           <Link className="back" href="/#work">

@@ -11,26 +11,31 @@ export type CardArt = {
   toast?: string; // a real confirmation from the product, slides in after
   press?: { right: string; bottom: string; width: string; height: string }; // tap on a real button
   dark?: boolean; // dark field: glass and label adjust
+  plate: string; // deep colour for the case study's figure plates
 };
 
 const f = (src: string, w: number, h: number): Frame => ({ src: `/work/cards/${src}`, w, h });
 
 export const cardArt: Record<string, CardArt> = {
   clarion: {
+    plate: "#1E3AA8",
     field: ["#CFDDEB", "#3B7DD8", "#9CC8EE", "#1F3E7A"],
     label: "Clarion widget",
     frames: [f("clarion-a.webp", 445, 362), f("clarion-b.webp", 445, 362)],
   },
   picasso: {
+    plate: "#3C2A7A",
     field: ["#DCD5EE", "#7B5BD6", "#C9B6F2", "#3C2A7A"],
     label: "Picasso",
     frames: [f("picasso.webp", 1200, 552)],
   },
   "provisioning-portal": {
+    plate: "#1F4F3C",
     field: ["#D5E2D8", "#3E8E68", "#A9D3B5", "#1F4F3C"],
     label: "Provisioning portal", // no screens cleared yet: a plain skeleton, no invented content
   },
   "westpac-health-claiming": {
+    plate: "#8E1B22",
     field: ["#E9D5CC", "#D9381E", "#E9A27A", "#7A2140"],
     label: "Claim Now",
     frames: [f("westpac.webp", 720, 926)],
@@ -38,16 +43,19 @@ export const cardArt: Record<string, CardArt> = {
     press: { right: "4.4%", bottom: "3.4%", width: "44.6%", height: "11.6%" },
   },
   chameleon: {
+    plate: "#1D2228",
     field: ["#EADBC9", "#D9381E", "#F2C230", "#3B6FD8"],
     fan: true,
     frames: [f("chameleon-cba.webp", 360, 608), f("chameleon-westpac.webp", 540, 912)],
   },
   "merchant-experience-app": {
+    plate: "#8A3410",
     field: ["#F1DCC3", "#E8781E", "#F3B66B", "#9A3B12"],
     label: "Tipping",
     frames: [f("merchant.webp", 360, 560)],
   },
   xoda: {
+    plate: "#1D2228",
     field: ["#2B2C30", "#4A4D55", "#7E828B", "#121316"],
     label: "XODA",
     frames: [f("xoda.webp", 850, 606)],
