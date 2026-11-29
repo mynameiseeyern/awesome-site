@@ -42,7 +42,7 @@ export const cardArt: Record<string, CardArt> = {
     label: "Provisioning portal", // no screens cleared yet: a plain skeleton, no invented content
   },
   "westpac-health-claiming": {
-    plate: "#8E1B22",
+    plate: "#1F1C4F", // Westpac GEL Hero navy
     field: ["#E9D5CC", "#D9381E", "#E9A27A", "#7A2140"],
     label: "Claim Now",
     frames: [f("westpac.webp", 720, 926)],

@@ -156,6 +156,9 @@ body,body.ruled,body.plain{background-image:none;font-size:16px}
 .bp-stages span,.pd-h span{font-family:var(--font-mono);font-size:10.5px}
 /* nav spans the window so its backdrop isn't a box the width of the column */
 .top.col{width:100%;padding-inline:max(20px,calc((100% - 760px) / 2))}
+/* case study pages: the nav lines up with the wider reading column plus label */
+.top.col.wide{padding-inline:max(20px,calc((100% - 1100px) / 2))}
+@media (max-width:1099px){.top.col.wide{padding-inline:max(20px,calc((100% - 760px) / 2))}}
 /* very wide covers (e.g. Picasso) sit inside the frame instead of being cropped */
 .card .thumb.wide img{object-fit:contain;padding:6%}
 /* one serif headline per section: the contact line drops to body size */

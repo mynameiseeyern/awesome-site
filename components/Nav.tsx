@@ -1,9 +1,9 @@
 import { ThemeToggle } from "./ThemeToggle";
 import { site } from "@/content/site";
 
-export function Nav() {
+export function Nav({ wide = false }: { wide?: boolean }) {
   return (
-    <header className="top col">
+    <header className={`top col${wide ? " wide" : ""}`}>
       <a className="name" href="/#top">
         {site.name}
       </a>
