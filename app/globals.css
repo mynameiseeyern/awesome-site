@@ -150,8 +150,8 @@ img,svg{display:block;max-width:100%}
 .peek li .chk{width:18px;height:18px;flex:none;margin-top:3px}
 .peek li .chk *{stroke:var(--line);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .peek li .chk .tick{stroke:var(--primary);stroke-width:2.2}
-.peek .ph{margin-top:24px;padding:14px 16px;font-size:13px;color:var(--ink-3);border:1.5px dashed var(--rule);border-radius:10px}
-.peek .ph .hand{font-size:19px}
+.peek .ph,.cs .ph{margin-top:24px;padding:14px 16px;font-size:13px;color:var(--ink-3);border:1.5px dashed var(--rule);border-radius:10px}
+.peek .ph .hand,.cs .ph .hand{font-size:19px}
 
 /* how I work */
 .todos{margin-top:22px;display:grid}

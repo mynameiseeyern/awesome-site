@@ -117,6 +117,7 @@ export const projects: Project[] = [
       "Delivery alongside engineering through to release",
     ],
     tint: "rose",
+    href: "/work/westpac-health-claiming",
     Sketch: () => (
       <svg viewBox="0 0 380 170" aria-hidden="true">
         <rect className="fill" x="146" y="18" width="88" height="140" rx="12" />
@@ -168,6 +169,7 @@ export const projects: Project[] = [
       "About 60% lift in feature usage, 30% fewer related support tickets",
     ],
     tint: "peach",
+    href: "/work/merchant-experience-app",
     Sketch: () => (
       <svg viewBox="0 0 380 170" aria-hidden="true">
         <rect className="fill" x="130" y="18" width="120" height="136" rx="10" />
