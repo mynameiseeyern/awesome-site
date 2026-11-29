@@ -9,6 +9,7 @@ import { CrayonFilter } from "@/components/Crayon";
 import { BrandProcess } from "@/components/BrandProcess";
 import { Label, Recipe } from "@/components/Label";
 import { PicassoShowcase } from "@/components/PicassoShowcase";
+import { healthDiagrams } from "@/components/HealthDiagrams";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -94,6 +95,10 @@ function Render({ b }: { b: Block }) {
       );
     case "note":
       return <div className="aside hand">{b.text}</div>;
+    case "diagram": {
+      const D = healthDiagrams[b.name];
+      return <D />;
+    }
     case "decision":
       return (
         <div className="decision">

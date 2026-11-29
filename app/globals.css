@@ -451,3 +451,71 @@ a.card{color:inherit}
 .cs .decision dd{margin:0;font-size:15px;line-height:1.55}
 .cs .decision dd.chose{font-weight:600}
 @media (max-width:560px){.cs .decision dl{grid-template-columns:1fr;gap:2px}.cs .decision dd{margin-bottom:8px}}
+/* Health diagrams (components/HealthDiagrams.tsx): redrawn FigJam boards in the site's style */
+.cs figure.dg{background:none;overflow:visible;border-radius:0;margin-top:34px;padding-top:20px;border-top:1px solid var(--rule)}
+.dg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dg-head h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.dg-head .hand{font-size:20px;font-weight:500;transform:rotate(-2deg)}
+.dg svg *{stroke:var(--line);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dg svg .fill{fill:var(--paper)}
+.dg svg .dashed{stroke-dasharray:4 4}
+.dg svg .dot{fill:var(--line);stroke:none}
+.dg svg .pen{stroke:var(--pen)}
+.dg svg text{stroke:none;fill:var(--ink-2);font-size:10px;font-weight:600;letter-spacing:.06em;font-family:var(--font-sans)}
+.cs .dg .dg-foot{margin-top:14px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:none}
+.dg-foot b{color:var(--ink);font-weight:600}
+/* blueprint */
+.dg-scroll{overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.bp{min-width:680px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.35}
+.bp-row{display:grid;grid-template-columns:96px repeat(5,minmax(0,1fr));gap:6px}
+.bp-stages span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:0 4px 2px}
+.bp-stages span.hot{color:var(--ink);font-weight:600}
+.bp-name{font-weight:600;font-size:12.5px;align-self:center;padding-right:6px}
+.bp-cell{border-radius:8px;padding:8px 9px;background:color-mix(in srgb,var(--tint) 70%,var(--paper));min-height:52px}
+.bp-cell.empty{background:none;border:1.5px dashed var(--rule)}
+.bp-cell.hot:not(.empty){box-shadow:inset 0 0 0 1.5px var(--line)}
+.bp-line{margin:2px 0 0 96px;border-top:1.5px dashed var(--rule);font-size:10.5px;color:var(--ink-3);padding-top:3px;letter-spacing:.02em}
+/* provider / MID matrix */
+.mid-grid{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mid-card{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.45}
+.mid-card .art{border-radius:10px;background:color-mix(in srgb,var(--tint) 55%,var(--paper-2));aspect-ratio:220/120;padding:6px}
+.mid-card .art svg{width:100%;height:100%;display:block}
+.mid-card h4{margin:8px 0 0;font-size:14.5px;font-weight:600}
+.cs .dg .mid-card p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.45}
+/* failure paths */
+.fp{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.fp-start{display:flex;align-items:center;gap:6px}
+.fill-chip{display:inline-block;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;white-space:nowrap;background:var(--paper)}
+.fp-arrow{width:40px;height:20px}
+.fp-list{list-style:none;margin:0;padding:0 0 0 14px;border-left:1.5px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.fp-list li{display:grid;grid-template-columns:130px 1fr;gap:2px 14px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--tint) 70%,var(--paper));font-size:13.5px;line-height:1.4;position:relative}
+.fp-list li::before{content:"";position:absolute;left:-15px;top:50%;width:12px;border-top:1.5px solid var(--line)}
+.fp-label{font-weight:600;grid-row:span 2}
+.fp-what{color:var(--ink-2)}
+.fp-then{color:var(--ink)}
+/* passcodes */
+.pc{margin-top:16px;display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;align-items:center}
+.pc-box{border-radius:10px;padding:14px;background:color-mix(in srgb,var(--tint) 60%,var(--paper-2));font-size:13.5px}
+.pc-box h4{margin:0;font-size:14.5px;font-weight:600}
+.cs .dg .pc-box p{margin:2px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.45}
+.pc-people{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.pc-people span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--paper);border:1.5px solid var(--line)}
+.pc-people span.added{border-style:dashed}
+.cs .dg .pc .pc-note{margin-top:8px;font-size:12.5px}
+.pc-moves{display:flex;flex-direction:column;gap:14px;font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.pc-move svg{width:60px;height:20px;display:block;margin-bottom:2px}
+.pc-move b{color:var(--ink);font-weight:600}
+/* patient defaults */
+.pd{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-width:440px}
+.pd-row{display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;align-items:center}
+.pd-h span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.pd-row svg{width:40px;height:20px}
+.pd-chips{display:flex;gap:6px}
+.pd-chips i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;border:1.5px solid var(--line);background:var(--paper)}
+.pd-chips i.pick{background:var(--rose);border-color:var(--pen)}
+@media (max-width:640px){
+  .mid-grid{grid-template-columns:1fr}
+  .fp{grid-template-columns:1fr}.fp-arrow{transform:rotate(90deg)}
+  .fp-list li{grid-template-columns:1fr}.fp-label{grid-row:auto}
+  .pc{grid-template-columns:1fr}.pc-move svg{transform:rotate(90deg)}.pc-move.rejoin svg{transform:rotate(90deg)}
+}
