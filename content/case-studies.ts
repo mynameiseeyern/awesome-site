@@ -151,11 +151,11 @@ export const caseStudies: CaseStudy[] = [
       { type: "h3", text: "3. A vote you can trust" },
       {
         type: "decision",
-        problem: "Dibby needs to make money one day, and the obvious way is paying for placement. But if a bar can buy its way up the list, the group stops trusting the result.",
-        instead: "Paid spots in the vote, or a premium tier for organisers",
-        chose: "Everything is free. If sponsored spots ever arrive, they'll be labelled Sponsored, get no extra votes, and won't use your data to target you. And the vote itself is built to mean something: up to three picks each, but never as many as there are options.",
-        why: "The vote is the product. A result people trust is the only reason to use Dibby over a poll in the chat.",
-        cost: "No money for now. It only works if Dibby gets big enough that labelled, useful deals are worth offering.",
+        problem: "Polls in a group chat don't decide anything. Everyone ticks every option to be nice, it ends in a tie, and the plan goes back to \"whatever works for everyone\".",
+        instead: "A plain poll where you can tick as many options as you like",
+        chose: "Everyone going gets up to three picks, but never as many as there are options, so you always have to leave something out. The top pick wins. Anyone who's in can add a place, and the organiser can switch to one vote each, or ask people to cross out the days they can't do.",
+        why: "A vote only helps if it can actually pick a winner. Making people choose is what turns \"I'm easy\" into a booking.",
+        cost: "It's more rules than a poll, and someone's second favourite will always lose.",
       },
       { type: "h3", text: "4. Money without the awkwardness" },
       {
@@ -165,6 +165,10 @@ export const caseStudies: CaseStudy[] = [
         chose: "Dibby works out who owes what and shows the PayID. You pay in your own bank app. Only you and the person who paid see your share. Everyone else sees a summary like \"4 of 6 settled\".",
         why: "Nobody should be called out in front of the group. And an app that never touches your money is one less thing to trust.",
         cost: "Dibby never sees the money, so it can't take a cut of it. And for groups that don't want to do the maths, there's a wheel: spin it, and the loser shouts.",
+      },
+      {
+        type: "p",
+        text: "Money stays out of planning too. Dibby is free, with no premium tier. If ads ever come, they'll live in Places, a separate part of Dibby for finding spots, and never in the planning flow or the vote.",
       },
       {
         type: "p",
@@ -214,7 +218,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Then they vote on where to go, with photos from Google Maps. Anyone who's in can add a place. The organiser can switch to one vote each, or ask people to cross out the days they can't do.",
+        text: "Then they vote on where to go, with photos from Google Maps.",
       },
       {
         type: "shots",
