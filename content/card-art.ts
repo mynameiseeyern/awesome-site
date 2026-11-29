@@ -21,7 +21,7 @@ export const cardArt: Record<string, CardArt> = {
     plate: "#4B36C9",
     field: ["#E4E0F7", "#6B4EFF", "#C9F23F", "#3A2A9E"],
     label: "dibby",
-    frames: [f("dibby-vote.webp", 440, 954)],
+    frames: [f("dibby-vote.webp", 780, 1688)],
     toast: "10 in. Squeeze in!",
   },
   clarion: {
