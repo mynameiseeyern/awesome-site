@@ -390,7 +390,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Colour was the hard part. Some colours are too light for white text on a button. The easy fix is dark text instead, but then buttons look different in every brand. So Picasso darkens the colour just enough for white text to pass the accessibility standard. Between brands, only the hue changes. And a red brand doesn't change what red means: errors stay red everywhere.",
+        text: "Colour was the hard part. Some colours are too light for white text on a button. The easy fix is dark text instead, but then buttons look different in every brand. So Picasso darkens the colour just enough for white text to pass the accessibility standard. Between brands, only the hue changes.",
+      },
+      {
+        type: "p",
+        text: "Status colours never change with the brand. Green always means healthy, amber means a warning and red means something's wrong, whatever colour the brand is.",
       },
       { type: "h2", text: "Rules an AI can read" },
       {
