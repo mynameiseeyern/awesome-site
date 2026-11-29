@@ -993,14 +993,57 @@ export const caseStudies: CaseStudy[] = [
         text: "The product managers who'd decide priorities rarely used Iris. They were focused on other parts of Prognosis. So the workshop couldn't depend on knowing the product.",
       },
       {
-        type: "decision",
-        problem: "If ranking needs Iris experience, the one person who knows it best sets the order.",
-        chose: "Everyone ranked on two questions anyone can answer: how bad is it when it happens, and how often would an operator hit it? Votes were silent, then we talked about where they split.",
-        why: "The product managers know their customers. They didn't need to know Iris to judge what would hurt them.",
+        type: "p",
+        text: "I ran it as one hour on a FigJam board, in four zones you work through in order: a 15-minute walkthrough of the four themes, 20 minutes ranking them, 15 minutes discussing where votes split, and 10 minutes on what we still didn't know. The ground rules sat at the top of the board: themes, not features; one idea per sticky; no Iris experience needed; and findings come from a demo environment, so they're observations, not measurements.",
+      },
+      {
+        type: "figure",
+        src: "/work/iris/workshop-board.webp",
+        alt: "The Iris UX playback workshop board in FigJam: a Start here zone with the agenda and ground rules, then zones for the four themes, ranking, discussion and close, and a parking lot of solution ideas underneath",
+        caption: "The whole board. Start here, then the four themes, ranking, discussion and close, with a parking lot below for solution ideas",
+        width: 2400,
+        height: 1331,
       },
       {
         type: "p",
-        text: "I suggested Context and Trust as high priority. The room put Trust first, then Context, then Guidance, then Readability. Guidance moved above Readability. People also added what was missing, like answers needing to show their sources, and to be easy to export and share.",
+        text: "Each theme had a card with what we saw, one real example from testing, and what needs to be true afterwards. That gave people enough to judge a theme without having used Iris.",
+      },
+      {
+        type: "decision",
+        problem: "If ranking needs Iris experience, the one person who knows it best sets the order.",
+        chose: "Everyone ranked on two questions anyone can answer: how bad is it when it happens, and how often would an operator hit it? Votes were silent stamps, thumbs up for high impact and thumbs down for lower, then we talked about where they split.",
+        why: "The product managers know their customers. They didn't need to know Iris to judge what would hurt them.",
+      },
+      {
+        type: "figure",
+        src: "/work/iris/workshop-ranking.webp",
+        alt: "The ranking zone: four theme cards above a line with thumbs-up stamps, the same cards below the line with thumbs-down stamps, and a final order card reading Trust, Context, Guidance, Readability",
+        caption: "The ranking. Trust drew the most high-impact votes and Readability the most lower-impact ones. The final order is on the right",
+        width: 1940,
+        height: 810,
+      },
+      {
+        type: "p",
+        text: "I'd suggested Context and Trust as high priority. The room put Trust first, then Context, then Guidance, then Readability. Trust got six high-impact votes and Context four. Readability got five lower-impact votes and finished below Guidance.",
+      },
+      {
+        type: "p",
+        text: "In the discussion, people added what was missing. Answers should show their sources, the way some AI search tools do. Answers should be easy to export and share. And the same answer should work for someone who knows the system well and someone who doesn't, with just enough detail to act on.",
+      },
+      {
+        type: "p",
+        text: "Solution ideas weren't banned, just parked. Anything that started with \"we need\" went to a parking lot under the theme it would help, so the ranking stayed about problems. The session closed on what we still didn't know:",
+      },
+      {
+        type: "list",
+        items: [
+          "Who uses Iris today, how often, and for what?",
+          "What have clients actually said about it?",
+          "Which data does Iris read, how fresh is it, and should it match the page?",
+          "Is page sharing off by default on purpose?",
+          "Should Iris answer questions about using Prognosis itself?",
+          "Keyboard and screen-reader gaps: a fifth theme, or work for the design system?",
+        ],
       },
       { type: "h2", text: "Showing what better looks like" },
       {
