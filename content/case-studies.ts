@@ -205,7 +205,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "The small stuff came from testers. Messenger and Instagram open links in their own little browser, which can put someone on a plan twice. So the page offers to open in Safari, and the organiser can merge the doubles.",
+        text: "The small stuff came from testers. Messenger and Instagram open links in their own little browser, which can sign someone up twice and leave duplicate accounts on a plan. So the page offers to open in Safari instead, and the organiser can merge the duplicate accounts.",
       },
       {
         type: "p",

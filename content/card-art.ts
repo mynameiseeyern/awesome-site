@@ -12,6 +12,7 @@ export type CardArt = {
   press?: { right: string; bottom: string; width: string; height: string }; // tap on a real button
   dark?: boolean; // dark field: glass and label adjust
   plate: string; // deep colour for the case study's figure plates
+  mascot?: { src: string; still: string }; // a character beside the screen; still is shown when motion is reduced
 };
 
 const f = (src: string, w: number, h: number): Frame => ({ src: `/work/cards/${src}`, w, h });
@@ -23,6 +24,7 @@ export const cardArt: Record<string, CardArt> = {
     label: "dibby",
     frames: [f("dibby-vote.webp", 780, 1688)],
     toast: "10 in. Squeeze in!",
+    mascot: { src: "/work/cards/dibby-hi.webp", still: "/work/cards/dibby-hi-still.webp" },
   },
   clarion: {
     plate: "#1E3AA8",
