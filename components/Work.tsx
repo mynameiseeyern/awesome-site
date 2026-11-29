@@ -1,4 +1,5 @@
 "use client";
+import "@/app/bean.css";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/content/projects";
 import Link from "next/link";
@@ -8,9 +9,9 @@ import { CardArt } from "./CardArt";
 import { cardArt } from "@/content/card-art";
 
 const Check = () => (
-  <svg className="chk" viewBox="0 0 18 18" aria-hidden="true">
-    <rect x="2" y="2" width="14" height="14" rx="4" />
-    <path className="tick" d="M5 9.5l2.8 2.8L13 6.5" />
+  <svg className="chk lbean" viewBox="0 0 18 18" aria-hidden="true">
+    <ellipse className="bean-body" cx="9" cy="9" rx="5.6" ry="7.6" transform="rotate(32 9 9)" />
+    <path className="bean-crease" d="M6.2 3.6c2.2 1.7 1.2 4 2.6 5.6s1.6 3.6 1 5.4" transform="rotate(32 9 9) translate(1.4 -.3)" />
   </svg>
 );
 
