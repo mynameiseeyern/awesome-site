@@ -102,9 +102,9 @@ export const projects: Project[] = [
   },
   {
     slug: "westpac-health-claiming",
-    title: "Westpac health claiming",
-    blurb: "A regulated health claims flow on the payment terminal, designed end to end.",
-    notes: ["Regulated flow","Accessibility","Discovery"],
+    title: "Westpac Health: Claim Now",
+    blurb: "A 0 to 1 health claiming terminal for Westpac, built to take on HICAPS.",
+    notes: ["0 to 1","Research","Designed for failure"],
     company: "mx51",
     years: "2023 - 2025",
     role: "Lead product designer",

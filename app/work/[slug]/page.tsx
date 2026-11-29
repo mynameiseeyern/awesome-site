@@ -94,6 +94,25 @@ function Render({ b }: { b: Block }) {
       );
     case "note":
       return <div className="aside hand">{b.text}</div>;
+    case "decision":
+      return (
+        <div className="decision">
+          <dl>
+            <dt>The problem</dt>
+            <dd>{b.problem}</dd>
+            {b.instead && (
+              <>
+                <dt>Instead of</dt>
+                <dd>{b.instead}</dd>
+              </>
+            )}
+            <dt>We chose</dt>
+            <dd className="chose">{b.chose}</dd>
+            <dt>Why</dt>
+            <dd>{b.why}</dd>
+          </dl>
+        </div>
+      );
     case "screens":
       return (
         <div className="ph">

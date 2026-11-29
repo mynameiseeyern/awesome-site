@@ -444,3 +444,10 @@ a.card{color:inherit}
   .pic-kpis{grid-template-columns:1fr}
   .pic-swatches,.pic-swatches.chart{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+/* Decision card: the call, the alternative, and why (case studies) */
+.cs .decision{margin-top:22px;padding:18px 20px;border:1.5px solid var(--rule);border-radius:12px;background:var(--paper-2)}
+.cs .decision dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:10px 16px}
+.cs .decision dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.cs .decision dd{margin:0;font-size:15px;line-height:1.55}
+.cs .decision dd.chose{font-weight:600}
+@media (max-width:560px){.cs .decision dl{grid-template-columns:1fr;gap:2px}.cs .decision dd{margin-bottom:8px}}
