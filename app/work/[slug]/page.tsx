@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CasePoster } from "@/components/CardArt";
+import { ChapterSpy } from "@/components/ChapterSpy";
 import { cardArt } from "@/content/card-art";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -129,6 +130,12 @@ function Render({ b }: { b: Block }) {
           {b.text}
         </div>
       );
+    case "chapter":
+      return (
+        <h2 className="chapter" id={b.id}>
+          {b.title}
+        </h2>
+      );
     case "shots":
       return (
         <figure className={`plate shots n${b.items.length}`}>
@@ -184,6 +191,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {cs.title} <span>{cs.subtitle}</span>
             </h1>
           </CasePoster>
+          {cs.body.some((x) => x.type === "chapter") && (
+            <nav className="chapters" aria-label="In this case study">
+              {cs.body.flatMap((x) => (x.type === "chapter" ? [x] : [])).map((c, i) => (
+                <a key={c.id} href={`#${c.id}`}>
+                  <i>{String(i + 1).padStart(2, "0")}</i> {c.short}
+                </a>
+              ))}
+            </nav>
+          )}
+          {cs.body.some((x) => x.type === "chapter") && <ChapterSpy />}
           <p className="demo-note">All product screens in this case study use made-up demo data. Names, businesses, numbers and IDs are not real customers, and anything identifying has been blurred.</p>
           <div className="bag-inline">
             <Label cs={cs} />

@@ -9,6 +9,7 @@ export type Block =
   | { type: "list"; items: string[] }
   | { type: "numbered"; items: string[] }
   | { type: "figure"; src: string; alt: string; caption?: string; width: number; height: number }
+  | { type: "chapter"; id: string; title: string; short: string } // a numbered section; a case study with chapters gets a sticky sub-nav
   | { type: "shots"; dir: string; items: [file: string, label: string][]; alt: string; caption?: string; ratio?: string } // individual screens exported from Figma, laid out on the plate
   | { type: "note"; text: string } // handwritten aside
   | { type: "process" } // Chameleon's "creating a new brand" diagram, components/BrandProcess.tsx
@@ -1390,7 +1391,7 @@ export const caseStudies: CaseStudy[] = [
       alt: "Three merchant app screens: the CBA-branded home screen, a confirm tip amount prompt, and the terminal settings menu",
     },
     summary:
-      "When you pay at a café, the machine on the counter is running an app. The business uses it to take payments, close the day, run reports and set things up. At mx51, that app went out under every bank's brand. I led features for those businesses across two teams, including tipping, receipts and offline payments. People used what we shipped about 60% more, and support requests about it fell by about 30%.",
+      "When you pay at a café, the machine on the counter is running an app. The business uses it to take payments, close the day, run reports and set things up. At mx51, that app went out under every bank's brand. I led features for those businesses across two teams for almost four years: a new home screen, terminal reporting, terminal nicknames, secure mode, a point-of-sale concept, and CBA's new DX6000 terminal, along with tipping, receipts and offline payments. People used what we shipped about 60% more, and support requests about it fell by about 30%.",
     label: {
       origin: "mx51, Sydney",
       producer: "Ee, lead designer, with two teams",
@@ -1413,6 +1414,9 @@ export const caseStudies: CaseStudy[] = [
     impact: [
       "Businesses used the features we shipped about 60% more",
       "Support requests about them fell by about 30%",
+      "Two standalone home screens, tested with 36 people in Maze before they were built",
+      "Shift reports, sales reports and running totals on the terminal itself",
+      "CBA's Essential Max rebuilt for a brand new terminal, the Ingenico DX6000",
       "Tipping, tip limits, receipt settings and offline payments redesigned for the terminal",
       "Words rewritten across the app, so businesses could sort things out without calling",
       "Designed once and shipped to every bank in its own brand, through Chameleon",
@@ -1438,6 +1442,132 @@ export const caseStudies: CaseStudy[] = [
       {
         type: "p",
         text: "We had two teams and more requests than time. So I picked work by asking where businesses were getting stuck. Interviews, testing, recordings of real sessions and support tickets kept pointing at the same three things: tipping, receipts and offline payments. Features that existed, but people couldn't find or didn't trust.",
+      },
+      { type: "chapter", id: "home-screen", title: "A home screen for standalone terminals", short: "Home screen" },
+      {
+        type: "p",
+        text: "Most terminals run standalone, with no point of sale behind them. Their idle screen was a plain \"ready\" screen, and CBA and some businesses told us it was getting in the way. People also found it hard to tell whether a terminal was standalone or connected to a point of sale.",
+      },
+      {
+        type: "p",
+        text: "So we designed two home screens a business could choose between. Keypad view lets staff key in an amount the moment they pick up the terminal, add amounts together like a calculator ($10, then $2) and switch between a purchase and a split bill. Tile view brings a few common functions forward onto the home screen.",
+      },
+      {
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["home-keypad.webp", "Keypad view"], ["home-split.webp", "Split bill"], ["home-tiles.webp", "Tile view"]],
+        alt: "Three standalone home screens: the keypad view with $10.00 entered, the keypad switched to split bill, and the tile view with purchase, split bill and refund",
+        caption: "Keypad view, switched to split bill, and tile view. The business picks which one their terminal opens on",
+      },
+      {
+        type: "p",
+        text: "Before building it, we tested both in Maze with 36 people: 29 mx51 staff and 7 people from our bank partners. It was our first time using Maze, and it got real feedback in front of us early, from people we'd struggle to book a session with.",
+      },
+      {
+        type: "decision",
+        problem: "Only about 60% of testers found where to change the home screen. Many looked under operating mode instead.",
+        instead: "Leaving it under its own heading in terminal settings",
+        chose: "Moved the home screen setting under operating mode, where people were already looking.",
+        why: "The setting was where it made sense to us, not where people went to find it.",
+      },
+      {
+        type: "decision",
+        problem: "Over 85% of our partners' testers made a $10 plus $2 purchase on the keypad first time, but some weren't sure whether to press Next or Purchase.",
+        chose: "Moved the Purchase button to the far left and gave it a selected state, so it reads as the transaction you're in, not a second button to press.",
+        why: "Two buttons that both seem to mean \"go\" will slow down someone with a queue.",
+      },
+      {
+        type: "p",
+        text: "Not every result led to a change. For split bills, 71% of testers preferred tiles and 29% the keypad, and plenty entered the amount first and chose split bill after. That's a preference, not a problem, so we left both ways working. It did show that some people weren't sure what a split bill is, so the prompt was worth rewording from \"Enter split bill amount\" to \"Enter total amount\".",
+      },
+      { type: "chapter", id: "reporting", title: "Terminal reporting: shifts, sales and running totals", short: "Reporting" },
+      {
+        type: "p",
+        text: "At the end of a shift, a manager wants to know what came through this terminal, not what the whole business did. Terminal reporting brought that onto the terminal itself, in one menu split into two jobs: sales and transaction monitoring, and shift reporting.",
+      },
+      {
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["rep-menu.webp", "Reporting menu"], ["rep-shift.webp", "Shift report"], ["rep-running.webp", "Running totals"]],
+        alt: "The terminal reporting menu, a shift report with totals by card type, and running totals with time elapsed and print options",
+        caption: "The reporting menu, a shift report broken down by card, and running totals with print only or print and reset",
+      },
+      {
+        type: "p",
+        text: "Shift reports run for any start and end time, including a shift that crosses midnight, and a business can save presets like \"Morning shift\" so they don't type the times every day. Running totals keep counting from whenever they were last reset, with the time elapsed on screen.",
+      },
+      {
+        type: "p",
+        text: "Most of the design was in the edges: no printer attached, no transactions in the shift, a shift that hasn't ended yet, and resets. Resetting running totals can't be undone, so it asks first: \"This will reset the current running total. Do you wish to proceed?\". We also put a clickable prototype in front of people in Maze before it went to build.",
+      },
+      { type: "chapter", id: "litepos", title: "LitePOS: a point of sale on the terminal", short: "LitePOS" },
+      {
+        type: "p",
+        text: "Small businesses often don't have a point of sale at all, just the terminal. LitePOS was a concept for putting a simple one on the terminal: a product catalogue with favourites and photos, a cart with quantities, and paying for it all in one go or splitting it by item.",
+      },
+      {
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["lite-catalogue.webp", "Catalogue"], ["lite-cart.webp", "Cart"], ["lite-empty.webp", "Empty state"]],
+        alt: "LitePOS screens: a product catalogue grid with a manual entry tile, a cart of 14 items totalling $126, and the empty state inviting the business to key in an amount or set up products",
+        caption: "The catalogue, the cart, and the first-run screen: key in a sale now, or set up products when you're ready",
+      },
+      {
+        type: "p",
+        text: "The first screen mattered most. A business shouldn't have to build a catalogue before taking its first payment, so the empty state offers both: key in a sale amount to get started, or set up products for faster checkout. Manual entry stays as the first tile in the catalogue too, for anything that isn't in it.",
+      },
+      {
+        type: "p",
+        text: "Split by item covers the classic table of friends: pick what you had, pay, and the terminal shows what's left (\"$68.00 remaining after this payment\") until everything's paid. LitePOS stayed a concept, but it shaped how we thought about the home screen.",
+      },
+      { type: "chapter", id: "nicknames", title: "Terminal nicknames", short: "Nicknames" },
+      {
+        type: "p",
+        text: "A caf\u00e9 with two terminals has two identical machines and two receipts that look the same. A nickname fixes that: name each terminal in its settings, like \"Front counter\", and the name shows at the bottom of the home screen and at the top of the receipts it prints, including settlement and shift receipts.",
+      },
+      {
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["nick-settings.webp", "Set a nickname"], ["dx-tiles.webp", "On the home screen"], ["nick-receipt.webp", "On the receipt"]],
+        alt: "Setting a terminal nickname in terminal settings, the nickname Front counter shown at the bottom of the home screen, and a settlement receipt headed Terminal Nickname Front Counter",
+        caption: "Name it once in settings. It shows on the home screen and on every receipt the terminal prints",
+      },
+      {
+        type: "p",
+        text: "It's a small feature with a long tail. It touched settings, the home screen, every printed report, and how the business could find the terminal again when talking to support.",
+      },
+      { type: "chapter", id: "secure-mode", title: "Secure mode: a terminal that can't be changed by accident", short: "Secure mode" },
+      {
+        type: "p",
+        text: "Terminals sit on counters where customers and new staff can reach them. Secure mode locks a terminal down so it can take payments, but its settings, its connection to the point of sale and the device underneath can't be changed until it's unlocked.",
+      },
+      {
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        ratio: "320/480",
+        items: [["secure-unlocked.webp", "Unlocked"], ["secure-locked.webp", "Locked"], ["secure-issue.webp", "Connection issue"]],
+        alt: "Secure mode on a smaller terminal: the unlocked idle screen, a locked screen explaining the terminal must be unlocked to make changes, and a connection issue message",
+        caption: "Unlocked, locked with a reason when someone tries to change something, and a connection problem shown without unlocking",
+      },
+      {
+        type: "p",
+        text: "Locked shouldn't mean silent. If something goes wrong while the terminal is locked, like losing its connection to the point of sale, it still says so. And if someone tries to change a setting, it tells them why they can't: \"Terminal must be unlocked to make any changes\". The work also covered the lock and unlock flow, the idle screen, getting back to the Android launcher, the status bar and a revamp of network settings.",
+      },
+      { type: "chapter", id: "dx6000", title: "DX6000: a new terminal for CBA", short: "DX6000" },
+      {
+        type: "p",
+        text: "In 2025, CBA launched Essential Max on the Ingenico DX6000, a terminal we hadn't designed for before. That meant reworking the app for a new screen and new hardware, then rebuilding the features CBA's businesses relied on. As always, we designed it in Gecko, mx51's own brand, and it shipped in CBA's.",
+      },
+      {
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["dx-keypad.webp", "Purchase"], ["dx-tiles.webp", "Home, tiles"]],
+        alt: "Essential Max on the DX6000: the purchase keypad with $100 entered, and the tile home screen",
+        caption: "The purchase keypad and the tile home screen, reworked for the DX6000, shown here in Gecko",
+      },
+      {
+        type: "p",
+        text: "We shipped in rounds: a split bill toggle, changing passcodes, terminal settings renamed and restructured, manual settlement and a pre-settlement enquiry. Then tipping, surcharges, cashout, limits, receipts in one place and settlement history. Along the way I took CBA through the flows, and the work fed a user guide for their customer pilot.",
       },
       { type: "h2", text: "Tipping, without the surprises" },
       {
