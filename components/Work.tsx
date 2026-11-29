@@ -45,6 +45,7 @@ export function Work() {
         <h2 id="work">
           Selected work
         </h2>
+        <p className="demo-note">Every product screen on this site uses made-up demo data, not real customer information.</p>
         <div className="grid">
           {projects.map((p, i) => {
             const cover = getCaseStudy(p.slug)?.cover;

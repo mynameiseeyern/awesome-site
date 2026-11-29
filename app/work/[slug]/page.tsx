@@ -184,6 +184,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {cs.title} <span>{cs.subtitle}</span>
             </h1>
           </CasePoster>
+          <p className="demo-note">All product screens in this case study use made-up demo data. Names, businesses, numbers and IDs are not real customers, and anything identifying has been blurred.</p>
           <div className="bag-inline">
             <Label cs={cs} />
           </div>
