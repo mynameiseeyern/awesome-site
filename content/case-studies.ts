@@ -139,9 +139,9 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "decision",
-        problem: "Students are wary of anything free. There's usually a catch.",
-        chose: "Everything is free, and the website says so, with a \"so what's the catch?\" section. If sponsored spots ever appear, they'll be labelled and never touch the vote.",
-        why: "If people think the vote is for sale, the vote means nothing. And the vote is the product.",
+        problem: "When an app is free, people wonder how it makes money.",
+        chose: "Every feature is free, and the website answers \"so what's the catch?\" up front. If places ever pay to be suggested, they'll be clearly marked, and they still won't get extra votes.",
+        why: "The vote only works if it's fair. If a restaurant could pay to win, nobody would trust it.",
       },
       {
         type: "decision",
