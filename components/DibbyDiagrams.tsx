@@ -111,17 +111,17 @@ export function DibbyStack() {
     <figure className="dg plate">
       <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
-        <h3>How it&apos;s built</h3>
+        <h3>What&apos;s behind it</h3>
       </div>
       <div className="dl-stack">
         <div className="dl-tier">
           <div className="dl-box" style={t("lavender")}>
-            <b>iOS and Android app</b>
-            <span>Expo, Expo Router, NativeWind</span>
+            <b>iPhone and Android app</b>
+            <span>Built with Expo, one codebase for both</span>
           </div>
           <div className="dl-box" style={t("lavender")}>
-            <b>Web app and plan pages</b>
-            <span>Next.js on Vercel, Sydney</span>
+            <b>Website and plan pages</b>
+            <span>Next.js, hosted in Sydney</span>
           </div>
         </div>
         <div className="dl-joins" aria-hidden="true">
@@ -130,8 +130,8 @@ export function DibbyStack() {
           </svg>
         </div>
         <div className="dl-box dl-wide dl-hub" style={t("sky")}>
-          <b>One API, /api/v1</b>
-          <span>The app never talks to the database directly. Shapes are typed once in packages/shared</span>
+          <b>One shared server</b>
+          <span>The website and the app ask it for everything, so they always agree</span>
         </div>
         <div className="dl-joins" aria-hidden="true">
           <svg viewBox="0 0 400 34" preserveAspectRatio="none">
@@ -141,11 +141,11 @@ export function DibbyStack() {
         <div className="dl-tier dl-four">
           <div className="dl-box" style={t("mint")}>
             <b>Supabase</b>
-            <span>Postgres with row-level security, sign-in codes</span>
+            <span>Stores plans, and only shows them to the right people</span>
           </div>
           <div className="dl-box" style={t("yellow")}>
             <b>Claude Haiku</b>
-            <span>Dibby in the chat, only after you say yes</span>
+            <span>The AI behind Dibby, only after you say yes</span>
           </div>
           <div className="dl-box" style={t("peach")}>
             <b>Google Places</b>
@@ -157,11 +157,11 @@ export function DibbyStack() {
           </div>
         </div>
         <div className="dl-side">
-          <b>packages/ui</b> one tokens.json generates the web theme, the native theme and the contrast checks.{" "}
-          <b>packages/shared</b> bill maths, votes, plan access and start times, unit tested once for both apps.
+          <b>Shared look:</b> one file of colours and fonts styles both the website and the app, and checks text is readable.{" "}
+          <b>Shared rules:</b> bill splitting, votes and who can see a plan are written and tested once, for both.
         </div>
       </div>
-      <figcaption>A pnpm monorepo. Web and app share the same tokens, types and rules, so a fix lands in both.</figcaption>
+      <figcaption>Everything lives in one project, so a fix lands in the website and the app at the same time.</figcaption>
     </figure>
   );
 }

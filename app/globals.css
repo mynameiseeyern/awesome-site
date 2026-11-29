@@ -549,9 +549,19 @@ a.card{color:inherit}
 .dl-joins svg{display:block;width:100%;height:30px}
 .dl-joins svg *{vector-effect:non-scaling-stroke}
 .cs .dg .dl-side{margin-top:14px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
-.dl-side b{color:var(--ink);font-weight:600;font-family:var(--font-mono,ui-monospace),monospace;font-size:12.5px}
+.dl-side b{color:var(--ink);font-weight:600}
 @media (max-width:640px){
   .cs .dl-loop{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dl-loop li::after{display:none}
   .dl-tier.dl-four{grid-template-columns:1fr 1fr}
 }
+
+/* Case study pages: the footer lines up with the reading column and label, and body text is one size */
+.cs .foot{width:min(100% - 40px,1100px)}
+@media (max-width:1099px){.cs .foot{width:min(100% - 40px,760px)}}
+.cs article>p,.cs article>ul.ticks,.cs article>ol{max-width:62ch}
+.cs article>ul.ticks li,.cs article>ol{font-size:16.5px;line-height:1.65;color:var(--ink-2)}
+.cs article>ul.ticks{gap:6px}
+.cs article>ul.ticks .chk{margin-top:5px}
+.cs .decision dd{font-size:15.5px;color:var(--ink-2)}
+.cs .decision dd.chose{color:var(--ink)}

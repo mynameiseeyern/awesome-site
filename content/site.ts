@@ -7,7 +7,7 @@ export const site = {
   location: "Sydney, Australia",
   hero: {
     lede: "I make complicated products feel simple.",
-    sub: "Product designer in Sydney, most recently Principal at Integrated Research. Design systems, payments and health claiming, and I build what I design.",
+    sub: "Product designer in Sydney and coffee enthusiast, hence the bag labels on every project. Most recently Principal at Integrated Research. Design systems, payments and health claiming, and I build what I design.",
   },
   how: [
     {
