@@ -9,6 +9,7 @@ export type Block =
   | { type: "list"; items: string[] }
   | { type: "numbered"; items: string[] }
   | { type: "figure"; src: string; alt: string; caption?: string; width: number; height: number }
+  | { type: "shots"; dir: string; items: [file: string, label: string][]; alt: string; caption?: string } // individual screens exported from Figma, laid out on the plate
   | { type: "note"; text: string } // handwritten aside
   | { type: "process" } // Chameleon's "creating a new brand" diagram, components/BrandProcess.tsx
   | { type: "video"; src: string; title: string; caption?: string } // Loom embed, 16:9
@@ -584,12 +585,11 @@ export const caseStudies: CaseStudy[] = [
         why: "A deferred payment depends on the patient coming back. Westpac's product lead argued for everything to happen at the point of exchange, and the research said the same.",
       },
       {
-        type: "figure",
-        src: "/work/westpac-health/claim-flow.webp",
-        alt: "Six Claim Now screens on Verifone T650P terminals, in order: home, select patient, select provider, select item, review claim and signature",
+        type: "shots",
+        dir: "/work/westpac-health/screens",
+        items: [["claim-home.webp", "Home"], ["claim-patient.webp", "Patient"], ["claim-provider.webp", "Provider"], ["claim-item.webp", "Item"], ["claim-review.webp", "Review"], ["claim-signature.webp", "Signature"]],
+        alt: "Six Claim Now screens in order: home, select patient, select provider, select item, review claim and signature",
         caption: "The core claim: tap the card, confirm the patient, pick the provider and items, review, send to the fund, sign. The gap payment follows on the same terminal",
-        width: 1946,
-        height: 760,
       },
       { type: "h2", text: "Decision 2: fewer taps through smarter defaults" },
       {
@@ -621,12 +621,11 @@ export const caseStudies: CaseStudy[] = [
       },
       { type: "diagram", name: "failures" },
       {
-        type: "figure",
-        src: "/work/westpac-health/healthpoint-timeouts.webp",
+        type: "shots",
+        dir: "/work/westpac-health/screens",
+        items: [["hpc-1.webp", "Sending to the fund"], ["hpc-2.webp", "Time out"], ["hpc-3.webp", "Back to home"]],
         alt: "Claim Now screens for a HealthPoint timeout: sending to the health fund, a timeout message, and the home screen afterwards",
         caption: "When HealthPoint doesn't answer, the claim is marked Unknown rather than guessed, and staff are told what to do next",
-        width: 1944,
-        height: 601,
       },
       { type: "h2", text: "A component library for health" },
       {
@@ -639,12 +638,11 @@ export const caseStudies: CaseStudy[] = [
         text: "Once engineering started, the work shifted to ten drops of refinements alongside the build. We removed the progress bar from the claim flow, aligned amount entry with the payment app, showed response codes for declined items on the review screen, persisted the date of service between items, and showed the adjusted gap on screen and on receipts.",
       },
       {
-        type: "figure",
-        src: "/work/westpac-health/main-flow.webp",
-        alt: "The full Claim Now main flow, sixteen screens from card read to the patient receipt",
-        caption: "The full main flow, from card read to the patient's receipt",
-        width: 1960,
-        height: 275,
+        type: "shots",
+        dir: "/work/westpac-health/screens",
+        items: [["flow-1.webp", "Home"], ["flow-2.webp", "Initialising"], ["flow-3.webp", "Patient number"], ["flow-4.webp", "Select provider"], ["flow-5.webp", "Select item"], ["flow-6.webp", "Item details"]],
+        alt: "The Claim Now happy path as first specced: home, initialising, patient number, select provider, select item and item details, with a red progress bar under each header",
+        caption: "The happy path as first specced in the core claim file. The red progress bar under each header was one of the things later drops removed",
       },
       { type: "h2", text: "What I did" },
       {
@@ -723,12 +721,11 @@ export const caseStudies: CaseStudy[] = [
       },
       { type: "note", text: "a queue at the counter is the real constraint" },
       {
-        type: "figure",
-        src: "/work/merchant-app/home-keypad.webp",
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["home.webp", "Home, CBA"], ["keypad.webp", "Purchase, Gecko"], ["payconfig.webp", "Payment configuration"]],
         alt: "Home screen in CBA branding, the purchase keypad in mx51's Gecko brand, and payment configuration toggles for cashout, split bill, surcharges and tipping",
         caption: "The same app in two brands: CBA's home screen, the Gecko keypad, and payment configuration",
-        width: 1600,
-        height: 860,
       },
       { type: "h2", text: "Start where merchants call for help" },
       {
@@ -747,12 +744,11 @@ export const caseStudies: CaseStudy[] = [
         why: "A $300 tip on a $2,000 bill might be right, so it should prompt, not block. The prompt says exactly what happened: \"A tip of $300 has been entered. Verify the amount is correct to proceed.\"",
       },
       {
-        type: "figure",
-        src: "/work/merchant-app/tipping-limits.webp",
-        alt: "Tipping settings with a maximum tipping amount and a tip amount warning, a confirm tip amount prompt for a $300 tip, and transaction limits with a read-only section",
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["tipping.webp", "Tipping"], ["tipwarn.webp", "Confirm tip"], ["limits.webp", "Limits"]],
+        alt: "Tipping settings with a maximum tipping amount and a tip amount warning, a confirm tip amount prompt, and transaction limits with a read-only section",
         caption: "Tipping settings, the confirmation when a tip looks too high, and limits with read-only values kept separate",
-        width: 1600,
-        height: 860,
       },
       { type: "h2", text: "Receipts and stored advice" },
       {
@@ -760,12 +756,11 @@ export const caseStudies: CaseStudy[] = [
         text: "Receipt settings were a common reason for support calls: what prints, when, and for whom. I reorganised them around what merchants actually wanted to change. Stored advice, where a terminal holds transactions while it's offline and sends them later, needed a UI that showed merchants what was waiting and what had gone through, so an offline moment didn't turn into a panic call.",
       },
       {
-        type: "figure",
-        src: "/work/merchant-app/receipts.webp",
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        items: [["menu.webp", "Settings"], ["rec1.webp", "Receipts"], ["rec2.webp", "Receipt footer"]],
         alt: "Terminal settings menu, receipt printing preferences, and a dialog to set a custom receipt footer",
         caption: "Receipts moved into one place in settings: printing preferences and a custom footer",
-        width: 1600,
-        height: 860,
       },
       { type: "h2", text: "Words as UI" },
       {
