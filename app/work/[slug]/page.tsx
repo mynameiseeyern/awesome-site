@@ -135,7 +135,7 @@ function Render({ b }: { b: Block }) {
           <div className="shots-row" role="img" aria-label={b.alt}>
             {b.items.map(([file, label], i) => (
               <div className="shot" key={file}>
-                <div className="shot-img">
+                <div className="shot-img" style={b.ratio ? { aspectRatio: b.ratio } : undefined}>
                   <Image src={`${b.dir}/${file}`} alt="" width={360} height={640} sizes="(max-width: 800px) 45vw, 240px" />
                 </div>
                 <span className="shot-label">

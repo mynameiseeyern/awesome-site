@@ -17,6 +17,13 @@ export type CardArt = {
 const f = (src: string, w: number, h: number): Frame => ({ src: `/work/cards/${src}`, w, h });
 
 export const cardArt: Record<string, CardArt> = {
+  dibby: {
+    plate: "#4B36C9",
+    field: ["#E4E0F7", "#6B4EFF", "#C9F23F", "#3A2A9E"],
+    label: "dibby",
+    frames: [f("dibby-vote.webp", 440, 954)],
+    toast: "10 in. Squeeze in!",
+  },
   clarion: {
     plate: "#1E3AA8",
     field: ["#CFDDEB", "#3B7DD8", "#9CC8EE", "#1F3E7A"],

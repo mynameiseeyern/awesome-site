@@ -25,12 +25,13 @@ const loop: { step: string; who: keyof typeof who; what: string }[] = [
 
 export function PlanLoop() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>The loop: a plan from start to the next one</h3>
         <div className="dl-key">
           {Object.entries(who).map(([k, v]) => (
-            <span key={k} style={t(v)}>
+            <span key={k} className={`r-${k.toLowerCase()}`} style={t(v)}>
               {k}
             </span>
           ))}
@@ -38,7 +39,7 @@ export function PlanLoop() {
       </div>
       <ol className="dl-loop">
         {loop.map((s, i) => (
-          <li key={s.step} style={t(who[s.who])}>
+          <li key={s.step} className={`r-${s.who.toLowerCase()}`} style={t(who[s.who])}>
             <span className="n">{String(i + 1).padStart(2, "0")}</span>
             <b>{s.step}</b>
             <span>{s.what}</span>
@@ -65,7 +66,8 @@ const levels = [
 
 export function EngagementLadder() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>Two people, three levels each</h3>
       </div>
@@ -106,7 +108,8 @@ export function EngagementLadder() {
 /* 3. How it's built: one monorepo, two front ends, one API */
 export function DibbyStack() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>How it&apos;s built</h3>
       </div>
@@ -126,7 +129,7 @@ export function DibbyStack() {
             <path d="M100 2v14h200V2M200 16v16" />
           </svg>
         </div>
-        <div className="dl-box dl-wide" style={t("sky")}>
+        <div className="dl-box dl-wide dl-hub" style={t("sky")}>
           <b>One API, /api/v1</b>
           <span>The app never talks to the database directly. Shapes are typed once in packages/shared</span>
         </div>

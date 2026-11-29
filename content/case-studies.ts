@@ -9,7 +9,7 @@ export type Block =
   | { type: "list"; items: string[] }
   | { type: "numbered"; items: string[] }
   | { type: "figure"; src: string; alt: string; caption?: string; width: number; height: number }
-  | { type: "shots"; dir: string; items: [file: string, label: string][]; alt: string; caption?: string } // individual screens exported from Figma, laid out on the plate
+  | { type: "shots"; dir: string; items: [file: string, label: string][]; alt: string; caption?: string; ratio?: string } // individual screens exported from Figma, laid out on the plate
   | { type: "note"; text: string } // handwritten aside
   | { type: "process" } // Chameleon's "creating a new brand" diagram, components/BrandProcess.tsx
   | { type: "video"; src: string; title: string; caption?: string } // Loom embed, 16:9
@@ -157,12 +157,12 @@ export const caseStudies: CaseStudy[] = [
         text: "The version that shipped in the app takes the best of both: full screen, one question a screen, big type, with Dibby asking each question and changing pose as you go. You can still type the whole plan in one go on the first screen. Time shortcuts are parts of the day (super early, arvo, night, late), not meal names, because plans happen at any time. Your name comes last, after you've already made something.",
       },
       {
-        type: "figure",
-        src: "/work/dibby/make-a-plan.webp",
+        type: "shots",
+        dir: "/work/dibby/screens",
+        ratio: "400/867",
+        items: [["hello.webp", "Hello"], ["what.webp", "What"], ["when.webp", "When"], ["name.webp", "Your name"]],
         alt: "Four iOS screens: Dibby says hello, what are we doing with Dumplings in Haymarket typed in, when are we going with Friday 4 December at 8pm picked, and last thing, what's your name",
         caption: "Hello, what, when and your name. Where sits between when and name: a spot you know, a vote, or three spots from Dibby",
-        width: 2028,
-        height: 1047,
       },
       {
         type: "decision",
@@ -176,12 +176,12 @@ export const caseStudies: CaseStudy[] = [
         text: "The plan is made once and shared as a link. Opening it shows the plan as a ticket: when, where, who's going, and \"You coming?\". The crew votes on places with photos and details pulled from Google Maps, and anyone who's in can add a place. You get up to three picks by default, never more than one fewer than the number of options, so a vote can't end in a tie of everything. The organiser can switch to one vote each, or have the crew cross out the days they can't make.",
       },
       {
-        type: "figure",
-        src: "/work/dibby/one-link.webp",
+        type: "shots",
+        dir: "/work/dibby/screens",
+        ratio: "440/954",
+        items: [["its-on.webp", "It's on"], ["guest.webp", "The guest"], ["vote.webp", "The vote"]],
         alt: "Three iOS screens: It's on, with a share to the group chat button; a guest landing on the plan with You coming and I'm in; and the crew vote with Din Tai Fung in front on three votes",
         caption: "It's on, the guest's first view, and the vote. The guest never sees a sign-up screen",
-        width: 1786,
-        height: 1156,
       },
       {
         type: "p",
