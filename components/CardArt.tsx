@@ -40,7 +40,7 @@ export function Ground({ field }: { field: string[] }) {
   );
 }
 
-function Screen({ frames, label, press, tilt, toast }: { frames: Frame[]; label?: string; press?: CSSProperties; tilt?: string; toast?: string }) {
+function Screen({ frames, label, press, tilt, toast, mascot }: { frames: Frame[]; label?: string; press?: CSSProperties; tilt?: string; toast?: string; mascot?: { src: string; still: string } }) {
   const r = frames[0].w / frames[0].h;
   return (
     <div className={`ca-pane${label ? "" : " bare"}`} style={{ ["--r" as string]: r, ["--tilt" as string]: tilt ?? "0deg" }}>
@@ -52,6 +52,13 @@ function Screen({ frames, label, press, tilt, toast }: { frames: Frame[]; label?
         ))}
         {press && <i className="ca-press" style={press} />}
       </div>
+      {mascot && (
+        <picture className="ca-mascot">
+          <source srcSet={mascot.still} media="(prefers-reduced-motion: reduce)" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={mascot.src} alt="" loading="lazy" decoding="async" />
+        </picture>
+      )}
       {toast && (
         <div className="ca-toast">
           <span className="dot" /> {toast}
@@ -72,7 +79,7 @@ export function CardArt({ slug, fallback }: { slug: string; fallback?: ReactNode
         {art.frames && art.fan ? (
           art.frames.map((fr, i) => <Screen key={fr.src} frames={[fr]} tilt={i ? "4deg" : "-4deg"} />)
         ) : art.frames ? (
-          <Screen frames={art.frames} label={art.label} press={art.press} toast={art.toast} />
+          <Screen frames={art.frames} label={art.label} press={art.press} toast={art.toast} mascot={art.mascot} />
         ) : (
           <div className="ca-pane" style={{ ["--r" as string]: 1.5 }}>
             <div className="ca-label">{art.label}</div>
