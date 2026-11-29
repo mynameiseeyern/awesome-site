@@ -7,7 +7,7 @@ export const site = {
   location: "Sydney, Australia",
   hero: {
     lede: "I design products end to end, then write the React that ships them.",
-    sub: "Principal Product Designer at Integrated Research in Sydney. Design systems, gnarly enterprise flows, and the copy in between.",
+    sub: "Principal Product Designer at Integrated Research in Sydney, and a coffee enthusiast, hence the bag labels on every project. Design systems, gnarly enterprise flows, and the copy in between.",
   },
   how: [
     {
