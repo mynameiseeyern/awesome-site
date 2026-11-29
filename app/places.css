@@ -164,3 +164,6 @@ body,body.ruled,body.plain{background-image:none;font-size:16px}
 /* one serif headline per section: the contact line drops to body size */
 .contact .big{font-family:var(--font-sans);font-weight:400;font-size:clamp(18px,2vw,21px);letter-spacing:-.005em;line-height:1.5;color:var(--ink-2);max-width:34ch}
 @media (max-width:820px){.hero-grid .portrait{display:block;width:112px;order:-1;margin-bottom:8px}}
+/* demo-data note: on the home page and under every case study's opening */
+.demo-note{margin:10px 0 0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;line-height:1.55;color:var(--ink-3);max-width:60ch}
+.cs p.demo-note{margin:-14px 0 24px;font-size:10.5px;line-height:1.55;color:var(--ink-3)}

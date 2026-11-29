@@ -864,7 +864,7 @@ export const caseStudies: CaseStudy[] = [
     squad: "2 product designers, 3 front-end engineers, 1 delivery manager",
     role: "Design lead for the system",
     cover: {
-      src: "https://framerusercontent.com/images/UCQJvZo2PCNk50KPUxMo0iypQ.jpg",
+      src: "/work/chameleon/cover.webp",
       width: 1440,
       height: 1024,
       alt: "Chameleon parts shown in three bank brands",
@@ -1279,7 +1279,7 @@ export const caseStudies: CaseStudy[] = [
     squad: "Madhavi and Teja (business analyst and tester), John Rahme (co-founder)",
     role: "Lead designer, first and only designer",
     cover: {
-      src: "https://framerusercontent.com/images/KF6NnfJ65MhOUotVteNpVEhcMYo.png",
+      src: "/work/xoda/landing.webp",
       width: 1440,
       height: 1024,
       alt: "XODA BIZ dashboard after the redesign",
@@ -1328,7 +1328,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "figure",
-        src: "https://framerusercontent.com/images/KF6NnfJ65MhOUotVteNpVEhcMYo.png",
+        src: "/work/xoda/landing.webp",
         width: 1440,
         height: 1024,
         alt: "XODA BIZ dashboard after the redesign",
@@ -1341,7 +1341,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "figure",
-        src: "https://framerusercontent.com/images/vHmKGmqeQH8B40aLdp81cQ9PpU.png",
+        src: "/work/xoda/lead.webp",
         width: 1440,
         height: 1118,
         alt: "Website booking prototype",
@@ -1349,7 +1349,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "figure",
-        src: "https://framerusercontent.com/images/IdJrvvFV679twDdwjPo1Gsjmz4.png",
+        src: "/work/xoda/scheduling.webp",
         width: 1440,
         height: 1395,
         alt: "Prototype screens for the website booking",
