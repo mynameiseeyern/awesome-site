@@ -17,7 +17,7 @@ export type Block =
   | { type: "code"; text: string; caption?: string } // monospace block
   | { type: "links"; items: { label: string; href: string }[] } // external links, e.g. a live demo
   | { type: "screens"; text: string } // dashed slot for screens still to be added, like the peek panel's
-  | { type: "diagram"; name: "blueprint" | "mids" | "failures" | "passcodes" | "patients" } // components/HealthDiagrams.tsx
+  | { type: "diagram"; name: "blueprint" | "mids" | "failures" | "passcodes" | "patients" | "loop" | "ladder" | "stack" } // components/HealthDiagrams.tsx, components/DibbyDiagrams.tsx
   | { type: "decision"; problem: string; chose: string; why: string; instead?: string }; // one design call, stated plainly
 
 export type CaseStudy = {
@@ -49,6 +49,216 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "dibby",
+    title: "Dibby",
+    subtitle: "Group plans that actually happen, taken from an idea to the App Store on my own",
+    date: "2026",
+    duration: "October 2026 to now, web live, iOS in TestFlight",
+    squad: "Just me: product, design, code, brand and launch",
+    role: "Founder, designer and engineer",
+    cover: {
+      src: "/work/dibby/cover.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Three screens from the Dibby iOS app: the welcome screen with Dibby waving, the where are we going step, and the crew voting on three dumpling spots",
+    },
+    summary:
+      "Every group chat has a \"we should catch up\" that never turns into a day, a place and a list of who's coming. Dibby is my own product for that gap: make a plan in a few taps, drop one link in the chat, and your mates vote and say they're in without an app or an account. I took it from a hackathon idea to a live web app and an iOS beta in under two months, doing the research, product calls, design system, brand, code and launch myself.",
+    label: {
+      origin: "Artarmon, Sydney, nights and weekends",
+      producer: "Ee, on my own",
+      lot: "No. 07",
+      process: "Shipped every week, from the group chat back",
+      varietal: "Consumer social, web and native",
+      altitude: "Uni students and Gen Z, Sydney first",
+      harvest: "2026, ongoing",
+      roast: "Live on the web, iOS in TestFlight",
+    },
+    notes: ["No app to join", "One question a screen", "Free, all of it"],
+    blend: { research: 15, systems: 15, ui: 30, code: 40 },
+    recipe: [
+      { k: "Dose", v: "One link, one plan, one crew. Everything else waits until a plan needs it" },
+      { k: "Grind", v: "Two people to design for, the organiser and the crew, at three levels each" },
+      { k: "Temperature", v: "Copy that sounds like a group chat, not a bank" },
+      { k: "Time", v: "Hackathon in October 2026, web beta the same month, iOS TestFlight in late November" },
+      { k: "Yield", v: "A web app, an Expo app for iOS and Android, a design system, a mascot and a launch film" },
+    ],
+    impact: [
+      "Live at dibby.social, with the iOS app in TestFlight and App Store review prepared",
+      "164 pull requests merged since late October, shipped behind fortnightly beta release notes",
+      "A mate goes from a link in the group chat to \"I'm in\" with just their name: no app, no account",
+      "One token file drives the web theme, the native theme and the contrast checks, in light and dark",
+      "Dibby the character: a 3D mascot with 16 poses and looping animations, used for loading, empty and error states",
+    ],
+    body: [
+      { type: "h2", text: "The 60-second version" },
+      {
+        type: "video",
+        src: "https://www.youtube-nocookie.com/embed/g_aLxWdFYg8?rel=0",
+        title: "Dibby launch film",
+        caption: "The launch film, which I made with Runway. It ends on the line the whole product hangs off: plans that actually happen",
+      },
+      { type: "h2", text: "The problem" },
+      {
+        type: "p",
+        text: "Making a plan with friends isn't hard because of the restaurant. It's hard because of the group chat. Someone says \"we should catch up\", six people react with a thumbs up, and nobody wants to be the one who picks a date, chases replies and books the table. A poll gets buried under memes. A separate app means asking everyone to download something for one dinner, and most won't.",
+      },
+      {
+        type: "p",
+        text: "So the plan dies, not because nobody wanted to go, but because deciding was nobody's job. I wanted to build the thing that does that job: something that takes \"we should\" to a day, a spot and who's coming, and lives inside the group chat people already have.",
+      },
+      { type: "note", text: "everyone's keen, nobody locks it in" },
+      { type: "h2", text: "Who it's for" },
+      {
+        type: "p",
+        text: "Uni students and Gen Z in Australia, Sydney first. That shaped everything from the copy (arvo, sesh, chuck in) to the price. There are two people to design for: the organiser, who wants it sorted without nagging, and the crew, who will give a plan about ten seconds of attention from inside a chat. Each of them can be at one of three levels, and the product has to work at every one of them.",
+      },
+      { type: "diagram", name: "ladder" },
+      { type: "h2", text: "The calls that shaped it" },
+      {
+        type: "decision",
+        problem: "Every extra step between the link and \"I'm in\" loses people, and most of the crew will never install anything.",
+        instead: "Asking guests to download the app or make an account before they can vote",
+        chose: "No app and no account to join. A plan link opens a plan page in any browser. Your name and \"I'm in\" are all it takes.",
+        why: "The organiser is the only one who chose Dibby. Everyone else is a guest, and a guest's patience is the whole budget.",
+      },
+      {
+        type: "decision",
+        problem: "Sign-up screens before any value is the fastest way to lose an organiser on their first plan.",
+        chose: "Value first, like checking out as a guest. Anyone can make a plan straight away. An email unlocks the chat and keeps your plans on any device. The app adds crews and notifications.",
+        why: "People trust a product once it has already done something for them, not before.",
+      },
+      {
+        type: "decision",
+        problem: "A social app for students lives or dies on trust, and \"free\" usually means a catch.",
+        chose: "Free, all of it, and said out loud on the landing page, with a \"so what's the catch?\" section. Future sponsored suggestions will be labelled and never touch the vote.",
+        why: "If the crew suspects the vote is for sale, the vote is worthless, and the vote is the product.",
+      },
+      {
+        type: "decision",
+        problem: "Open chat on public links is an invitation to spam and worse.",
+        chose: "Guests can vote and RSVP, but only signed-in people can post in a plan's chat. Reporting, blocking and a word filter shipped before the App Store build.",
+        why: "Safety had to be part of the first version, not a patch after the first bad message.",
+      },
+      { type: "h2", text: "One loop, end to end" },
+      {
+        type: "p",
+        text: "I scoped Dibby as a single loop rather than a list of features. A plan gets made, shared, voted on, locked in, attended, paid for and remembered, and the recap offers the same crew another one. Anything that didn't move a plan to the next step waited, which is how a one-person team stays shippable.",
+      },
+      { type: "diagram", name: "loop" },
+      { type: "h2", text: "Making a plan: one question a screen" },
+      {
+        type: "p",
+        text: "This flow went through three versions. It started as a form, which worked but felt like admin. Then I made it a chat with Dibby, where you type \"dumplings fri arvo near Newtown\" and it fills in the what, when and where. I kept the form as the default and put the chat on its own URL to test, rather than guessing. Typing a whole plan suits someone who already knows what they want. Tapping suits everyone else.",
+      },
+      {
+        type: "p",
+        text: "The version that shipped in the app takes the best of both: full screen, one question a screen, big type, with Dibby asking each question and changing pose as you go. You can still type the whole plan in one go on the first screen. Time shortcuts are parts of the day (super early, arvo, night, late), not meal names, because plans happen at any time. Your name comes last, after you've already made something.",
+      },
+      {
+        type: "figure",
+        src: "/work/dibby/make-a-plan.webp",
+        alt: "Four iOS screens: Dibby says hello, what are we doing with Dumplings in Haymarket typed in, when are we going with Friday 4 December at 8pm picked, and last thing, what's your name",
+        caption: "Hello, what, when and your name. Where sits between when and name: a spot you know, a vote, or three spots from Dibby",
+        width: 2028,
+        height: 1047,
+      },
+      {
+        type: "decision",
+        problem: "Dibby can turn a sentence into a plan, but a wrong guess about the day or time means people turn up on the wrong night.",
+        chose: "Dibby only uses the day and time you actually typed. It never guesses, and it asks \"where abouts?\" instead of searching all of Australia.",
+        why: "An assistant that's confidently wrong about Friday costs more trust than one that asks.",
+      },
+      { type: "h2", text: "One link, everyone in" },
+      {
+        type: "p",
+        text: "The plan is made once and shared as a link. Opening it shows the plan as a ticket: when, where, who's going, and \"You coming?\". The crew votes on places with photos and details pulled from Google Maps, and anyone who's in can add a place. You get up to three picks by default, never more than one fewer than the number of options, so a vote can't end in a tie of everything. The organiser can switch to one vote each, or have the crew cross out the days they can't make.",
+      },
+      {
+        type: "figure",
+        src: "/work/dibby/one-link.webp",
+        alt: "Three iOS screens: It's on, with a share to the group chat button; a guest landing on the plan with You coming and I'm in; and the crew vote with Din Tai Fung in front on three votes",
+        caption: "It's on, the guest's first view, and the vote. The guest never sees a sign-up screen",
+        width: 1786,
+        height: 1156,
+      },
+      {
+        type: "p",
+        text: "The details that make it hold up in real group chats came from the beta. Messenger and Instagram open links in their own browser, which can leave someone on a plan twice, so plan pages offer \"Open in Safari\" and the organiser can merge the two spots. Plan pages update live, so nobody refreshes to see the vote move. After the night, one person pays, Dibby splits it, and everyone gets the PayID to pay back. Or you spin the wheel and the loser shouts. Dibby never holds or moves the money.",
+      },
+      { type: "h2", text: "Dibby, the character" },
+      {
+        type: "p",
+        text: "The project started as \"dibs\", and the AI helper in each chat was called Dibby. I renamed the whole product after the character, so there was one name to remember, and kept \"dibs\" as the thing you call. The first logo, a hands-up mark, never looked right, so I redid it as the 3D Dibby waving on violet, and changed the face to open eyes and a small smile after the first version read wrong.",
+      },
+      {
+        type: "figure",
+        src: "/work/dibby/dibby-poses.webp",
+        alt: "Eight poses of Dibby, a lime 3D character, on violet: waving, on a phone, thinking, pointing, cheering, shrugging, reading a map and asleep",
+        caption: "Part of the character library. Each pose has a job: thinking while Dibby searches, shrugging at an empty search, lost on a page that doesn't exist",
+        width: 1540,
+        height: 820,
+      },
+      {
+        type: "p",
+        text: "Dibby isn't decoration. Every pose maps to a state: thinking while it works in the chat, cheering when your plan's made, shrugging when a search comes up empty, holding a map upside down on a 404. Motion is kept to loading and a few small moments, and with reduce motion on you get the still version.",
+      },
+      { type: "h2", text: "A design system for a product of one" },
+      {
+        type: "p",
+        text: "I built Dibby's design system before most of the screens: AlignUI components themed to Dibby, violet and lime, and Bricolage Grotesque pushed to its display cut for headings. Every token lives in one file. A script generates the web theme, the native theme and a contrast check of every text pair in light and dark, so the iOS app and the web can't drift. Where the app and the web do the same job, the web is the reference: I audit the app against it screen by screen and fix the app, not the other way round.",
+      },
+      { type: "h2", text: "Building it" },
+      {
+        type: "p",
+        text: "Dibby is a monorepo with two front ends and one API. The web app and plan pages run on Next.js on Vercel in Sydney. The iOS and Android app is Expo, and it never talks to the database directly: everything goes through the same API the web uses, with the shapes typed once. Bill maths, votes, start times and who can see what are shared code with unit tests, written once for both apps.",
+      },
+      { type: "diagram", name: "stack" },
+      {
+        type: "p",
+        text: "Privacy was designed in, not bolted on. Location is rounded to about 100 metres, used only to search nearby, and never saved or sent to the AI. The first time someone tags Dibby, the app asks before anything goes to Anthropic. I also built a small internal dashboard to see what Dibby costs per plan, so a free product stays affordable to run.",
+      },
+      { type: "h2", text: "Launching it" },
+      {
+        type: "list",
+        items: [
+          "A light V1 launch on socials, then a beta that runs to O-Week in February 2027, when V2 launches with crews",
+          "Release notes every fortnight, written from what actually shipped, sent to beta users who opted in at sign-up",
+          "The iOS app in TestFlight, with a path from the web into it, and App Store privacy, age rating and review notes prepared",
+          "A launch film made with Runway, lifestyle first rather than a screen tour, ending on \"Plans that actually happen\"",
+        ],
+      },
+      { type: "h2", text: "What I did" },
+      {
+        type: "list",
+        items: [
+          "Product: the problem, the audience, the loop, what's free and what waits, and the launch plan",
+          "Design: every flow on web and iOS, the design system, the copy and the voice",
+          "Brand: the name, the logo, Dibby the character and the launch film",
+          "Engineering: the Next.js web app, the Expo app, the API, the database rules and the AI features",
+        ],
+      },
+      { type: "h2", text: "What I learned" },
+      {
+        type: "list",
+        items: [
+          "Design for the person who didn't choose your product. In a group app, that's almost everyone",
+          "Test the version you're excited about against the conventional one, on its own URL, instead of arguing with yourself. The answer was a bit of both",
+          "Being the designer and the engineer means the hard calls are scope, not pixels. The loop is what kept it shippable",
+          "A character is a system, not a mascot. Each pose earned its place by doing a job in the product",
+        ],
+      },
+      { type: "h2", text: "See it" },
+      {
+        type: "links",
+        items: [
+          { label: "dibby.social, make a plan, no sign-up", href: "https://dibby.social" },
+          { label: "The launch film on YouTube", href: "https://www.youtube.com/watch?v=g_aLxWdFYg8" },
+        ],
+      },
+    ],
+  },
   {
     slug: "picasso",
     title: "Picasso",

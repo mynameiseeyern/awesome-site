@@ -519,3 +519,39 @@ a.card{color:inherit}
   .fp-list li{grid-template-columns:1fr}.fp-label{grid-row:auto}
   .pc{grid-template-columns:1fr}.pc-move svg{transform:rotate(90deg)}.pc-move.rejoin svg{transform:rotate(90deg)}
 }
+
+/* Dibby diagrams (components/DibbyDiagrams.tsx) */
+.dl-key{display:flex;gap:6px;flex-wrap:wrap}
+.dl-key span{font-size:12px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--tint) 75%,var(--paper));color:var(--ink)}
+.cs .dl-loop{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dl-loop li{display:flex;flex-direction:column;gap:3px;padding:12px 12px 14px;border-radius:10px;background:color-mix(in srgb,var(--tint) 70%,var(--paper));font-size:13px;line-height:1.4;color:var(--ink-2);position:relative}
+.dl-loop li .n{font-size:11px;letter-spacing:.08em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dl-loop li b{color:var(--ink);font-size:14.5px;font-weight:600}
+.dl-loop li:not(:nth-child(4n))::after{content:"";position:absolute;right:-9px;top:22px;width:8px;border-top:1.5px solid var(--line)}
+.dl-back{margin-top:6px;display:grid;gap:2px;justify-items:center;font-size:12.5px;color:var(--ink-3)}
+.dl-back svg{width:100%;height:22px}
+.dl-back svg *{stroke:var(--line);fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.dl-ladder{min-width:520px;margin-top:16px;display:flex;flex-direction:column}
+.dl-row{display:grid;grid-template-columns:120px 1fr 1fr;gap:8px}
+.dl-row>span{padding:10px 12px;border-radius:8px;font-size:13.5px;line-height:1.4;background:color-mix(in srgb,var(--tint,var(--paper-2)) 70%,var(--paper))}
+.dl-h>span{background:none;padding:0 12px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.dl-row .dl-level{background:none;display:flex;gap:8px;align-items:center;font-weight:600;color:var(--ink);padding-left:0}
+.dl-level i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+.dl-step{display:flex;flex-direction:column}
+.dl-up{display:flex;gap:8px;align-items:center;padding:6px 0 6px 5px;font-size:12.5px;color:var(--ink-3)}
+.dl-up svg{width:14px;height:22px;flex:none}
+.dl-up svg *,.dl-arrow *,.dl-joins svg *{stroke:var(--line);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dl-stack{margin-top:16px;display:flex;flex-direction:column}
+.dl-tier{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl-tier.dl-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dl-box{display:flex;flex-direction:column;gap:2px;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--tint) 70%,var(--paper));font-size:13px;line-height:1.4;color:var(--ink-2)}
+.dl-box b{color:var(--ink);font-size:14px;font-weight:600}
+.dl-joins svg{display:block;width:100%;height:30px}
+.dl-joins svg *{vector-effect:non-scaling-stroke}
+.cs .dg .dl-side{margin-top:14px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.dl-side b{color:var(--ink);font-weight:600;font-family:var(--font-mono,ui-monospace),monospace;font-size:12.5px}
+@media (max-width:640px){
+  .cs .dl-loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl-loop li::after{display:none}
+  .dl-tier.dl-four{grid-template-columns:1fr 1fr}
+}
