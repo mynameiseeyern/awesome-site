@@ -144,3 +144,19 @@
 .am-where{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .am-where i{font-style:normal;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid var(--pi2)}
 .am-where i.all{background:#fff;color:var(--plate);border-color:#fff}
+
+/* chapters: numbered sections with a sticky sub-nav, for case studies that cover several projects */
+.cs article{counter-reset:fig chap}
+.cs h2.chapter{counter-increment:chap;scroll-margin-top:120px;padding-top:28px;border-top:1px solid var(--rule);margin-top:56px}
+.cs h2.chapter::before{content:counter(chap,decimal-leading-zero);display:block;margin-bottom:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent)}
+.chapters{position:sticky;top:60px;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -6px 22px;padding:8px 6px;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chapters::-webkit-scrollbar{display:none}
+.chapters a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper-2);
+  color:var(--ink-2);font-size:13px;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.chapters a i{font-style:normal;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)}
+.chapters a:hover,.chapters a.on{border-color:var(--ink);color:var(--ink)}
+.chapters a.on i{color:var(--accent)}
+.cs .chapters + .demo-note{margin-top:0}
+.shots.n2 .shots-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:68%;margin-inline:auto}
+@media (max-width:560px){.shots.n2 .shots-row{max-width:none;display:flex}}
