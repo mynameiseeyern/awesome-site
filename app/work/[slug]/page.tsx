@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { caseStudies, getCaseStudy, type Block } from "@/content/case-studies";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { CrayonFilter } from "@/components/Crayon";
 import { BrandProcess } from "@/components/BrandProcess";
 import { Label, Recipe } from "@/components/Label";
 import { PicassoShowcase } from "@/components/PicassoShowcase";
@@ -94,7 +93,7 @@ function Render({ b }: { b: Block }) {
         </ul>
       );
     case "note":
-      return <div className="aside hand">{b.text}</div>;
+      return <blockquote className="aside">{b.text}</blockquote>;
     case "diagram": {
       const D = healthDiagrams[b.name];
       return <D />;
@@ -121,8 +120,6 @@ function Render({ b }: { b: Block }) {
     case "screens":
       return (
         <div className="ph">
-          <span className="hand">screens coming soon</span>
-          <br />
           {b.text}
         </div>
       );
@@ -144,7 +141,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <CrayonFilter />
       <Nav />
       <main id="top" className="cs">
         <div className="cs-layout">
@@ -169,7 +165,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="summary">{cs.summary}</p>
           <div className="impact">
             <h2>
-              Impact <span className="hand">the short version</span>
+              Impact
             </h2>
             <ul className="ticks">
               {cs.impact.map((i) => (

@@ -5,12 +5,10 @@ import { HowIWork } from "@/components/HowIWork";
 import { Experience, OffTheClock, Mentoring } from "@/components/Experience";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { CrayonFilter } from "@/components/Crayon";
 
 export default function Page() {
   return (
     <>
-      <CrayonFilter />
       <Nav />
       <main id="top">
         <Hero />

@@ -37,7 +37,6 @@ export function ServiceBlueprint() {
     <figure className="dg">
       <div className="dg-head">
         <h3>Service blueprint: claiming at a GP</h3>
-        <span className="hand">Claim Now lives in the last two columns</span>
       </div>
       <div className="dg-scroll">
         <div className="bp" role="table" aria-label="Service blueprint">
@@ -133,7 +132,6 @@ export function MidMatrix() {
     <figure className="dg">
       <div className="dg-head">
         <h3>Providers and merchant IDs</h3>
-        <span className="hand">agreed before anyone drew a screen</span>
       </div>
       <div className="mid-grid">
         {setups.map((s) => (
@@ -163,7 +161,6 @@ export function FailurePaths() {
     <figure className="dg">
       <div className="dg-head">
         <h3>When a claim doesn&apos;t go through</h3>
-        <span className="hand">&apos;Unknown&apos; is a real answer</span>
       </div>
       <div className="fp">
         <div className="fp-start">
@@ -196,7 +193,6 @@ export function PasscodeGroups() {
     <figure className="dg">
       <div className="dg-head">
         <h3>&quot;All providers&quot; passcodes</h3>
-        <span className="hand">named for what staff would look for</span>
       </div>
       <div className="pc">
         <div className="pc-box" style={t("sky")}>
@@ -258,7 +254,6 @@ export function PatientDefaults() {
     <figure className="dg">
       <div className="dg-head">
         <h3>Adding another patient to a claim</h3>
-        <span className="hand">the lowest number not already used</span>
       </div>
       <div className="pd">
         <div className="pd-row pd-h">

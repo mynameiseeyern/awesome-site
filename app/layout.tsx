@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
-import "@fontsource-variable/caveat";
+import { GeistMono } from "geist/font/mono";
+import "@fontsource-variable/newsreader";
 import "./globals.css";
+import "./places.css";
 
-// Fonts ship with the build (no Google Fonts request at runtime): Geist from the geist package,
-// Caveat from Fontsource. Both expose a CSS variable / family that globals.css maps into --font-sans and --font-hand.
+// Fonts ship with the build (no Google Fonts request at runtime): Geist and Geist Mono from the geist package,
+// Newsreader from Fontsource. places.css maps them into --font-sans, --font-mono and --font-serif.
 const geist = GeistSans;
 
 export const metadata: Metadata = {
@@ -26,8 +28,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBFBF9" },
-    { media: "(prefers-color-scheme: dark)", color: "#191919" },
+    { media: "(prefers-color-scheme: light)", color: "#E9E8E4" },
+    { media: "(prefers-color-scheme: dark)", color: "#161718" },
   ],
 };
 
@@ -36,7 +38,7 @@ const themeInit = `(function(){try{var t=localStorage.getItem('eyn-theme');if(t)
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={geist.variable} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>

@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/content/projects";
 import Link from "next/link";
-import { Crayon } from "./Crayon";
+import Image from "next/image";
+import { getCaseStudy } from "@/content/case-studies";
 
 const Check = () => (
   <svg className="chk" viewBox="0 0 18 18" aria-hidden="true">
@@ -40,29 +41,27 @@ export function Work() {
     <>
       <section className="sec col">
         <h2 id="work">
-          Selected work <span className="hand">click a card</span>
+          Selected work
         </h2>
         <div className="grid">
           {projects.map((p, i) => {
+            const cover = getCaseStudy(p.slug)?.cover;
             const inner = (
               <>
-                <div className="thumb" style={{ ["--tint" as string]: `var(--${p.tint})` }}>
-                  <p.Sketch />
-                  <span className="open">{p.href ? "Read case study" : "Open"}</span>
+                <div className={`thumb${cover ? " photo" : ""}${cover && cover.width / cover.height > 1.9 ? " wide" : ""}`} style={{ ["--tint" as string]: `var(--${p.tint})` }}>
+                  {cover ? (
+                    <Image src={cover.src} alt="" width={cover.width} height={cover.height} sizes="(max-width: 560px) 100vw, 560px" />
+                  ) : (
+                    <p.Sketch />
+                  )}
                 </div>
                 <div className="body">
                   <h3>{p.title}</h3>
                   <p>{p.blurb}</p>
-                  <div className="notes">
-                    {p.notes.map((n) => (
-                      <span key={n}>{n}</span>
-                    ))}
-                  </div>
                   <div className="meta">
                     {p.company}, {p.years}
                   </div>
                 </div>
-                <Crayon />
               </>
             );
             const cls = `card${i === 0 ? " featured" : ""}`;
@@ -114,11 +113,7 @@ export function Work() {
                 </li>
               ))}
             </ul>
-            <div className="ph">
-              <span className="hand">screens coming soon</span>
-              <br />
-              Real product screens go here once they are cleared to share.
-            </div>
+            <p className="ph">Screens for this one are still being cleared to share.</p>
           </>
         )}
       </aside>
