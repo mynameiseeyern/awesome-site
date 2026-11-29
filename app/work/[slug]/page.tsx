@@ -12,6 +12,7 @@ import { Footer } from "@/components/Footer";
 import { BrandProcess } from "@/components/BrandProcess";
 import { Label, Recipe } from "@/components/Label";
 import { PicassoShowcase } from "@/components/PicassoShowcase";
+import { ClarionKeys } from "@/components/ClarionKeys";
 import { healthDiagrams } from "@/components/HealthDiagrams";
 import { dibbyDiagrams } from "@/components/DibbyDiagrams";
 import { provisioningDiagrams } from "@/components/ProvisioningDiagrams";
@@ -68,6 +69,8 @@ function Render({ b }: { b: Block }) {
       return <BrandProcess />;
     case "picasso":
       return <PicassoShowcase />;
+    case "clarionKeys":
+      return <ClarionKeys />;
     case "code":
       return (
         <figure className="code">
