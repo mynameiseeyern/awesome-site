@@ -1,0 +1,56 @@
+// Card art for each project: a grainy colour field with a real piece of the product on glass.
+// Every fragment is cropped from real screens so it sits whole inside the card.
+
+export type Frame = { src: string; w: number; h: number };
+
+export type CardArt = {
+  field: [base: string, a: string, b: string, c: string];
+  label?: string; // shown above the screen, the product's own name
+  frames?: Frame[]; // one frame, or two that alternate (a real state change)
+  fan?: boolean; // show the frames side by side instead of alternating
+  toast?: string; // a real confirmation from the product, slides in after
+  press?: { right: string; bottom: string; width: string; height: string }; // tap on a real button
+  dark?: boolean; // dark field: glass and label adjust
+};
+
+const f = (src: string, w: number, h: number): Frame => ({ src: `/work/cards/${src}`, w, h });
+
+export const cardArt: Record<string, CardArt> = {
+  clarion: {
+    field: ["#CFDDEB", "#3B7DD8", "#9CC8EE", "#1F3E7A"],
+    label: "Clarion widget",
+    frames: [f("clarion-a.webp", 445, 362), f("clarion-b.webp", 445, 362)],
+  },
+  picasso: {
+    field: ["#DCD5EE", "#7B5BD6", "#C9B6F2", "#3C2A7A"],
+    label: "Picasso",
+    frames: [f("picasso.webp", 1200, 552)],
+  },
+  "provisioning-portal": {
+    field: ["#D5E2D8", "#3E8E68", "#A9D3B5", "#1F4F3C"],
+    label: "Provisioning portal", // no screens cleared yet: a plain skeleton, no invented content
+  },
+  "westpac-health-claiming": {
+    field: ["#E9D5CC", "#D9381E", "#E9A27A", "#7A2140"],
+    label: "Claim Now",
+    frames: [f("westpac.webp", 720, 926)],
+    toast: "Sent to fund",
+    press: { right: "4.4%", bottom: "3.4%", width: "44.6%", height: "11.6%" },
+  },
+  chameleon: {
+    field: ["#EADBC9", "#D9381E", "#F2C230", "#3B6FD8"],
+    fan: true,
+    frames: [f("chameleon-cba.webp", 360, 608), f("chameleon-westpac.webp", 540, 912)],
+  },
+  "merchant-experience-app": {
+    field: ["#F1DCC3", "#E8781E", "#F3B66B", "#9A3B12"],
+    label: "Tipping",
+    frames: [f("merchant.webp", 360, 560)],
+  },
+  xoda: {
+    field: ["#2B2C30", "#4A4D55", "#7E828B", "#121316"],
+    label: "XODA",
+    frames: [f("xoda.webp", 850, 606)],
+    dark: true,
+  },
+};

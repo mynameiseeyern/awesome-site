@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "@fontsource-variable/newsreader";
 import "./globals.css";
 import "./places.css";
+import "./card-art.css";
 
 // Fonts ship with the build (no Google Fonts request at runtime): Geist and Geist Mono from the geist package,
 // Newsreader from Fontsource. places.css maps them into --font-sans, --font-mono and --font-serif.

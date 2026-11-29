@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CasePoster } from "@/components/CardArt";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies, getCaseStudy, type Block } from "@/content/case-studies";
@@ -151,18 +152,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </svg>
             All work
           </Link>
-          <h1>
-            {cs.title} <span>{cs.subtitle}</span>
-          </h1>
+          <CasePoster slug={cs.slug} kicker={cs.date} mark={cs.label.origin}>
+            <h1>
+              {cs.title} <span>{cs.subtitle}</span>
+            </h1>
+          </CasePoster>
+          <div className="bag-inline">
+            <Label cs={cs} />
+          </div>
+          <p className="summary">{cs.summary}</p>
           {cs.cover && (
             <figure className="cover">
               <Image src={cs.cover.src} alt={cs.cover.alt} width={cs.cover.width} height={cs.cover.height} priority sizes="(max-width: 800px) 100vw, 760px" />
             </figure>
           )}
-          <div className="bag-inline">
-            <Label cs={cs} />
-          </div>
-          <p className="summary">{cs.summary}</p>
           <div className="impact">
             <h2>
               Impact
