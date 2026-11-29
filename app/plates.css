@@ -160,3 +160,7 @@
 .cs .chapters + .demo-note{margin-top:0}
 .shots.n2 .shots-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:68%;margin-inline:auto}
 @media (max-width:560px){.shots.n2 .shots-row{max-width:none;display:flex}}
+
+/* Merchant app: terminals table */
+.tm .am-row{grid-template-columns:.7fr 1.1fr 2fr}
+.tm{min-width:600px}

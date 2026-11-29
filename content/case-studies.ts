@@ -18,7 +18,7 @@ export type Block =
   | { type: "code"; text: string; caption?: string } // monospace block
   | { type: "links"; items: { label: string; href: string }[] } // external links, e.g. a live demo
   | { type: "screens"; text: string } // dashed slot for screens still to be added, like the peek panel's
-  | { type: "diagram"; name: "blueprint" | "mids" | "failures" | "passcodes" | "patients" | "loop" | "ladder" | "stack" | "access" } // components/HealthDiagrams.tsx, components/DibbyDiagrams.tsx
+  | { type: "diagram"; name: "blueprint" | "mids" | "failures" | "passcodes" | "patients" | "loop" | "ladder" | "stack" | "access" | "terminals" } // components/HealthDiagrams.tsx, components/DibbyDiagrams.tsx
   | { type: "decision"; problem: string; chose: string; why: string; instead?: string }; // one design call, stated plainly
 
 export type CaseStudy = {
@@ -1607,6 +1607,24 @@ export const caseStudies: CaseStudy[] = [
         items: [["dx-keypad.webp", "Purchase"], ["dx-tiles.webp", "Home, tiles"]],
         alt: "Essential Max on the DX6000: the purchase keypad with $100 entered, and the tile home screen",
         caption: "The purchase keypad and the tile home screen, reworked for the DX6000, shown here in Gecko",
+      },
+      { type: "h2", text: "One app, a lot of different hardware" },
+      {
+        type: "p",
+        text: "The DX6000 was one terminal among many. The same app ran on Verifone terminals too, and no two were quite alike. Screens went from 320 pixels wide to 480. Some had a printer and some didn't. Some were touch only, and some had a physical keypad people were used to pressing.",
+      },
+      {
+        type: "p",
+        text: "Each terminal maker also has its own SDK and its own payment app. The screens that read the card belong to that payment app, not to us. So a purchase is really a handoff: our app takes the amount, hands over to the terminal to read the card, then picks the result back up. Part of the job was making that seam invisible.",
+      },
+      { type: "diagram", name: "terminals" },
+      {
+        type: "shots",
+        dir: "/work/merchant-app/screens",
+        ratio: "320/432",
+        items: [["p630-amount.webp", "Enter on keypad"], ["p630-menu.webp", "Numbered menu"]],
+        alt: "The app on the smaller Verifone P630: a purchase screen asking for the amount on the keypad, and a menu with each row numbered for the physical keys",
+        caption: "The same flows on the smaller P630, built around its physical keypad",
       },
       {
         type: "p",
