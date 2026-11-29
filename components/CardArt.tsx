@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "re
 import { cardArt, type Frame } from "@/content/card-art";
 
 // Plays once when the card scrolls into view. Hover is handled in CSS as a gentle wave.
-function usePlay<T extends HTMLElement>() {
+export function usePlay<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
@@ -20,7 +20,7 @@ function usePlay<T extends HTMLElement>() {
   return ref;
 }
 
-function Ground({ field }: { field: string[] }) {
+export function Ground({ field }: { field: string[] }) {
   const id = useId().replace(/:/g, "");
   return (
     <>
