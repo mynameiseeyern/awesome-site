@@ -1260,9 +1260,9 @@ export const caseStudies: CaseStudy[] = [
     role: "Lead product designer",
     cover: {
       src: "/work/westpac-health/cover.webp",
-      width: 1600,
-      height: 1000,
-      alt: "Three payment terminals running Claim Now: the Westpac home screen asking for a health card, a claim being reviewed for one patient and one item, and the patient signature screen",
+      width: 3200,
+      height: 2000,
+      alt: "Three Claim Now screens on Westpac navy: the home screen asking to tap or swipe a health card, a claim being reviewed for one patient and one item, and the patient signature screen",
     },
     summary:
       "At the dentist or physio, you often tap your health fund card at reception. The fund pays its share and you pay the rest, called the gap. In most practices that runs on HICAPS, which NAB owns. Westpac wanted to compete, so mx51 built Claim Now, a claiming app for a payment terminal, from scratch. I was the lead designer, from the first research to the first release.",
