@@ -33,7 +33,7 @@ export function Contact() {
   return (
     <section className="sec col contact">
       <h2 id="contact">
-        Say hello <span className="hand">I reply fast</span>
+        Say hello
       </h2>
       <p className="big rv">{site.contact.big}</p>
       <div className="email-row rv">

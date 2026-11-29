@@ -1,7 +1,7 @@
 import type { CaseStudy } from "@/content/case-studies";
 
-// The "coffee bag" label for a case study: origin, producer, lot, process, and so on, with dotted
-// leaders like a specialty roaster's tag; three tasting notes; and the blend (how the work broke down).
+// The "coffee bag" label for a case study: origin, producer, lot, process, and so on, set as a
+// quiet spec sheet; three tasting notes; and the blend (how the work broke down), as plain numbers.
 export function Label({ cs }: { cs: CaseStudy }) {
   const L = cs.label;
   const rows: [string, string][] = [
@@ -23,7 +23,6 @@ export function Label({ cs }: { cs: CaseStudy }) {
     <aside className="bag" aria-label="Project label">
       <div className="bag-top">
         <span className="lot">Lot {L.lot}</span>
-        <span className="hand">single origin</span>
       </div>
       <dl className="bag-rows">
         {rows.map(([k, v]) => (
@@ -35,13 +34,7 @@ export function Label({ cs }: { cs: CaseStudy }) {
       </dl>
       <div className="bag-notes">
         <span className="k">Tasting notes</span>
-        <div className="tags">
-          {cs.notes.map((n) => (
-            <span key={n} className="tag">
-              {n}
-            </span>
-          ))}
-        </div>
+        <p className="notes-line">{cs.notes.join(", ")}</p>
       </div>
       <div className="bag-blend">
         <span className="k">The blend</span>
@@ -49,7 +42,6 @@ export function Label({ cs }: { cs: CaseStudy }) {
           {blend.map(([k, v]) => (
             <li key={k}>
               <span>{k}</span>
-              <i style={{ ["--w" as string]: `${v}%` }} aria-hidden="true" />
               <b>{v}%</b>
             </li>
           ))}
@@ -63,7 +55,7 @@ export function Recipe({ cs }: { cs: CaseStudy }) {
   return (
     <section className="recipe">
       <h2>
-        Brew guide <span className="hand">how to make one of these</span>
+        Brew guide
       </h2>
       <dl>
         {cs.recipe.map((r) => (

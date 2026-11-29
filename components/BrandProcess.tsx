@@ -79,7 +79,6 @@ export function BrandProcess() {
     <figure className="process">
       <div className="process-head">
         <h3>Creating a new brand</h3>
-        <span className="hand">half a day, down from two weeks</span>
       </div>
       <ol>
         {steps.map((s, i) => (
