@@ -1,0 +1,83 @@
+/* Figure plates: every case-study screen and diagram sits on a solid panel in the project's deep colour.
+   One colour per study (set as --plate on main), white type and lines, mono labels, numbered by CSS counter. */
+.cs article{counter-reset:fig}
+.cs figure.plate{counter-increment:fig;position:relative;margin:40px 0 0;padding:clamp(18px,3.2vw,30px);border-radius:var(--radius);overflow:hidden;
+  background:var(--plate);color:#fff;border-top:0;isolation:isolate;
+  --pi:#fff;--pi2:rgba(255,255,255,.7);--pi3:rgba(255,255,255,.48);--pline:rgba(255,255,255,.24);--pcell:rgba(255,255,255,.08);--pcell2:rgba(255,255,255,.14)}
+/* fine paper grain, like a printed plate */
+.cs figure.plate::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.plate-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:clamp(16px,2.6vw,24px);border-bottom:1px solid var(--pline);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pi2)}
+.plate-top::before{content:var(--plate-name)}
+.plate-top::after{content:"Fig. " counter(fig,decimal-leading-zero)}
+.cs .plate figcaption{margin-top:clamp(16px,2.6vw,22px);padding:0;font-size:13.5px;line-height:1.55;color:var(--pi2);max-width:60ch}
+
+/* screens */
+.plate-img{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+.plate-img img{display:block;width:100%;height:auto}
+
+/* diagram heading */
+.cs .plate .dg-head h3{margin:0;font-family:var(--font-sans);font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1.12;letter-spacing:-.02em;color:var(--pi);text-wrap:balance}
+.cs .plate .dg-foot{color:var(--pi2)}
+.cs .plate .dg-foot b{color:var(--pi);font-weight:500}
+
+/* blueprint */
+.plate .dg-scroll{margin-top:clamp(18px,3vw,26px)}
+.plate .bp-stages span{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--pi3);font-weight:400}
+.plate .bp-stages span.hot{color:var(--pi);font-weight:400}
+.plate .bp-name{font-weight:500;color:var(--pi)}
+.plate .bp-cell{background:var(--pcell);color:var(--pi);border-radius:6px;box-shadow:none}
+.plate .bp-cell.empty{background:none;border:1px dashed var(--pline)}
+.plate .bp-cell.hot:not(.empty){background:#fff;color:var(--plate);box-shadow:none;font-weight:500}
+.plate .bp-line{border-top:1px dashed var(--pline);color:var(--pi3);font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+
+/* merchant IDs */
+.plate .mid-grid{margin-top:clamp(18px,3vw,26px);gap:10px}
+.plate .mid-card{padding:12px 12px 14px;border-radius:10px;background:var(--pcell)}
+.plate .mid-card .art{background:none;padding:0}
+.plate .mid-card h4{color:var(--pi);font-weight:500}
+.cs .plate .mid-card p{color:var(--pi2)}
+.plate svg *{stroke:var(--pi2);stroke-width:1.4}
+.plate svg .fill{fill:var(--plate)}
+.plate svg .pen{stroke:#fff;stroke-width:1.8}
+.plate svg text{fill:var(--pi);font-family:var(--font-mono);font-weight:400;font-size:9.5px;letter-spacing:.08em}
+
+/* failure paths */
+.plate .fp{margin-top:clamp(18px,3vw,26px)}
+.plate .fill-chip{background:#fff;color:var(--plate);border:0;font-weight:500;border-radius:999px;padding:9px 16px}
+.plate .fp-arrow path,.plate .pc-move path,.plate .pd-row path{stroke:var(--pi2)}
+.plate .fp-list{border-left:1px solid var(--pline);gap:6px}
+.plate .fp-list li{background:var(--pcell);border-radius:8px}
+.plate .fp-list li::before{border-top:1px solid var(--pline)}
+.plate .fp-list li:first-child{background:#fff}
+.plate .fp-list li:first-child .fp-label,.plate .fp-list li:first-child .fp-then{color:var(--plate)}
+.plate .fp-list li:first-child .fp-what{color:color-mix(in srgb,var(--plate) 70%,#fff)}
+.plate .fp-label{color:var(--pi);font-weight:500}
+.plate .fp-what{color:var(--pi2)}
+.plate .fp-then{color:var(--pi)}
+
+/* passcodes */
+.plate .pc{margin-top:clamp(18px,3vw,26px)}
+.plate .pc-box{background:var(--pcell)}
+.plate .pc-box h4{color:var(--pi);font-weight:500}
+.cs .plate .pc-box p,.plate .pc-moves{color:var(--pi2)}
+.plate .pc-move b{color:var(--pi);font-weight:500}
+.plate .pc-people span{background:none;border:1px solid var(--pi2);color:var(--pi);font-family:var(--font-mono);font-weight:400;font-size:10.5px}
+.plate .pc-people span.added{border-style:dashed}
+
+/* patient defaults */
+.plate .pd{margin-top:clamp(18px,3vw,26px)}
+.plate .pd-h span{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--pi3)}
+.plate .pd-chips i{background:none;border:1px solid var(--pi2);color:var(--pi);font-family:var(--font-mono);font-weight:400;font-size:12px}
+.plate .pd-chips i.pick{background:#fff;border-color:#fff;color:var(--plate)}
+
+/* clean entrance where the browser supports scroll-driven animation */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .cs figure.plate > *{animation:plate-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .cs figure.plate > :nth-child(3){animation-range:entry 8% entry 70%}
+    .cs figure.plate > :nth-child(4){animation-range:entry 14% entry 78%}
+  }
+}
+@keyframes plate-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

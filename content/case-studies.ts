@@ -625,8 +625,8 @@ export const caseStudies: CaseStudy[] = [
         src: "/work/westpac-health/healthpoint-timeouts.webp",
         alt: "Claim Now screens for a HealthPoint timeout: sending to the health fund, a timeout message, and the home screen afterwards",
         caption: "When HealthPoint doesn't answer, the claim is marked Unknown rather than guessed, and staff are told what to do next",
-        width: 2000,
-        height: 657,
+        width: 1944,
+        height: 601,
       },
       { type: "h2", text: "A component library for health" },
       {
@@ -643,8 +643,8 @@ export const caseStudies: CaseStudy[] = [
         src: "/work/westpac-health/main-flow.webp",
         alt: "The full Claim Now main flow, sixteen screens from card read to the patient receipt",
         caption: "The full main flow, from card read to the patient's receipt",
-        width: 2000,
-        height: 315,
+        width: 1960,
+        height: 275,
       },
       { type: "h2", text: "What I did" },
       {

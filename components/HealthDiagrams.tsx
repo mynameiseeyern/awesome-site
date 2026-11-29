@@ -34,7 +34,8 @@ const lanes: { name: string; tint: Tint; cells: (string | null)[]; line?: string
 
 export function ServiceBlueprint() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>Service blueprint: claiming at a GP</h3>
       </div>
@@ -129,7 +130,8 @@ const setups: { title: string; note: string; tint: Tint; art: React.JSX.Element 
 
 export function MidMatrix() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>Providers and merchant IDs</h3>
       </div>
@@ -158,7 +160,8 @@ const outcomes: { label: string; tint: Tint; what: string; then: string }[] = [
 
 export function FailurePaths() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>When a claim doesn&apos;t go through</h3>
       </div>
@@ -190,7 +193,8 @@ export function FailurePaths() {
 /* 4. "All providers" passcodes */
 export function PasscodeGroups() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>&quot;All providers&quot; passcodes</h3>
       </div>
@@ -251,7 +255,8 @@ const cases: { on: string[]; next: string }[] = [
 
 export function PatientDefaults() {
   return (
-    <figure className="dg">
+    <figure className="dg plate">
+      <div className="plate-top" aria-hidden="true" />
       <div className="dg-head">
         <h3>Adding another patient to a claim</h3>
       </div>
