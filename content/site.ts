@@ -11,18 +11,22 @@ export const site = {
   },
   how: [
     {
-      title: "Design and build in the same loop",
-      body: "I ship production React, Next.js and Tailwind on a shadcn component library instead of handing over mockups. The design is done when it runs.",
+      title: "Start with the problem",
+      body: "I work with product owners on clear requirements: what we're solving for, and why, before anything gets drawn.",
     },
     {
-      title: "Make the product call in the room",
-      body: "Deactivation logic, alert states, what happens when connectivity drops: I work those out with product owners and engineers, and write the copy while I'm there.",
+      title: "Explore, then converge",
+      body: "Concepts go back and forth until we've mapped the best possible experience. Feedback happens on the canvas, in person and in our internal tools.",
     },
     {
-      title: "Ticket to prototype in hours",
-      body: "Claude Code and the Figma MCP are part of the daily loop, so the team reviews working behaviour the same day rather than a picture of it.",
+      title: "Prove it in code",
+      body: "I double down on prototypes that show the actual experience in code, edge cases included. Workshops speed run the review, so decisions get made in the same meeting.",
     },
   ],
+  howBase: {
+    title: "On a design system agents can read",
+    body: "All of it sits on a robust design system: in parity with the codebase, flexible enough to grow, and readable by AI agents. Built in close partnership with engineering.",
+  },
   experience: [
     { when: "Apr - Nov 2026", role: "Principal Product Designer", where: "at Integrated Research (ASX: IRI)" },
     { when: "Jun 2022 - Mar 2026", role: "Senior Product Designer", where: "at mx51, Series B fintech" },
