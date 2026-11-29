@@ -102,7 +102,7 @@ export const caseStudies: CaseStudy[] = [
         title: "Dibby launch film",
         caption: "The launch film, which I made with Runway. Stick around for the last line",
       },
-      { type: "h2", text: "Everyone's keen. Nobody locks it in" },
+      { type: "h2", text: "Why group plans fall apart" },
       {
         type: "p",
         text: "Picking a restaurant is the easy part of making plans with friends. Getting a group chat to commit to a day is where it falls apart.",
@@ -125,12 +125,12 @@ export const caseStudies: CaseStudy[] = [
         text: "I designed for two people. The organiser just wants it sorted without having to nag anyone, and everyone else will give the plan about ten seconds from inside a chat. Dibby has to work for both of them, whether they have the app, just an email, or nothing at all.",
       },
       { type: "diagram", name: "ladder" },
-      { type: "h2", text: "Four calls that shaped it" },
+      { type: "h2", text: "Four decisions that got people in" },
       {
         type: "p",
         text: "Most of the big decisions came back to one thing: in a group, only one person actually chose Dibby. Everyone else just got sent a link. So for each call I asked whether a friend who never asked for this app would still get from the link to \"I'm in\".",
       },
-      { type: "h3", text: "1. Guests need nothing" },
+      { type: "h3", text: "1. Join without an app or account" },
       {
         type: "decision",
         problem: "The organiser is happy to download an app, but their mates aren't. If you need an app or an account to vote, the plan stalls on whoever can't be bothered, and it dies in the chat like it always did.",
@@ -139,7 +139,7 @@ export const caseStudies: CaseStudy[] = [
         why: "A plan only works if the whole group gets in, so I designed for the least interested friend.",
         cost: "Without accounts, Dibby can't tell that two Sams are the same person. Testers who opened the link inside Messenger or Instagram sometimes ended up on a plan twice, so now the page offers to open in Safari, and the organiser can merge the doubles.",
       },
-      { type: "h3", text: "2. Only ask for more when it gives more" },
+      { type: "h3", text: "2. Only ask for what's needed to finish the task" },
       {
         type: "decision",
         problem: "Most apps want your email on the first screen, before they've done anything for you.",
@@ -148,7 +148,7 @@ export const caseStudies: CaseStudy[] = [
         why: "I think people are happy to hand over details once something has already worked for them.",
         cost: "Crews and notifications only live in the app, so a lot of guests will never see them. I'm fine with that, because they still made it to the plan.",
       },
-      { type: "h3", text: "3. A vote that actually picks something" },
+      { type: "h3", text: "3. Vote on places together" },
       {
         type: "decision",
         problem: "Polls in a group chat rarely decide anything. Everyone ticks every option to be nice, it ends in a tie, and the plan goes back to \"whatever works for everyone\".",
@@ -157,7 +157,7 @@ export const caseStudies: CaseStudy[] = [
         why: "If a vote can't pick a winner, it's not much use. Making people choose is what gets a table booked.",
         cost: "There are more rules than a normal poll, and someone's second favourite always loses.",
       },
-      { type: "h3", text: "4. Money without the awkwardness" },
+      { type: "h3", text: "4. Split the bill without chasing anyone" },
       {
         type: "decision",
         problem: "At the end of the night one person has paid and everyone owes them. Chasing friends for money is awkward, and it's worse in front of the whole group chat.",
@@ -174,7 +174,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Safety was the one thing I never treated as optional. A plan anyone can open from a link could easily attract spam, so guests can vote, but only people who've added an email can post in the chat. Reporting, blocking and a banned-words filter were all in before I sent the app to Apple.",
       },
-      { type: "h2", text: "One loop, start to finish" },
+      { type: "h2", text: "Every feature moves a plan forward" },
       {
         type: "p",
         text: "Rather than a list of features, I planned Dibby as one loop. A plan gets made, shared, voted on, locked in, attended, paid for and remembered, and then the recap asks if you want to go again with the same crew.",
@@ -184,7 +184,7 @@ export const caseStudies: CaseStudy[] = [
         text: "If a feature didn't help a plan get to the next step, it went on the later list. That list is very long, which is probably the only reason one person has managed to ship this.",
       },
       { type: "diagram", name: "loop" },
-      { type: "h2", text: "Making a plan, one question at a time" },
+      { type: "h2", text: "Make a plan one question at a time" },
       {
         type: "p",
         text: "This took me three goes. The first version was a form, which worked but felt like filling in paperwork.",
@@ -211,7 +211,7 @@ export const caseStudies: CaseStudy[] = [
         chose: "It only uses the day and time you actually typed and never fills in a guess. If you don't say where, it asks.",
         why: "I'd rather Dibby ask a question than be confidently wrong.",
       },
-      { type: "h2", text: "One link, everyone's in" },
+      { type: "h2", text: "Get everyone in with one link" },
       {
         type: "p",
         text: "The organiser shares one link. When your mates open it, they see the plan laid out like a ticket, with when, where, who's going and a big \"You coming?\".",
@@ -228,7 +228,7 @@ export const caseStudies: CaseStudy[] = [
         alt: "Three iPhone screens: It's on, with a share to the group chat button; a guest landing on the plan with You coming and I'm in; and the vote with Din Tai Fung in front on three votes",
         caption: "The plan once it's on, what your mates see when they open the link, and the vote. There's no sign-up screen anywhere",
       },
-      { type: "h2", text: "Meet Dibby" },
+      { type: "h2", text: "A character that shows what's happening" },
       {
         type: "p",
         text: "The app was first called dibs, and the helper in the chat was called Dibby. I renamed the whole thing after the character, so there's one name to remember. You still call dibs.",
@@ -249,7 +249,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "The poses tell you what's going on. Thinking means it's working, and cheering means your plan's been made. I kept movement to loading and a few small moments, and if your phone is set to reduce motion, Dibby stays still.",
       },
-      { type: "h2", text: "Keeping the website and app in step" },
+      { type: "h2", text: "The website and app always match" },
       {
         type: "p",
         text: "Before most of the screens, I set up Dibby's look: violet and lime, a chunky headline font, and a kit of ready-made parts like buttons and cards.",
@@ -258,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Every colour and font lives in one file. A script turns that into styles for both the website and the app, and checks that all the text is readable in light and dark mode, so the two can't drift apart. Where they do the same job, I treat the website as the reference and fix the app to match.",
       },
-      { type: "h2", text: "How one person keeps it running" },
+      { type: "h2", text: "Fix it once, fixed everywhere" },
       {
         type: "p",
         text: "You don't need to know this to use Dibby, but it's the reason one person can run it. The website and the app share the same code for the fiddly parts, like splitting bills, counting votes and working out who can see a plan. They also talk to the same server, so when I fix something, it's fixed in both.",
@@ -268,7 +268,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "I built privacy in from the start. Your location is rounded to about 100 metres, only used to find places nearby, and never saved or sent to the AI. Dibby asks before anything goes to Anthropic, the company behind the AI it uses. I also have a small dashboard that shows what the AI costs per plan, so I can keep it free.",
       },
-      { type: "h2", text: "Getting it out there" },
+      { type: "h2", text: "Launching it to students" },
       {
         type: "list",
         items: [
@@ -364,7 +364,7 @@ export const caseStudies: CaseStudy[] = [
       "746 automatic checks catch unreadable text, broken right-to-left layouts and off-brand colours before anyone reviews the work",
     ],
     body: [
-      { type: "h2", text: "One designer, lots of teams" },
+      { type: "h2", text: "Why IR needed a design system" },
       {
         type: "p",
         text: "I joined IR in April 2026 as its first product designer. IR is a listed software company with several products, including Prognosis and Clarion, and until then whoever built a product also designed it. So every product had its own blues, its own buttons and its own way of saying something had gone wrong.",
@@ -373,7 +373,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "I couldn't sit in on every team's meetings, so designing screens one at a time was never going to keep up. I needed the right screen to be the easiest one to build, even when I wasn't in the room.",
       },
-      { type: "h2", text: "How I built it" },
+      { type: "h2", text: "Building it in four steps" },
       {
         type: "numbered",
         items: [
@@ -387,7 +387,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "I built it with IR's front-end engineers. We agreed that Figma decides how a part behaves and the code decides the exact values, and neither side changes the other without checking.",
       },
-      { type: "h2", text: "Keeping Figma and code in sync" },
+      { type: "h2", text: "Change it once, it updates everywhere" },
       {
         type: "p",
         text: "Most design systems start in Figma and get copied into code, and the two slowly drift apart. I did it the other way round. Everything lives in code, the docs show the real parts, and Figma is synced from the same values, so a change only has to be made once.",
@@ -406,7 +406,7 @@ export const caseStudies: CaseStudy[] = [
         text: "Picasso can be re-themed five ways: colour, how round the corners are, spacing, the main font and the code font. Below is a small piece of a real Clarion screen. Try dark mode, or change the roundness or spacing, and everything follows along, because none of the parts know their own colours. You can click any colour to copy it.",
       },
       { type: "picasso" },
-      { type: "h2", text: "Adding a new brand" },
+      { type: "h2", text: "Add a new brand with one small file" },
       {
         type: "p",
         text: "Each brand is one small file. It picks a colour, warm or cool greys, roundness, spacing and fonts, and everything else follows. I tested it with a second brand, Vantage, before anyone actually needed one.",
@@ -427,7 +427,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Status colours never change with the brand. Green always means healthy, amber means a warning and red means something's wrong, whatever colour the brand is.",
       },
-      { type: "h2", text: "Written for AI tools too" },
+      { type: "h2", text: "AI tools build screens that stay on brand" },
       {
         type: "p",
         text: "Every docs page also comes as plain text for AI tools. When Claude Code or Figma's AI builds a screen for IR, it reads Picasso's rules first. Because it has the full colour list, it doesn't make colours up, and the writing rules come along too, so the words sound like IR.",
@@ -445,7 +445,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "When an AI still gets something wrong, I treat it as a gap in the docs. We note which rule was broken and fix the place where it was, or wasn't, written down.",
       },
-      { type: "h2", text: "Hard to get wrong" },
+      { type: "h2", text: "Mistakes get caught before review" },
       {
         type: "figure",
         src: "/work/picasso/colour-docs.webp",
@@ -547,7 +547,7 @@ export const caseStudies: CaseStudy[] = [
       "Light and dark mode and every status colour come from Picasso, IR's shared design rules",
     ],
     body: [
-      { type: "h2", text: "When a bad call isn't your fault" },
+      { type: "h2", text: "Catch call problems before the customer does" },
       {
         type: "p",
         text: "A headset drops out, the Wi-Fi gets patchy, or the calling app can't connect, and the customer hears it before anyone knows why. By the time the agent has logged a ticket and IT has gone looking, the call is long over.",
@@ -556,7 +556,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Clarion keeps an eye on each agent's headset, network, computer and calling apps, like Teams, Zoom, Webex, Genesys Cloud and NICE CXone. It's for two people: the agent, who needs to know if they're ready for calls, and IT, who needs to know which of a thousand computers to help first.",
       },
-      { type: "h2", text: "For the agent: one answer, in plain words" },
+      { type: "h2", text: "Agents know if they're ready for calls" },
       {
         type: "p",
         text: "The app lives in the system tray, the row of small icons by the clock. Most of the time it says one thing, \"You're ready for calls\", and stays out of the way.",
@@ -593,7 +593,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "For IT: who needs help first" },
+      { type: "h2", text: "IT sees who needs help first" },
       {
         type: "p",
         text: "The IT side starts with the big picture: how many computers are active, how many alerts are open, and one overall health score. A map groups computers by region, so a problem in one office stands out from a problem everywhere.",
@@ -610,7 +610,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h3", text: "Working through the list from the keyboard" },
+      { type: "h3", text: "Move between computers with the arrow keys" },
       {
         type: "p",
         text: "When something goes wrong at a site, IT usually works down the list one computer after another. Closing a panel, finding the next row and opening it again gets old by about the tenth computer.",
@@ -632,7 +632,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "Each customer sets the rules" },
+      { type: "h2", text: "Each customer decides what counts as a problem" },
       {
         type: "p",
         text: "What counts as a warning in one call centre might be normal in another, so each customer sets their own limits for network quality, Wi-Fi signal, processor, memory and disk. Each one has a warning point and a critical point on a slider, with a note saying whether higher or lower is worse.",
@@ -645,7 +645,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "Built on Picasso" },
+      { type: "h2", text: "Built on Picasso, so dark mode came free" },
       {
         type: "p",
         text: "Clarion was the first product built on Picasso, IR's shared design rules, and the two grew up together. The status colours, health tiles, gauges and sliders all come from Picasso, and dark mode didn't need designing separately, because it comes from the same colours.",
@@ -732,7 +732,7 @@ export const caseStudies: CaseStudy[] = [
       "Customer admins run users, groups, locations, roles and single sign-on themselves, in one access model shared by every Iris product",
     ],
     body: [
-      { type: "h2", text: "Every product needed the same setup" },
+      { type: "h2", text: "Set up a customer once, for every product" },
       {
         type: "p",
         text: "Clarion was the first product on Iris, and Vantage, for high-value payments monitoring, was next. Every new customer needed the same groundwork before either product was any use, and that groundwork belonged to neither product. If each team built its own version, a customer with two products would be set up twice, and nobody at IR would have one view of them.",
@@ -741,7 +741,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "So I designed the portal to be shared across all of IR's cloud products, rather than a Clarion admin page. It has two audiences: IR's DevSecOps team, who create and look after tenancies, and each customer's own admins, who shouldn't have to ask IR every time they want to add a user.",
       },
-      { type: "h2", text: "For IR: set up the customer first, then the products" },
+      { type: "h2", text: "Create a customer in one step" },
       {
         type: "p",
         text: "Creating a tenancy does one job. It sets up the company, the data region, the email domains that send people to the right sign-in page, and the first client admin, who gets an invite and can then invite everyone else. Products get added afterwards, on the tenant's Products tab. Keeping the two apart means the tenancy exists, and can be checked, before anyone starts arguing about licences.",
@@ -754,7 +754,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "One customer, in one place" },
+      { type: "h2", text: "See everything about a customer on one page" },
       {
         type: "p",
         text: "Each tenant opens on what IR holds about them: the customer ID, the account contact, the tenant ID, the sign-in URL, the region, and every product with its plan, version, renewal date and licences used. From there, tabs cover the client admins, the audit log, feature flags and products.",
@@ -779,7 +779,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "Where does this value come from?" },
+      { type: "h2", text: "See where every setting comes from" },
       {
         type: "p",
         text: "Feature flags, the switches that turn features on and off, can be set in three places: a global default for every tenant, an override for one tenant, or the customer's product plan. The tenant's flag list shows which one won for each flag and links to the right place to change it. A tenant override beats the global default, and plan values get changed on the Products tab.",
@@ -800,7 +800,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "Across every tenant" },
+      { type: "h2", text: "Spot problems across all customers" },
       {
         type: "p",
         text: "DevSecOps also needs to see across customers. Product plans lists every live subscription, with anything that needs attention on the row, like being behind the latest version, a failed sync, licences nearly full or an expiry coming up. You can select plans and resync them, or move them to another version, in one go.",
@@ -813,7 +813,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "For the customer: Iris Admin" },
+      { type: "h2", text: "Customers manage their own people" },
       {
         type: "p",
         text: "On the other side, customer admins get Iris Admin. Accounts and sign-in belong to Iris rather than Clarion, so this console is branded Iris, with every product sitting under it. It opens on the tenancy, the products and how many licences are left.",
@@ -826,7 +826,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "Access by group, not by person" },
+      { type: "h2", text: "Give access by group" },
       {
         type: "p",
         text: "Access works the same way across every Iris product. IR sets a fixed list of roles, three for running Iris itself and three for each product, and customers give those roles to groups, either for the whole tenant or for one product. A product role can be limited to certain locations, so a manager in Sydney only sees Sydney's data.",
@@ -864,7 +864,7 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
-      { type: "h2", text: "Single sign-on, tested before it's live" },
+      { type: "h2", text: "Turn on single sign-on safely" },
       {
         type: "p",
         text: "Most customers want their people signing in with the work account they already have. The setup page explains why in plain terms first: one less password, and access ends when someone leaves. A test sign-in runs before it's switched on, and admins keep an emergency way in. It works with Entra ID, Okta, Google Workspace, Ping and any provider that uses the standard sign-in protocols (SAML or OIDC), and the setup can be sent straight to the customer's IT team.",
@@ -942,7 +942,7 @@ export const caseStudies: CaseStudy[] = [
       "Every finding tagged as seen, inferred or assumed, so nobody acts on a guess",
     ],
     body: [
-      { type: "h2", text: "An open question" },
+      { type: "h2", text: "The brief: make Iris better" },
       {
         type: "p",
         text: "Iris is IR's first AI product. It sits in a panel beside Prognosis, which call-centre and payments teams use to watch their phone systems and payment switches. You can ask it things like \"what needs my attention right now?\" and get an answer in plain words.",
@@ -958,7 +958,7 @@ export const caseStudies: CaseStudy[] = [
         why: "Seeing where the product actually fails tells you why people are asking for those features in the first place.",
         instead: "Starting from the feature list and designing each request",
       },
-      { type: "h2", text: "Using it like an operator" },
+      { type: "h2", text: "Testing Iris like an operator" },
       {
         type: "p",
         text: "A note on data: all testing happened in IR's demo environment, never on a customer's system. Every number, company and system name on this page and in the screenshots is dummy data made up for demos and testing. It doesn't reflect any real customer, and names in the screenshots are blurred anyway.",
@@ -986,7 +986,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "The common thread was that Iris presented a guess the same way as a number it had read from the page. For someone about to act on an alarm, or hand over to the next shift, that's a real problem.",
       },
-      { type: "h2", text: "Checking my own work" },
+      { type: "h2", text: "Making sure the findings were real" },
       {
         type: "p",
         text: "The demo environment has live data that jumps around, so before playing anything back, I re-tested every finding in fresh conversations to check whether it was a real problem or just the data moving.",
@@ -1001,7 +1001,7 @@ export const caseStudies: CaseStudy[] = [
         chose: "Every claim in the playback was tagged: seen on screen, inferred from what Iris said, or assumed from how these systems usually work. Anything not seen got an asterisk.",
         why: "People could disagree about priorities, but nobody had to wonder whether a finding was real.",
       },
-      { type: "h2", text: "Four questions an operator would ask" },
+      { type: "h2", text: "Four problems to fix, in plain words" },
       {
         type: "p",
         text: "My first playback had six problem areas and twelve problems, which was too much for a room to take in. So I regrouped them around the question an operator is really asking:",
@@ -1025,12 +1025,12 @@ export const caseStudies: CaseStudy[] = [
         chose: "I kept the playback on what was wrong and why, and left how to fix it for later. Each feature request was traced back to the operator question it answered, and solution ideas went into a parking lot.",
         why: "Saved conversations fit under Context and charts under Readability. Nothing in the ticket touched Trust, which is the theme that decides whether people use Iris at all.",
       },
-      { type: "h2", text: "What the others do" },
+      { type: "h2", text: "Where Iris could beat other tools" },
       {
         type: "p",
         text: "I also looked at four other monitoring tools with AI chat: Grafana, Datadog, Dynatrace and New Relic. Most were good at context, knowing which page or alert you'd started from, and Datadog will act on a request rather than turning it away. None of them clearly showed where a number came from or how fresh it was, so trust looked like an opening for Iris rather than something to catch up on.",
       },
-      { type: "h2", text: "A workshop for people who don't use Iris" },
+      { type: "h2", text: "Getting the team to agree on priorities" },
       {
         type: "p",
         text: "The product managers deciding priorities rarely used Iris, since they were focused on other parts of Prognosis. So the workshop couldn't depend on knowing the product.",
@@ -1088,7 +1088,7 @@ export const caseStudies: CaseStudy[] = [
           "Keyboard and screen-reader gaps: a fifth theme, or work for the design system?",
         ],
       },
-      { type: "h2", text: "Showing what better looks like" },
+      { type: "h2", text: "A prototype the team could try" },
       {
         type: "p",
         text: "Agreeing on the problems was only half the job. I built a clickable prototype in code that matches Prognosis's current look, with scripted answers and recreated demo data, so the team could try each fix. It has eight screens across the four themes, and each one links back to the failures it fixes.",
@@ -1141,7 +1141,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Where we didn't know something yet, like exactly how Iris counts a device as down, the prototype says so in brackets rather than making it up, which is what I wanted Iris to do too.",
       },
-      { type: "h2", text: "What I left behind" },
+      { type: "h2", text: "What the team kept" },
       {
         type: "list",
         items: [
@@ -1217,7 +1217,7 @@ export const caseStudies: CaseStudy[] = [
       "Far less back and forth between design and engineering on the basics",
     ],
     body: [
-      { type: "h2", text: "Growing fast without getting messy" },
+      { type: "h2", text: "Every new bank took two weeks" },
       {
         type: "p",
         text: "As mx51 signed big Australian banks and more than a hundred point-of-sale partners (the companies behind shop tills), the old way of working stopped holding up. Each product had grown its own look, every new bank meant rebuilding screens by hand in its colours, and accessibility was checked by hand at the end rather than built in.",
@@ -1237,7 +1237,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       { type: "process" },
-      { type: "h2", text: "One place everyone works from" },
+      { type: "h2", text: "Design once, ship in every bank's brand" },
       {
         type: "p",
         text: "Chameleon became the one place design and engineering both work from at mx51. It holds the colours and spacing, a library of ready-made parts and docs on how to use them, and a bank's branding gets generated in minutes instead of being rebuilt by hand.",
@@ -1336,7 +1336,7 @@ export const caseStudies: CaseStudy[] = [
       "Five workshops, several with Westpac, that turned open questions into clear rules",
     ],
     body: [
-      { type: "h2", text: "Taking on the default" },
+      { type: "h2", text: "Taking on HICAPS" },
       {
         type: "p",
         text: "HICAPS is the default. Reception staff know it, patients expect it, and switching means a practice has to change how it works.",
@@ -1345,7 +1345,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Westpac's plan had three stages. First, a standalone app on the terminal. Then extras like Medicare and the practice's own branding. Then connecting to the software practices already use. Claim Now was stage one, and it had to be good enough for a practice to switch.",
       },
-      { type: "h2", text: "Standing at the front desk" },
+      { type: "h2", text: "Understanding the front desk" },
       {
         type: "p",
         text: "I started with research into two typical people, a GP and a patient, and what each of them was thinking and feeling. Then I mapped the journeys of four roles: the practitioner signing up, the patient getting care, staff at the desk, and Westpac running it all behind the scenes.",
@@ -1367,7 +1367,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "One line in our requirements summed it up: the patient only cares about getting their claim and getting out. That became the test for every screen, and it meant fewer taps for staff, because every tap is time the patient spends waiting.",
       },
-      { type: "h2", text: "Call 1: claim and pay in one go" },
+      { type: "h2", text: "1. Claim and pay the gap in one go" },
       {
         type: "decision",
         problem: "A claim and the patient's gap payment are two separate transactions. One early idea let the practice send the claim now and collect the gap later.",
@@ -1382,13 +1382,13 @@ export const caseStudies: CaseStudy[] = [
         alt: "Six Claim Now screens in order: home, choose patient, choose practitioner, choose item, review claim and signature",
         caption: "Tap the card, check the patient, pick the practitioner and items, review, send to the fund, sign. The gap payment comes next, on the same terminal",
       },
-      { type: "h2", text: "Call 2: fewer taps by remembering things" },
+      { type: "h2", text: "2. Fewer taps by remembering details" },
       {
         type: "p",
         text: "Most of the speed came from not asking staff for things the terminal already knew. Fees are remembered for each practitioner, so repeat items don't need typing again. Favourites sit above the full list. The date carries over to the next item. And when staff add another family member, the terminal picks the next patient number that isn't already on the claim.",
       },
       { type: "diagram", name: "patients" },
-      { type: "h2", text: "Call 3: one terminal, lots of practitioners" },
+      { type: "h2", text: "3. Share one terminal between practitioners" },
       {
         type: "p",
         text: "A dental practice might have a dentist and a hygienist on one terminal. Each has their own provider number, and sometimes their money goes into different accounts, called merchant IDs. In a workshop with Westpac, we mapped every combination using a made-up practice called Smile Dental. We agreed the rules before anyone drew a screen.",
@@ -1405,7 +1405,7 @@ export const caseStudies: CaseStudy[] = [
         text: "Passcodes worked the same way. A practice can set one passcode for everyone. Anyone who sets their own leaves the group and looks after it themselves. We called the group \"All providers\", not \"Provider group\", because that's what staff would look for. A practitioner added later starts on their own, and joins the group by entering its passcode.",
       },
       { type: "diagram", name: "passcodes" },
-      { type: "h2", text: "Call 4: plan for when it goes wrong" },
+      { type: "h2", text: "4. Recover when a claim fails" },
       {
         type: "p",
         text: "A claim relies on the terminal, the internet, HealthPoint (the network that talks to the funds) and the fund itself. Any of them can fail halfway, with a patient standing there.",
@@ -1422,12 +1422,12 @@ export const caseStudies: CaseStudy[] = [
         alt: "Claim Now screens for a timeout: sending to the health fund, a timeout message, and the home screen afterwards",
         caption: "If HealthPoint doesn't answer, the claim is marked Unknown, not guessed, and staff are told what to do next",
       },
-      { type: "h2", text: "Parts made for health" },
+      { type: "h2", text: "Health parts built on the design system" },
       {
         type: "p",
         text: "Health needed things payments didn't: showing which patients are on a claim, long item lists with codes, and claims in several steps. So I built a set of health parts on Material 3, Google's design system, beside Chameleon, mx51's shared design kit, rather than copying it. Westpac's brand and accessibility came through the system, not screen by screen.",
       },
-      { type: "h2", text: "Polishing it during the build" },
+      { type: "h2", text: "Ten rounds of fixes during the build" },
       {
         type: "p",
         text: "Once engineering started, I worked alongside them through ten rounds of improvements. We took out a progress bar from the claim. We made typing amounts work like the payment app. Declined items now show why on the review screen. The date stays put between items. And the adjusted gap shows on screen and on the receipt.",
@@ -1508,7 +1508,7 @@ export const caseStudies: CaseStudy[] = [
       "Designed once and shipped to every bank in its own brand, through Chameleon",
     ],
     body: [
-      { type: "h2", text: "A terminal, not a phone" },
+      { type: "h2", text: "Designing for a payment terminal" },
       {
         type: "p",
         text: "mx51 doesn't sell to shops directly. Banks like CBA and Westpac offer mx51's system to their business customers, under their own brand. The merchant app is what those businesses touch every day. It runs on Android payment terminals, some with screens as small as 320 by 480 pixels.",
@@ -1524,12 +1524,12 @@ export const caseStudies: CaseStudy[] = [
         alt: "The home screen in CBA's brand, the purchase keypad in mx51's Gecko brand, and payment settings for cashout, split bill, surcharges and tipping",
         caption: "Same app, two brands: CBA's home screen, the Gecko keypad and payment settings",
       },
-      { type: "h2", text: "Start where people ask for help" },
+      { type: "h2", text: "Fix what people call support about" },
       {
         type: "p",
         text: "We had two teams and more requests than time, so I picked work by looking at where businesses were getting stuck. Interviews, testing, recordings of real sessions and support tickets kept pointing at the same three things: tipping, receipts and offline payments. They were features that already existed, but people couldn't find them or didn't trust them.",
       },
-      { type: "chapter", id: "home-screen", title: "A home screen for standalone terminals", short: "Home screen" },
+      { type: "chapter", id: "home-screen", title: "Take a payment the moment you pick it up", short: "Home screen" },
       {
         type: "p",
         text: "Most terminals run standalone, with no point of sale behind them. Their idle screen was a plain \"ready\" screen, and CBA and some businesses told us it was getting in the way. People also found it hard to tell whether a terminal was standalone or connected to a point of sale.",
@@ -1566,7 +1566,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Not every result led to a change. For split bills, 71% of testers preferred tiles and 29% the keypad, and plenty entered the amount first and chose split bill after. We saw that as a preference rather than a problem, so we left both ways working. It did show that some people weren't sure what a split bill is, so the prompt was worth rewording from \"Enter split bill amount\" to \"Enter total amount\".",
       },
-      { type: "chapter", id: "reporting", title: "Terminal reporting: shifts, sales and running totals", short: "Reporting" },
+      { type: "chapter", id: "reporting", title: "See a shift's sales on the terminal", short: "Reporting" },
       {
         type: "p",
         text: "At the end of a shift, a manager wants to know what came through this terminal, not what the whole business did. Terminal reporting brought that onto the terminal itself, in one menu split into two jobs: sales and transaction monitoring, and shift reporting.",
@@ -1586,7 +1586,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Most of the design was in the edges: no printer attached, no transactions in the shift, a shift that hasn't ended yet, and resets. Resetting running totals can't be undone, so it asks first: \"This will reset the current running total. Do you wish to proceed?\". We also put a clickable prototype in front of people in Maze before it went to build.",
       },
-      { type: "chapter", id: "litepos", title: "LitePOS: a point of sale on the terminal", short: "LitePOS" },
+      { type: "chapter", id: "litepos", title: "Sell from a product list, no till needed", short: "LitePOS" },
       {
         type: "p",
         text: "Small businesses often don't have a point of sale at all, just the terminal. LitePOS was a concept for putting a simple one on the terminal: a product catalogue with favourites and photos, a cart with quantities, and paying for it all in one go or splitting it by item.",
@@ -1606,7 +1606,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Split by item covers the classic table of friends: pick what you had, pay, and the terminal shows what's left (\"$68.00 remaining after this payment\") until everything's paid. LitePOS stayed a concept, but it shaped how we thought about the home screen.",
       },
-      { type: "chapter", id: "nicknames", title: "Terminal nicknames", short: "Nicknames" },
+      { type: "chapter", id: "nicknames", title: "Tell your terminals apart", short: "Nicknames" },
       {
         type: "p",
         text: "A caf\u00e9 with two terminals has two identical machines and two receipts that look the same. A nickname fixes that: name each terminal in its settings, like \"Front counter\", and the name shows at the bottom of the home screen and at the top of the receipts it prints, including settlement and shift receipts.",
@@ -1622,7 +1622,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "It sounds like a small feature, but it touched settings, the home screen, every printed report, and how a business could identify the terminal when talking to support.",
       },
-      { type: "chapter", id: "secure-mode", title: "Secure mode: a terminal that can't be changed by accident", short: "Secure mode" },
+      { type: "chapter", id: "secure-mode", title: "Lock a terminal so nobody changes it by accident", short: "Secure mode" },
       {
         type: "p",
         text: "Terminals sit on counters where customers and new staff can reach them. Secure mode locks a terminal down so it can take payments, but its settings, its connection to the point of sale and the device underneath can't be changed until it's unlocked.",
@@ -1639,7 +1639,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Being locked doesn't stop it telling you things. If something goes wrong while the terminal is locked, like losing its connection to the point of sale, it still says so. And if someone tries to change a setting, it tells them why they can't: \"Terminal must be unlocked to make any changes\". The work also covered the lock and unlock flow, the idle screen, getting back to the Android launcher, the status bar and a revamp of network settings.",
       },
-      { type: "chapter", id: "dx6000", title: "DX6000: a new terminal for CBA", short: "DX6000" },
+      { type: "chapter", id: "dx6000", title: "Bring CBA's features to a new terminal", short: "DX6000" },
       {
         type: "p",
         text: "In 2025, CBA launched Essential Max on the Ingenico DX6000, a terminal we hadn't designed for before. That meant reworking the app for a new screen and new hardware, then rebuilding the features CBA's businesses relied on. As always, we designed it in Gecko, mx51's own brand, and it shipped in CBA's.",
@@ -1651,7 +1651,7 @@ export const caseStudies: CaseStudy[] = [
         alt: "Essential Max on the DX6000: the purchase keypad with $100 entered, and the tile home screen",
         caption: "The purchase keypad and the tile home screen, reworked for the DX6000, shown here in Gecko",
       },
-      { type: "h2", text: "One app, a lot of different hardware" },
+      { type: "h2", text: "One app on many terminals" },
       {
         type: "p",
         text: "The DX6000 was one terminal among many. The same app ran on Verifone terminals too, and no two were quite alike. Screens went from 320 pixels wide to 480. Some had a printer and some didn't. Some were touch only, and some had a physical keypad people were used to pressing.",
@@ -1673,7 +1673,7 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "We shipped in rounds: a split bill toggle, changing passcodes, terminal settings renamed and restructured, manual settlement and a pre-settlement enquiry. Then tipping, surcharges, cashout, limits, receipts in one place and settlement history. Along the way I took CBA through the flows, and the work fed a user guide for their customer pilot.",
       },
-      { type: "h2", text: "Tipping, without the surprises" },
+      { type: "h2", text: "Catch mistyped tips" },
       {
         type: "p",
         text: "Tipping is common in cafés and restaurants, and it happens in front of the customer. I redesigned the tipping flow and its settings. That included tip limits, so a business is protected from a mistyped tip without slowing down every normal one.",
@@ -1691,7 +1691,7 @@ export const caseStudies: CaseStudy[] = [
         alt: "Tip settings with a maximum tip and a tip amount warning, a confirm tip prompt, and limits with a section that can't be changed",
         caption: "Tip settings, the double-check when a tip looks too high, and limits the business can't change kept separate",
       },
-      { type: "h2", text: "Receipts and offline payments" },
+      { type: "h2", text: "Fewer calls about receipts and offline payments" },
       {
         type: "p",
         text: "Receipt settings were a common reason to call support: what prints, when, and for whom. I reorganised them around what businesses actually wanted to change.",
@@ -1707,12 +1707,12 @@ export const caseStudies: CaseStudy[] = [
         alt: "The terminal settings menu, receipt printing choices, and a box to set a custom message at the bottom of the receipt",
         caption: "Everything about receipts in one place: what prints, and a custom message at the bottom",
       },
-      { type: "h2", text: "Words do a lot of the work" },
+      { type: "h2", text: "Clearer words, fewer support calls" },
       {
         type: "p",
         text: "A lot of the drop in support requests came from better wording. I rewrote the messages, labels and errors in plain language, so each one says what happened and what to do next. On a small screen, fixing a sentence is often quicker than designing a new screen.",
       },
-      { type: "h2", text: "One design, every bank" },
+      { type: "h2", text: "Every bank gets each feature at once" },
       {
         type: "p",
         text: "Every screen was designed once, in Gecko, mx51's pretend bank brand. Chameleon, the design system I led, then swapped in each bank's colours and logos. So a new feature reached CBA, Westpac and the rest at the same time.",
@@ -1779,7 +1779,7 @@ export const caseStudies: CaseStudy[] = [
       "A weekly design update that brought the whole company into design decisions",
     ],
     body: [
-      { type: "h2", text: "One job per screen" },
+      { type: "h2", text: "New customers set up 80% faster" },
       {
         type: "p",
         text: "The platform had been built by engineers without a designer, and it showed. Features were hard to find, and screens tried to do several jobs at once. I simplified the menus, moved everything onto the new design system, and gave each screen one job with room to breathe.",
@@ -1821,12 +1821,12 @@ export const caseStudies: CaseStudy[] = [
         height: 1395,
         alt: "Prototype screens for the website booking",
       },
-      { type: "h2", text: "A new look that could grow" },
+      { type: "h2", text: "A design system to build on" },
       {
         type: "p",
         text: "I started from an existing kit of parts by The Designership and made it XODA's own. Bright colours suited to health and wellness, all meeting the strictest accessibility level (AAA). Roobert for headings and Nunito for body text, friendly but still professional. And one shared set of colours and sizes in code, so the product stayed tidy as it grew.",
       },
-      { type: "h2", text: "Getting everyone into design" },
+      { type: "h2", text: "Bringing the whole company into design" },
       {
         type: "p",
         text: "I sent a weekly design update to the whole company, covering what was changing and why, and asked for feedback from people outside design. Teams talked to each other more, and people who weren't designers got a real say.",
