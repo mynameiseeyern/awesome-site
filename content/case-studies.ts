@@ -265,6 +265,14 @@ export const caseStudies: CaseStudy[] = [
         type: "p",
         text: "Dibby also lives in the chat itself, as a WhatsApp sticker pack. Plans start in the group chat, so that's where the brand should be. Every time someone sends a Dibby sticker, the whole group sees Dibby, even if they've never heard of the app.",
       },
+      {
+        type: "figure",
+        src: "/work/dibby/stickers.webp",
+        alt: "A mock-up of a WhatsApp group chat called The crew. Mia asks about dinner on Friday, Sam replies with two Dibby stickers, Jordan asks who's organising, and the reply says a plan is on Dibby, with a waving Dibby sticker. The sticker tray along the bottom shows ten more Dibby poses",
+        caption: "A mock-up of the pack in use. Sixteen poses, each one a reaction people already send in a group chat",
+        width: 3200,
+        height: 2000,
+      },
       { type: "h2", text: "What I did" },
       {
         type: "list",
