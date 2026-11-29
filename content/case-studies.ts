@@ -21,7 +21,7 @@ export type Block =
   | { type: "screens"; text: string } // dashed slot for screens still to be added, like the peek panel's
   | { type: "diagram"; name: "blueprint" | "mids" | "failures" | "passcodes" | "patients" | "loop" | "ladder" | "stack" | "access" | "terminals" } // components/HealthDiagrams.tsx, components/DibbyDiagrams.tsx
   | { type: "stickerchat"; caption?: string } // the Dibby sticker chat, components/StickerChat.tsx
-  | { type: "decision"; problem: string; chose: string; why: string; instead?: string }; // one design call, stated plainly
+  | { type: "decision"; problem: string; chose: string; why: string; instead?: string; cost?: string }; // one design call, stated plainly; cost = what it gave up
 
 export type CaseStudy = {
   slug: string;
@@ -127,29 +127,52 @@ export const caseStudies: CaseStudy[] = [
       { type: "diagram", name: "ladder" },
       { type: "h2", text: "Four calls that shaped it" },
       {
-        type: "decision",
-        problem: "Every extra step between the link and \"I'm in\" loses people. Most of the group will never install anything.",
-        instead: "Making everyone download the app or sign up before they can vote",
-        chose: "No app and no account to join. The link opens in any browser. Type your name, tap I'm in, done.",
-        why: "Only the organiser chose Dibby. Everyone else is a guest, and a guest's patience is tiny.",
+        type: "p",
+        text: "One fact drove most of Dibby: in any group, only one person chose it. Everyone else just got a link. So every call came down to the same question. Would a friend who never asked for this app still get from the link to \"I'm in\"?",
       },
+      { type: "h3", text: "1. Guests need nothing" },
       {
         type: "decision",
-        problem: "Asking people to sign up before they've got anything is the fastest way to lose them.",
-        chose: "Anyone can make a plan straight away, like checking out as a guest. An email unlocks the chat. The app adds crews, which are saved friend groups, and notifications.",
-        why: "People trust something once it's already helped them, not before.",
+        problem: "The organiser is happy to download an app. Their mates aren't. If voting needs an app or an account, the plan stalls on the friend who can't be bothered, and that's the plan dying in the chat all over again.",
+        instead: "Download the app, or make an account, before you can vote",
+        chose: "Guests need nothing. The link opens in any browser, they type a name and tap I'm in. They can vote and say they're coming without an account.",
+        why: "A plan only works if the whole group gets in, so the slowest friend sets the bar.",
+        cost: "With no accounts, Dibby can't tell that two Sams are the same Sam. Messenger and Instagram open links in their own little browser, and testers ended up on a plan twice. So the page offers to open in Safari, and the organiser can merge doubles.",
       },
+      { type: "h3", text: "2. Earn every sign-up" },
       {
         type: "decision",
-        problem: "For uni students, any cost is a reason not to join. And a group plan only works if everyone in the group can get in.",
-        chose: "Every feature is free, so there's nothing stopping anyone from joining. Money can come later from student deals and a few useful ads, handpicked for what students actually need, and never able to change a vote.",
-        why: "A group app is only as good as the number of friends on it. Free gets more people signing up and building their crews first. Useful deals make sense once there's a community to offer them to.",
+        problem: "Every app wants your email on the first screen. But nobody owes Dibby anything before it's helped them.",
+        instead: "A sign-up wall in front of everything",
+        chose: "Each step up is earned. A name gets you into the plan. An email unlocks the group chat. An account puts plans in your calendar. The app adds saved crews and notifications.",
+        why: "People hand over details once something has already worked for them, not before. Each step asks for a little more only when it gives a little more.",
+        cost: "Crews and notifications only live in the app, so plenty of guests will never see them. That's fine. They still got to the plan.",
       },
+      { type: "h3", text: "3. A vote you can trust" },
       {
         type: "decision",
-        problem: "A chat anyone can open from a link is an open door for spam.",
-        chose: "Guests can vote and say they're in, but only people with an email can post in the chat. Reporting, blocking and a banned-words filter went in before the app went to Apple.",
-        why: "Safety had to be in the first version, not patched in after the first nasty message.",
+        problem: "Polls in a group chat don't decide anything. Everyone ticks every option to be nice, it ends in a tie, and the plan goes back to \"whatever works for everyone\".",
+        instead: "A plain poll where you can tick as many options as you like",
+        chose: "Everyone going gets up to three picks, but never as many as there are options, so you always have to leave something out. The top pick wins. Anyone who's in can add a place, and the organiser can switch to one vote each, or ask people to cross out the days they can't do.",
+        why: "A vote only helps if it can actually pick a winner. Making people choose is what turns \"I'm easy\" into a booking.",
+        cost: "It's more rules than a poll, and someone's second favourite will always lose.",
+      },
+      { type: "h3", text: "4. Money without the awkwardness" },
+      {
+        type: "decision",
+        problem: "The night ends with one person on the card and everyone owing them. Chasing mates for money is the most awkward part of any plan, and doing it in the group chat makes it worse.",
+        instead: "Taking payments inside the app",
+        chose: "Dibby works out who owes what and shows the PayID. You pay in your own bank app. Only you and the person who paid see your share. Everyone else sees a summary like \"4 of 6 settled\".",
+        why: "Nobody should be called out in front of the group. And an app that never touches your money is one less thing to trust.",
+        cost: "Dibby never sees the money, so it can't take a cut of it. And for groups that don't want to do the maths, there's a wheel: spin it, and the loser shouts.",
+      },
+      {
+        type: "p",
+        text: "Money stays out of planning too. Dibby is free, with no premium tier. If ads ever come, they'll live in Places, a separate part of Dibby for finding spots, and never in the planning flow or the vote.",
+      },
+      {
+        type: "p",
+        text: "One more wasn't up for debate. A plan anyone can open from a link is an open door for spam, so guests can vote but only people with an email can post in the chat. Reporting, blocking and a banned-words filter were in before the app went to Apple, not patched in after the first nasty message.",
       },
       { type: "h2", text: "One loop, start to finish" },
       {
@@ -195,7 +218,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         type: "p",
-        text: "Then they vote on where to go, with photos from Google Maps. Anyone who's in can add a place. Everyone gets up to three picks, but never as many as there are options, or the vote would mean nothing. The organiser can switch to one vote each, or ask people to cross out the days they can't do.",
+        text: "Then they vote on where to go, with photos from Google Maps.",
       },
       {
         type: "shots",
@@ -204,14 +227,6 @@ export const caseStudies: CaseStudy[] = [
         items: [["its-on.webp", "It's on"], ["guest.webp", "The guest"], ["vote.webp", "The vote"]],
         alt: "Three iPhone screens: It's on, with a share to the group chat button; a guest landing on the plan with You coming and I'm in; and the vote with Din Tai Fung in front on three votes",
         caption: "It's on, what your mates see first, and the vote. Nobody sees a sign-up screen",
-      },
-      {
-        type: "p",
-        text: "The small stuff came from testers. Messenger and Instagram open links in their own little browser, which can sign someone up twice and leave duplicate accounts on a plan. So the page offers to open in Safari instead, and the organiser can merge the duplicate accounts.",
-      },
-      {
-        type: "p",
-        text: "After the night, one person pays and Dibby splits it. Everyone gets the PayID to pay them back. Or you spin the wheel and the loser shouts. Dibby never touches the money.",
       },
       { type: "h2", text: "Meet Dibby" },
       {

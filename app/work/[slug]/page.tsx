@@ -130,6 +130,12 @@ function Render({ b }: { b: Block }) {
             <dd className="chose">{b.chose}</dd>
             <dt>Why</dt>
             <dd>{b.why}</dd>
+            {b.cost && (
+              <>
+                <dt>It cost</dt>
+                <dd>{b.cost}</dd>
+              </>
+            )}
           </dl>
         </div>
       );
