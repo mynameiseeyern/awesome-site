@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Every group chat has a \"we should catch up\" that never happens. Nobody wants to be the one who picks a day, chases replies and books the table. Dibby does that job. Make a plan, drop one link in the chat, and your mates vote and say they're in, with no app and no account. I built it on my own in under two months: the idea, the design, the code, the brand and the launch.",
     label: {
-      origin: "Artarmon, Sydney, nights and weekends",
+      origin: "A short trip to Melbourne, then built within a week",
       producer: "Ee, on my own",
       lot: "No. 07",
       process: "Shipped every week, with beta testers",
