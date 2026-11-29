@@ -158,3 +158,10 @@
 .ca.play .side-code .hw-item:nth-child(1) .ok path{animation-delay:1.25s}.ca.play .side-code .hw-item:nth-child(2) .ok path{animation-delay:1.45s}
 .ca.play .side-code .hw-item:nth-child(3) .ok path{animation-delay:1.65s}.ca.play .side-code .hw-item:nth-child(4) .ok path{animation-delay:1.85s}
 .ca.play .hw-agent{animation:ca-in .6s 2.3s var(--ease) forwards}
+
+/* a character standing beside the screen, on the field to its left */
+.ca-mascot{position:absolute;right:84%;bottom:-5%;width:86%;max-width:250px;aspect-ratio:1;opacity:0;pointer-events:none;
+  filter:drop-shadow(0 14px 18px rgba(20,10,60,.28))}
+.ca-mascot img{display:block;width:100%;height:100%}
+.ca.play .ca-mascot{animation:ca-in .8s 1.1s var(--ease) forwards}
+@media (prefers-reduced-motion:reduce){.ca-mascot{opacity:1;animation:none!important}}
