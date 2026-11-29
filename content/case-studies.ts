@@ -15,6 +15,7 @@ export type Block =
   | { type: "process" } // Chameleon's "creating a new brand" diagram, components/BrandProcess.tsx
   | { type: "video"; src: string; title: string; caption?: string } // Loom embed, 16:9
   | { type: "picasso" } // live Picasso showcase, components/PicassoShowcase.tsx
+  | { type: "clarionKeys" } // live keyboard demo of the endpoint panel, components/ClarionKeys.tsx
   | { type: "code"; text: string; caption?: string } // monospace block
   | { type: "links"; items: { label: string; href: string }[] } // external links, e.g. a live demo
   | { type: "screens"; text: string } // dashed slot for screens still to be added, like the peek panel's
@@ -594,6 +595,20 @@ export const caseStudies: CaseStudy[] = [
         width: 1600,
         height: 1000,
       },
+      { type: "h3", text: "Working through the list from the keyboard" },
+      {
+        type: "p",
+        text: "When something goes wrong at a site, IT doesn't look at one computer. They work down the list, one after another. Closing a panel, finding the next row and opening it again gets old by the tenth computer.",
+      },
+      {
+        type: "p",
+        text: "So once a computer is open, the up and down arrow keys move to the previous or next one without closing the panel. A counter shows where you are, like 3 of 8. The page link changes with each computer, so you can send a colleague exactly what you're looking at. Escape closes the panel. There are buttons for the same moves, named for screen readers as previous and next endpoint, so nobody has to know the shortcut.",
+      },
+      {
+        type: "p",
+        text: "Have a go. Click a computer below, then use the arrow keys. Everything in it is made up.",
+      },
+      { type: "clarionKeys" },
       {
         type: "figure",
         src: "/work/clarion/endpoints.webp",
