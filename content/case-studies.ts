@@ -14,7 +14,9 @@ export type Block =
   | { type: "video"; src: string; title: string; caption?: string } // Loom embed, 16:9
   | { type: "picasso" } // live Picasso showcase, components/PicassoShowcase.tsx
   | { type: "code"; text: string; caption?: string } // monospace block
-  | { type: "links"; items: { label: string; href: string }[] }; // external links, e.g. a live demo
+  | { type: "links"; items: { label: string; href: string }[] } // external links, e.g. a live demo
+  | { type: "screens"; text: string } // dashed slot for screens still to be added, like the peek panel's
+  | { type: "decision"; problem: string; chose: string; why: string; instead?: string }; // one design call, stated plainly
 
 export type CaseStudy = {
   slug: string;
@@ -24,7 +26,7 @@ export type CaseStudy = {
   duration: string;
   squad: string;
   role: string;
-  cover: { src: string; width: number; height: number; alt: string };
+  cover?: { src: string; width: number; height: number; alt: string }; // omit until screens are added
   summary: string;
   impact: string[];
   body: Block[];
@@ -469,10 +471,323 @@ export const caseStudies: CaseStudy[] = [
         title: "Chameleon design system explainer",
         caption: "The short explainer made for mx51 staff, including the early colour mapping where the atomic elements were settled first so every product stayed consistent.",
       },
+      { type: "h2", text: "What's inside" },
+      {
+        type: "p",
+        text: "Chameleon is built on Material 3, which maps straight onto Jetpack Compose, so every Figma component has a Compose counterpart engineers already know. It's organised in layers:",
+      },
+      {
+        type: "list",
+        items: [
+          "Atoms: colour, type (the full Material 3 scale), spacing, elevation, icons and tenant logos, plus layout grids for each terminal size, from the small P630-class screen to the T650P",
+          "Molecules: around 25 Material 3 components, from buttons, chips and dialogs to the system keyboard, tuned for terminal touch targets",
+          "Compounds: payment-specific pieces off-the-shelf kits don't have, like the keypad, transaction display, pairing, pre-auth and reports",
+          "Screens: home, menu, keypad, settlement, shift report and transaction flow templates that new features start from",
+        ],
+      },
+      {
+        type: "p",
+        text: "Each tenant has its own Figma file built from the same library, with its colours and branded components swapped in. When Westpac's health claiming app needed patterns payments didn't, like people indicators and multi-step progress, it got its own health library alongside Chameleon rather than forking it.",
+      },
+      { type: "note", text: "design in Gecko, ship in every bank's colours" },
       { type: "h2", text: "What changed" },
       {
         type: "p",
         text: "Onboarding a tenant went from two weeks to half a day. Development time dropped noticeably, so updates and releases came faster. And the daily design-to-dev conversation shifted from pixels to product decisions, because the basics were already agreed.",
+      },
+      {
+        type: "p",
+        text: "It also became the base for the product work that followed: the merchant experience app ships to every tenant through it, and the Westpac health app was built beside it.",
+      },
+      {
+        type: "links",
+        items: [
+          { label: "Merchant experience app, built on Chameleon", href: "/work/merchant-experience-app" },
+          { label: "Westpac health claiming, with its own health library", href: "/work/westpac-health-claiming" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "westpac-health-claiming",
+    title: "Westpac Health: Claim Now",
+    subtitle: "A health claiming terminal built from zero to take on HICAPS",
+    date: "2023 to 2025",
+    duration: "From the first research board through Horizon 1 delivery",
+    squad: "Ee with mx51 product, engineering and QA, and Westpac's product, program and service owners",
+    role: "Lead product designer",
+    cover: {
+      src: "/work/westpac-health/cover.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Three Verifone T650P terminals running Claim Now: the Westpac home screen asking to tap or swipe a health card, a claim under review for one patient and one item, and the patient signature screen",
+    },
+    summary:
+      "In most Australian practices, a patient taps their health fund card on a HICAPS terminal at reception, the fund pays its share, and the patient pays the gap. HICAPS belongs to NAB. Westpac bought HealthPoint to compete, and mx51 built the terminal app, Claim Now, on a Verifone T650P. It was a new product with no existing app to start from. I was the lead designer from the first research board onwards: discovery, the service blueprint, every claiming flow, the decisions we made with Westpac in workshops, and a component library for health.",
+    label: {
+      origin: "mx51 for Westpac, Sydney",
+      producer: "Ee, lead designer, with mx51 and Westpac",
+      lot: "No. 05",
+      process: "Research, then workshops, then flows and a library",
+      varietal: "0 to 1, regulated claiming on a payment terminal",
+      altitude: "Dentists, physios and GPs, up to 200 providers on one terminal",
+      harvest: "2023 to 2025",
+      roast: "Horizon 1, built and delivered",
+    },
+    notes: ["0 to 1", "Built for the counter", "Designed for failure"],
+    blend: { research: 30, systems: 20, ui: 45, code: 5 },
+    recipe: [
+      { k: "Dose", v: "Two personas, four journey maps, a service blueprint and five workshops" },
+      { k: "Grind", v: "Claim, estimate, cancel, gap payment, refund, loyalty bonus, ICD-10 and every receipt" },
+      { k: "Temperature", v: "A patient at the counter, a queue behind them and a fund answering in real time" },
+      { k: "Time", v: "2023 to 2025, through Horizon 1" },
+      { k: "Yield", v: "Claim Now, and a health component library built beside Chameleon" },
+    ],
+    impact: [
+      "A new product from zero: research board to a complete claiming app on the Verifone T650P",
+      "Claim and gap payment in one journey, so the patient settles up before they leave the counter",
+      "One terminal serving many providers and merchant IDs, with passcodes per provider or for all",
+      "Failure designed as carefully as success: declines, timeouts, voids and an offline queue",
+      "Five workshops, several with Westpac, that turned open questions into design rules",
+    ],
+    body: [
+      { type: "h2", text: "The brief: a challenger at the counter" },
+      {
+        type: "p",
+        text: "HICAPS is the default. Practice staff know it, patients expect it, and switching costs a practice its routines. Westpac's plan had three horizons: a standalone terminal app first, then a differentiated offer with Medicare and practice branding, then a product that plugs into practice management systems. Claim Now was Horizon 1, and it had to be good enough for a practice to switch.",
+      },
+      { type: "h2", text: "Understanding the counter" },
+      {
+        type: "p",
+        text: "I started with research: two personas, a GP and a patient, empathy maps for each, and journey maps for four roles. The roles were the practitioner signing up, the patient getting care and claiming, the practitioner at the counter, and Westpac running the service behind it. Then a service blueprint that follows one claim from check-in to the fund and back.",
+      },
+      {
+        type: "figure",
+        src: "/work/westpac-health/service-blueprint.webp",
+        alt: "Service blueprint for a patient claiming at a GP: customer actions, frontstage, backstage and support processes, separated by the lines of interaction, visibility and internal interaction",
+        caption: "The service blueprint. One claim crosses the clinic, the terminal, Westpac, HealthPoint and the patient's fund while the patient waits",
+        width: 2000,
+        height: 1532,
+      },
+      {
+        type: "p",
+        text: "It changed how we saw the problem. Claiming isn't a screen. It's a moment at reception with the patient watching, a queue behind them and a fund deciding in real time. The GP persona was stressed about anything that would disrupt the practice's routine; the patient hated waiting for admin and unclear bills. The incumbent's weak points were a complex interface, limited integration and slow processing.",
+      },
+      {
+        type: "note",
+        text: "the patient only cares about getting their claim, then getting out",
+      },
+      {
+        type: "p",
+        text: "That line, from our requirements, became the test for every flow: fewer taps for the person at reception, because every tap is time the patient spends waiting.",
+      },
+      { type: "h2", text: "Decision 1: claim and pay in one sitting" },
+      {
+        type: "decision",
+        problem: "A claim and the patient's gap payment are two transactions. One early idea let a practice submit the claim now and collect the gap later.",
+        instead: "A 'claimed but not settled' state the practice could come back to",
+        chose: "The claim flows straight into the gap payment on the same terminal, in one journey.",
+        why: "A deferred payment depends on the patient coming back. Westpac's product lead argued for everything to happen at the point of exchange, and the research said the same.",
+      },
+      {
+        type: "figure",
+        src: "/work/westpac-health/claim-flow.webp",
+        alt: "Six Claim Now screens on Verifone T650P terminals, in order: home, select patient, select provider, select item, review claim and signature",
+        caption: "The core claim: tap the card, confirm the patient, pick the provider and items, review, send to the fund, sign. The gap payment follows on the same terminal",
+        width: 1946,
+        height: 760,
+      },
+      { type: "h2", text: "Decision 2: fewer taps through smarter defaults" },
+      {
+        type: "p",
+        text: "Most of the speed came from not asking. Item fees are remembered per provider, so repeat services don't need re-keying. Favourites sit above the full item list. The date of service carries over to the next item. And when staff add another family member to a claim, the patient number defaults to the next one that isn't already on it.",
+      },
+      {
+        type: "figure",
+        src: "/work/westpac-health/patient-number-defaults.webp",
+        alt: "Four scenarios for adding a patient to a claim, each showing which patient number is pre-selected",
+        caption: "Patients 01 and 03 are on the claim, so adding a patient defaults to 02. The rule is the lowest number not already used",
+        width: 2000,
+        height: 1350,
+      },
+      { type: "h2", text: "Decision 3: one terminal, many providers" },
+      {
+        type: "p",
+        text: "A dental practice might have a dentist and a hygienist on one terminal, each with their own provider number, sometimes billing under different merchant IDs. In an external workshop with Westpac we mapped every combination of providers and merchant IDs, using a made-up Smile Dental as the example, and agreed the rules before anyone drew a screen.",
+      },
+      {
+        type: "figure",
+        src: "/work/westpac-health/multi-mid-matrix.webp",
+        alt: "Workshop matrix of four set-ups: single provider with multiple merchant IDs, single provider with one merchant ID, a standalone merchant ID, and multiple providers sharing one merchant ID",
+        caption: "From the multi-merchant workshop: four ways providers and merchant IDs combine, including the extreme edge case",
+        width: 1600,
+        height: 1538,
+      },
+      {
+        type: "decision",
+        problem: "Terminal settings, settlements and payments could apply to one merchant or all of them, and the wrong scope moves real money.",
+        chose: "Choose who first, then what: the merchant or provider is selected before the function. 'All merchants' stays in settlements, but not in merchant configuration.",
+        why: "Changing settlement times or transaction abilities for every merchant at once is too easy to do by accident. When a merchant can't do refunds or phone payments, the screen says so and gives the helpdesk number, rather than hiding the option.",
+      },
+      {
+        type: "p",
+        text: "Passcodes followed the same thinking. A practice can set one passcode for all providers, and any provider who sets their own becomes self-managed and leaves the group. We named it 'All providers' rather than 'Provider group' because that is what staff would look for. We also worked through the awkward case: a new provider added later joins as an individual, and can join the group by entering the All providers passcode.",
+      },
+      { type: "h2", text: "Decision 4: design for when it goes wrong" },
+      {
+        type: "p",
+        text: "A claim depends on a terminal, a network, HealthPoint and a health fund, and any of them can fail mid-transaction with a patient standing there. I ran an error-handling workshop to sort failures by cause before designing them: a hard decline, a soft decline on some items, a technical failure that should void automatically, and a timeout that goes into an offline queue.",
+      },
+      {
+        type: "figure",
+        src: "/work/westpac-health/healthpoint-timeouts.webp",
+        alt: "Claim Now screens for a HealthPoint timeout: sending to the health fund, a timeout message, and the home screen afterwards",
+        caption: "When HealthPoint doesn't answer, the claim is marked Unknown rather than guessed, and staff are told what to do next",
+        width: 2000,
+        height: 657,
+      },
+      {
+        type: "list",
+        items: [
+          "A claim with no answer is given an 'Unknown' status, never shown as approved or declined",
+          "The store-and-forward queue became 'stored advices' in the app, a term providers already understand",
+          "Health fund claims need a printed receipt for audit, so when the printer runs out of paper staff can get the patient to sign the printed copy, or continue and print later",
+          "When a claim can't go through at all, the screen tells staff to try again or help the patient claim directly with their fund",
+        ],
+      },
+      { type: "h2", text: "A component library for health" },
+      {
+        type: "p",
+        text: "Health needed things payments didn't: people indicators for patients on a claim, long item lists with codes, and multi-step claims. I built a health component library on Material 3, alongside Chameleon, mx51's design system, rather than forking it. Westpac's brand and accessibility standards came through the system, not screen by screen.",
+      },
+      { type: "h2", text: "Refining through delivery" },
+      {
+        type: "p",
+        text: "Once engineering started, the work shifted to ten drops of refinements alongside the build. We removed the progress bar from the claim flow, aligned amount entry with the payment app, showed response codes for declined items on the review screen, persisted the date of service between items, and showed the adjusted gap on screen and on receipts.",
+      },
+      {
+        type: "figure",
+        src: "/work/westpac-health/main-flow.webp",
+        alt: "The full Claim Now main flow, sixteen screens from card read to the patient receipt",
+        caption: "The full main flow, from card read to the patient's receipt",
+        width: 2000,
+        height: 315,
+      },
+      { type: "h2", text: "What I did" },
+      {
+        type: "list",
+        items: [
+          "Built the research base: personas, empathy maps, journey maps for four roles and the service blueprint",
+          "Ran workshops with Westpac on the release scope, multiple merchants, passcodes and error handling, and turned each into rules and flows",
+          "Designed every claiming flow: claim, estimate, cancel, gap payment, refund, loyalty bonus, ICD-10 codes, reconciliation, settlements and every receipt",
+          "Built the health component library on Material 3",
+          "Worked with mx51 engineering and QA, and Westpac's product team, through delivery",
+        ],
+      },
+      { type: "h2", text: "What I learned" },
+      {
+        type: "list",
+        items: [
+          "A new product starts with what doesn't exist yet: the rules. The workshops that settled them saved more time than any screen",
+          "In a regulated flow, compliance is design material, not a review step at the end",
+          "Design for the person watching the screen, not only the one tapping it",
+          "The unhappy paths are where trust is won. 'Unknown' is a real answer",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "merchant-experience-app",
+    title: "Merchant experience app",
+    subtitle: "Tipping, receipts and stored advice on the payment terminal, for every bank that runs mx51",
+    date: "2022 to 2025",
+    duration: "Ongoing feature work across two squads",
+    squad: "Ee with two product squads and Android engineers",
+    role: "Lead IC across two squads",
+    summary:
+      "The merchant experience app is the Android app on mx51's payment terminals: the screens a merchant uses to take payments, settle, run reports and set up the device. Every bank and acquirer on mx51 ships it in their own brand. I led merchant-facing features across two squads, including tipping, receipts and stored advice. Usage of what we shipped rose by about 60% and related support tickets fell by about 30%.",
+    label: {
+      origin: "mx51, Sydney",
+      producer: "Ee, lead IC, with two squads",
+      lot: "No. 06",
+      process: "Material 3 on Compose, themed per tenant",
+      varietal: "Merchant app on Android payment terminals",
+      altitude: "Every merchant on CBA, Westpac and other mx51 tenants",
+      harvest: "2022 to 2025",
+      roast: "Shipped, in production",
+    },
+    notes: ["Tipping", "Receipts", "Fewer tickets"],
+    blend: { research: 25, systems: 20, ui: 50, code: 5 },
+    recipe: [
+      { k: "Dose", v: "Two squads, one Android app, many bank brands" },
+      { k: "Grind", v: "Find where merchants call support, then fix that screen first" },
+      { k: "Temperature", v: "Busy service, a queue at the counter, small screens" },
+      { k: "Time", v: "2022 to 2025" },
+      { k: "Yield", v: "About 60% more feature usage, about 30% fewer related tickets" },
+    ],
+    impact: [
+      "Usage of shipped merchant features up by about 60%",
+      "Related support tickets down by about 30%",
+      "Tipping, tip limits, receipt settings and stored advice redesigned for the terminal",
+      "UX copy rewritten across the app so merchants could act without calling support",
+      "Every screen white-labelled through Chameleon, so one design shipped to every bank",
+    ],
+    body: [
+      { type: "h2", text: "A terminal, not a phone" },
+      {
+        type: "p",
+        text: "mx51 doesn't sell to merchants directly. Banks and acquirers like CBA and Westpac offer mx51's platform to their merchants under their own brand, and the merchant experience app is what those merchants touch every day. It runs on Android payment terminals, from the Ingenico DX6000 to Verifone devices with screens as small as 320 by 480.",
+      },
+      {
+        type: "p",
+        text: "That shapes everything. The merchant is usually mid-service with a customer waiting, so every extra tap or unclear word costs time at the counter. Screens are fixed sizes, not responsive. Touch targets need to be bigger than Material 3's minimums. And no screen can hard-code a brand colour or logo, because the same build ships to every tenant.",
+      },
+      { type: "note", text: "a queue at the counter is the real constraint" },
+      { type: "screens", text: "Home, keypad and transaction screens go here." },
+      { type: "h2", text: "Start where merchants call for help" },
+      {
+        type: "p",
+        text: "We had two squads and more requests than time, so I picked work by asking where merchants were getting stuck. Interviews, usability tests, session replays and support tickets kept pointing at the same few areas: tipping, receipts and stored advice. Features that existed but that merchants couldn't find or didn't trust.",
+      },
+      { type: "h2", text: "Tipping and tip limits" },
+      {
+        type: "p",
+        text: "Tipping is common in hospitality, and it happens in front of the customer. I redesigned the tipping flow and its settings, including tip limits so a merchant can protect against a mistyped tip without slowing every normal one down.",
+      },
+      { type: "screens", text: "Tipping flow and tip limit settings go here." },
+      { type: "h2", text: "Receipts and stored advice" },
+      {
+        type: "p",
+        text: "Receipt settings were a common reason for support calls: what prints, when, and for whom. I reorganised them around what merchants actually wanted to change. Stored advice, where a terminal holds transactions while it's offline and sends them later, needed a UI that showed merchants what was waiting and what had gone through, so an offline moment didn't turn into a panic call.",
+      },
+      { type: "screens", text: "Receipt settings and stored advice screens go here." },
+      { type: "h2", text: "Words as UI" },
+      {
+        type: "p",
+        text: "A lot of the ticket reduction came from copy. I rewrote the messages, labels and errors around these features in plain language, so each one told the merchant what happened and what to do next. On a small screen, a clear sentence often did more than a new screen.",
+      },
+      { type: "h2", text: "One design, every brand" },
+      {
+        type: "p",
+        text: "Every screen was designed once in Gecko, mx51's generic brand, on Material 3 and built in Jetpack Compose. Chameleon, the design system I led, swapped the colours, logos and branded components for each tenant, so a feature shipped to CBA, Westpac and the rest at once.",
+      },
+      { type: "h2", text: "What changed" },
+      {
+        type: "list",
+        items: [
+          "Usage of the features we shipped rose by about 60%",
+          "Support tickets about them fell by about 30%",
+          "Every tenant got each improvement at the same time, through Chameleon",
+        ],
+      },
+      { type: "h2", text: "What I learned" },
+      {
+        type: "list",
+        items: [
+          "Support tickets are research. They tell you which screen to fix first",
+          "On a terminal, the fastest fix is often a better sentence",
+          "Designing for many brands at once makes you separate the decision from the decoration",
+        ],
       },
     ],
   },

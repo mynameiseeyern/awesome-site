@@ -81,15 +81,46 @@ function Render({ b }: { b: Block }) {
           {b.items.map((l) => (
             <li key={l.href}>
               <Check />
-              <a href={l.href} target="_blank" rel="noreferrer">
-                {l.label}
-              </a>
+              {l.href.startsWith("/") ? (
+                <Link href={l.href}>{l.label}</Link>
+              ) : (
+                <a href={l.href} target="_blank" rel="noreferrer">
+                  {l.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>
       );
     case "note":
       return <div className="aside hand">{b.text}</div>;
+    case "decision":
+      return (
+        <div className="decision">
+          <dl>
+            <dt>The problem</dt>
+            <dd>{b.problem}</dd>
+            {b.instead && (
+              <>
+                <dt>Instead of</dt>
+                <dd>{b.instead}</dd>
+              </>
+            )}
+            <dt>We chose</dt>
+            <dd className="chose">{b.chose}</dd>
+            <dt>Why</dt>
+            <dd>{b.why}</dd>
+          </dl>
+        </div>
+      );
+    case "screens":
+      return (
+        <div className="ph">
+          <span className="hand">screens coming soon</span>
+          <br />
+          {b.text}
+        </div>
+      );
     case "figure":
       return (
         <figure>
@@ -122,9 +153,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <h1>
             {cs.title} <span>{cs.subtitle}</span>
           </h1>
-          <figure className="cover">
-            <Image src={cs.cover.src} alt={cs.cover.alt} width={cs.cover.width} height={cs.cover.height} priority sizes="(max-width: 800px) 100vw, 760px" />
-          </figure>
+          {cs.cover && (
+            <figure className="cover">
+              <Image src={cs.cover.src} alt={cs.cover.alt} width={cs.cover.width} height={cs.cover.height} priority sizes="(max-width: 800px) 100vw, 760px" />
+            </figure>
+          )}
           <div className="bag-inline">
             <Label cs={cs} />
           </div>
