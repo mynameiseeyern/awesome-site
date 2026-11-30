@@ -11,7 +11,7 @@
 .ca-grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.55;pointer-events:none;z-index:-1}
 
 .ca-stage{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:4cqw}
-.ca-pane{position:relative;flex:none;width:calc(min(80cqw,(84cqh - 34px) * var(--r)) + 12px);padding:6px;border-radius:16px;
+.ca-pane{--screen-r:10px;--pane-pad:6px;position:relative;flex:none;width:calc(min(80cqw,(84cqh - 34px) * var(--r)) + 12px);padding:var(--pane-pad);border-radius:calc(var(--screen-r) + var(--pane-pad) + 1px);
   background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   box-shadow:0 24px 48px -22px rgba(40,10,10,.5),inset 0 1px 0 rgba(255,255,255,.5);
   opacity:0;transform:translateY(22px) scale(.97) rotate(var(--tilt))}
@@ -19,7 +19,7 @@
 .ca-stage.fan .ca-pane{width:calc(min(36cqw,(80cqh - 12px) * var(--r)) + 12px)}
 .ca-stage.fan .ca-pane:last-child{margin-top:6cqh}
 .ca-label{font-size:10.5px;line-height:1;color:rgba(255,255,255,.94);text-align:center;padding:4px 0 8px;letter-spacing:.01em;font-weight:500}
-.ca-screen{position:relative;border-radius:10px;overflow:hidden;background:#fff}
+.ca-screen{position:relative;border-radius:var(--screen-r,10px);overflow:hidden;background:#fff}
 .ca-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;transform:none!important}
 .ca-screen .f2{opacity:0}
 .ca-press{position:absolute;border-radius:8px;background:#fff;opacity:0}
@@ -54,6 +54,9 @@
 @keyframes ca-swap{0%,40%{opacity:0}48%,90%{opacity:1}98%,100%{opacity:0}}
 
 .card .thumb.art{background:none}
+/* Concentric corners: anything inset in a rounded box gets the box's radius minus the inset.
+   The "open" badge sits 8px in from the cover's corner, so its radius is the cover's minus 8. */
+.card .thumb .open{right:8px;top:8px;border-radius:calc(var(--radius,12px) - 8px)}
 
 /* case study opening: same field, cream sheet carries the title */
 .ca-poster{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;padding:clamp(36px,8%,72px) clamp(20px,8%,80px);
@@ -89,7 +92,7 @@
 }
 
 .ca-pane.hw{width:min(84cqw,300px)}
-.hw-brief,.hw-states,.hw-list{border-radius:10px;background:#fff;padding:6px;display:flex;flex-direction:column}
+.hw-brief,.hw-states,.hw-list{--in-pad:6px;border-radius:var(--screen-r,10px);background:#fff;padding:var(--in-pad);display:flex;flex-direction:column}
 .hw-req{display:grid;grid-template-columns:1fr 14px;grid-template-rows:auto auto;column-gap:8px;row-gap:7px;padding:11px 10px;opacity:0;transform:translateY(6px)}
 .hw-req+.hw-req{border-top:1px solid #EEEDEA}
 .hw-req .k{font-family:var(--font-mono);font-size:clamp(8.5px,3.1cqw,10px);letter-spacing:.06em;text-transform:uppercase;color:#86888C}
@@ -99,7 +102,7 @@
 .ok path{fill:none;stroke:#2F8F5B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 
 .hw-concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.hw-concept{position:relative;border-radius:9px;background:#fff;padding:9px 7px;display:flex;flex-direction:column;gap:5px;aspect-ratio:3/5;opacity:0;transform:translateY(8px);box-shadow:0 0 0 0 transparent;transition:box-shadow .4s}
+.hw-concept{position:relative;border-radius:calc(var(--screen-r,10px) - var(--in-pad,6px));background:#fff;padding:9px 7px;display:flex;flex-direction:column;gap:5px;aspect-ratio:3/5;opacity:0;transform:translateY(8px);box-shadow:0 0 0 0 transparent;transition:box-shadow .4s}
 .hw-concept i{display:block;height:5px;border-radius:3px;background:#E6E5E1}
 .hw-concept i.t{width:60%;height:7px;background:#CFCEC9}
 .hw-concept i:nth-child(3){width:80%}
@@ -111,7 +114,7 @@
 .hw-row{position:relative;display:flex;align-items:center;gap:9px;padding:10px;font-size:clamp(10px,3.7cqw,12px);line-height:1.3;color:#1C1D1F;opacity:0;transform:translateY(6px)}
 .hw-row .dot{flex:none;width:8px;height:8px;border-radius:50%}
 .hw-states{isolation:isolate}
-.hw-row::before{content:"";position:absolute;inset:0;border-radius:8px;background:#F1F0ED;z-index:-1;opacity:0}
+.hw-row::before{content:"";position:absolute;inset:0;border-radius:calc(var(--screen-r,10px) - var(--in-pad,6px));background:#F1F0ED;z-index:-1;opacity:0}
 
 .hw-parity{display:grid;grid-template-columns:1fr 1fr;gap:12px 4cqw;align-items:start;width:min(86cqw,520px)}
 .hw-parity .ca-pane.hw{width:auto}
