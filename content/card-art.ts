@@ -13,6 +13,7 @@ export type CardArt = {
   dark?: boolean; // dark field: glass and label adjust
   plate: string; // deep colour for the case study's figure plates
   mascot?: { src: string; still: string }; // a character beside the screen; still is shown when motion is reduced
+  bleed?: Frame; // a finished image that fills the whole card, cropped from the centre
 };
 
 const f = (src: string, w: number, h: number): Frame => ({ src: `/work/cards/${src}`, w, h });
@@ -21,10 +22,8 @@ export const cardArt: Record<string, CardArt> = {
   dibby: {
     plate: "#4B36C9",
     field: ["#E4E0F7", "#6B4EFF", "#C9F23F", "#3A2A9E"],
-    label: "dibby",
-    frames: [f("dibby-vote.webp", 780, 1688)],
-    toast: "10 in. Squeeze in!",
-    mascot: { src: "/work/cards/dibby-hi.webp", still: "/work/cards/dibby-hi-still.webp" },
+    // The image Dibby shows when a plan link is shared. Its words sit in the middle, so it crops well on a phone.
+    bleed: f("dibby-share.webp", 1200, 630),
   },
   clarion: {
     plate: "#1E3AA8",

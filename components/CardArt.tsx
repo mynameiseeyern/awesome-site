@@ -75,6 +75,9 @@ export function CardArt({ slug, fallback }: { slug: string; fallback?: ReactNode
   return (
     <div ref={ref} className={`ca${art.dark ? " dark" : ""}`} style={{ background: art.field[0] }} aria-hidden="true">
       <Ground field={art.field} />
+      {art.bleed ? (
+        <img className="ca-bleed" src={art.bleed.src} width={art.bleed.w} height={art.bleed.h} alt="" loading="lazy" decoding="async" />
+      ) : (
       <div className={`ca-stage${art.fan ? " fan" : ""}`}>
         {art.frames && art.fan ? (
           art.frames.map((fr, i) => <Screen key={fr.src} frames={[fr]} tilt={i ? "4deg" : "-4deg"} />)
@@ -96,6 +99,7 @@ export function CardArt({ slug, fallback }: { slug: string; fallback?: ReactNode
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }
