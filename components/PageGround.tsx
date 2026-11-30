@@ -13,8 +13,8 @@ export function PageGround() {
       </div>
       <svg className="pg-grain">
         <filter id="pg-grain">
-          <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .05  0 0 0 .55 0" />
+          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix values="0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .15  0 0 0 .45 0" />
         </filter>
         <rect width="100%" height="100%" filter="url(#pg-grain)" />
       </svg>
