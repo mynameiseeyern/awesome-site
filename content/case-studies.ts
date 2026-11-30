@@ -403,7 +403,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Try it" },
       {
         type: "p",
-        text: "Picasso can be re-themed five ways: colour, how round the corners are, spacing, the main font and the code font. Below is a small piece of a real Clarion screen. Try dark mode, or change the roundness or spacing, and everything follows along, because none of the parts know their own colours. You can click any colour to copy it.",
+        text: "A brand in Picasso is a handful of choices: a colour, warm or cool greys, how round the corners are, spacing and fonts. Each brand in the panel below makes those choices differently. Pick one, or hit Shuffle, and the Clarion screens follow along, because none of the parts know their own colours. The line underneath shows Picasso darkening the colour just enough for white text to stay readable, which is what keeps buttons looking alike across brands.",
       },
       { type: "picasso" },
       { type: "h2", text: "Add a new brand with one small file" },
