@@ -403,7 +403,7 @@ export const caseStudies: CaseStudy[] = [
       { type: "h2", text: "Try it" },
       {
         type: "p",
-        text: "A brand in Picasso is six choices: a colour, warm or cool greys, how round the corners are, spacing, the main font and the code font. Pick a brand below, slide the colour around or hit shuffle, and four real Clarion screens follow along, because none of the parts know their own colours. Watch the line under the colour too. It shows Picasso darkening the colour just enough for white text to stay readable, which is what keeps buttons looking alike across brands.",
+        text: "A brand in Picasso is a handful of choices: a colour, warm or cool greys, how round the corners are, spacing and fonts. Each brand in the panel below makes those choices differently. Pick one, or hit Shuffle, and the Clarion screens follow along, because none of the parts know their own colours. The line underneath shows Picasso darkening the colour just enough for white text to stay readable, which is what keeps buttons looking alike across brands.",
       },
       { type: "picasso" },
       { type: "h2", text: "Add a new brand with one small file" },

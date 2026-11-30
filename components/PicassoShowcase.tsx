@@ -40,14 +40,24 @@ const onWhite = (lin: Rgb) => 1.05 / (lum(lin) + 0.05);
 const col = (L: number, C: number, h: number) => hex(fit(L, C, h));
 
 /* ---------- the choices ---------- */
-type Brand = { name: string; L: number; C: number; h: number };
-const presets: Brand[] = [
-  { name: "IR", L: 0.6, C: 0.13, h: 232 },
-  { name: "Vantage", L: 0.58, C: 0.17, h: 312 },
-  { name: "Ember", L: 0.68, C: 0.17, h: 48 },
-  { name: "Fern", L: 0.66, C: 0.13, h: 155 },
-  { name: "Citrus", L: 0.86, C: 0.17, h: 105 },
-  { name: "Berry", L: 0.62, C: 0.2, h: 0 },
+type Brand = {
+  name: string;
+  L: number;
+  C: number;
+  h: number;
+  greys?: "Cool" | "Warm";
+  radius?: "Sharp" | "Subtle" | "Default" | "Round";
+  spacing?: "Compact" | "Default" | "Relaxed";
+  font?: "Geist" | "Newsreader" | "System";
+};
+// Each preset is a whole brand: the same six kinds of choice, made differently.
+const presets: Required<Brand>[] = [
+  { name: "IR", L: 0.6, C: 0.13, h: 232, greys: "Cool", radius: "Default", spacing: "Default", font: "Geist" },
+  { name: "Vantage", L: 0.58, C: 0.17, h: 312, greys: "Cool", radius: "Round", spacing: "Relaxed", font: "Geist" },
+  { name: "Ember", L: 0.68, C: 0.17, h: 48, greys: "Warm", radius: "Sharp", spacing: "Compact", font: "System" },
+  { name: "Fern", L: 0.66, C: 0.13, h: 155, greys: "Warm", radius: "Subtle", spacing: "Default", font: "Newsreader" },
+  { name: "Citrus", L: 0.86, C: 0.17, h: 105, greys: "Warm", radius: "Round", spacing: "Relaxed", font: "Geist" },
+  { name: "Berry", L: 0.62, C: 0.2, h: 0, greys: "Cool", radius: "Round", spacing: "Compact", font: "Newsreader" },
 ];
 const radii = { Sharp: 0, Subtle: 5, Default: 10, Round: 16 } as const;
 const spacings = { Compact: 0.85, Default: 1, Relaxed: 1.25 } as const;
@@ -93,18 +103,18 @@ function theme(b: Brand, mode: "light" | "dark", n: keyof typeof neutrals) {
   };
 }
 
+const radiusNames = Object.keys(radii) as (keyof typeof radii)[];
+const spacingNames = Object.keys(spacings) as (keyof typeof spacings)[];
+const fontNames = ["Geist", "Newsreader", "System"] as (keyof typeof fonts)[];
+
 export function PicassoShowcase() {
-  const [brand, setBrand] = useState<Brand>(presets[0]);
-  const [mode, setMode] = useState<"light" | "dark">("light");
-  const [neutral, setNeutral] = useState<keyof typeof neutrals>("Cool");
-  const [radius, setRadius] = useState<keyof typeof radii>("Default");
-  const [space, setSpace] = useState<keyof typeof spacings>("Default");
-  const [font, setFont] = useState<keyof typeof fonts>("Geist");
-  const [code, setCode] = useState<keyof typeof codeFonts>("Geist Mono");
-  const [scene, setScene] = useState<(typeof scenes)[number]>("Dashboard");
+  const [brand, setBrand] = useState<Required<Brand>>(presets[0]);
+  const [dark, setDark] = useState(false);
+  const [scene, setScene] = useState(0);
+  const [showFile, setShowFile] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const t = useMemo(() => theme(brand, mode, neutral), [brand, mode, neutral]);
+  const t = useMemo(() => theme(brand, dark ? "dark" : "light", brand.greys), [brand, dark]);
 
   const vars = {
     ["--l-app" as string]: t.app,
@@ -122,143 +132,98 @@ export function PicassoShowcase() {
     ["--l-critical" as string]: t.status.critical,
     ["--l-info" as string]: t.status.info,
     ["--l-unknown" as string]: t.status.unknown,
-    ["--l-r" as string]: `${radii[radius]}px`,
-    ["--l-s" as string]: spacings[space],
-    ["--l-font" as string]: fonts[font],
-    ["--l-code" as string]: codeFonts[code],
+    ["--l-r" as string]: `${radii[brand.radius]}px`,
+    ["--l-s" as string]: spacings[brand.spacing],
+    ["--l-font" as string]: fonts[brand.font],
+    ["--l-code" as string]: codeFonts["Geist Mono"],
   };
 
   const file = `export const ${brand.name.toLowerCase().replace(/[^a-z]/g, "") || "custom"} = {
-  name: "${brand.name}",
   colour: "oklch(${brand.L.toFixed(2)} ${brand.C.toFixed(2)} ${Math.round(brand.h)})",
-  greys: "${neutral.toLowerCase()}",
-  radius: ${radii[radius]},
-  spacing: ${spacings[space]},
-  font: "${font}",
-  codeFont: "${code}",
+  greys: "${brand.greys.toLowerCase()}",
+  radius: ${radii[brand.radius]},
+  spacing: ${spacings[brand.spacing]},
+  font: "${brand.font}",
 };`;
 
   const shuffle = () => {
-    const pick = <T,>(o: Record<string, T>) => Object.keys(o)[Math.floor(Math.random() * Object.keys(o).length)];
-    setBrand({ name: "Custom", L: 0.55 + Math.random() * 0.3, C: 0.1 + Math.random() * 0.1, h: Math.round(Math.random() * 360) });
-    setNeutral(pick(neutrals) as keyof typeof neutrals);
-    setRadius(pick(radii) as keyof typeof radii);
-    setSpace(pick(spacings) as keyof typeof spacings);
-    setFont(pick(fonts) as keyof typeof fonts);
-    setCode(pick(codeFonts) as keyof typeof codeFonts);
+    const any = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
+    setBrand({
+      name: "Shuffled",
+      L: 0.55 + Math.random() * 0.3,
+      C: 0.1 + Math.random() * 0.1,
+      h: Math.round(Math.random() * 360),
+      greys: any(["Cool", "Warm"] as const),
+      radius: any(radiusNames),
+      spacing: any(spacingNames),
+      font: any(fontNames),
+    });
   };
-
   const copyFile = () => {
     navigator.clipboard?.writeText(file).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   };
+  // Three dots per brand, like a palette chip: the colour, its greys, and its colour as Picasso uses it.
+  const dots = (b: Required<Brand>) => {
+    const th = theme(b, "light", b.greys);
+    return [col(b.L, b.C, b.h), th.border, th.primary];
+  };
+
+  const Screen = [Dashboard, Computers, Settings, Dialog][scene];
 
   return (
     <div className="lab">
-      <div className="lab-panel">
-        <div className="lab-brands" role="group" aria-label="Brand">
-          {presets.map((p) => (
-            <button
-              key={p.name}
-              type="button"
-              aria-pressed={brand.name === p.name}
-              className={brand.name === p.name ? "on" : ""}
-              onClick={() => setBrand(p)}
-            >
-              <i style={{ background: col(p.L, p.C, p.h) }} />
-              {p.name}
-            </button>
-          ))}
-          <button type="button" className="lab-shuffle" onClick={shuffle}>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h3l6 8h3M2 12h3l1.6-2.1M11 4h3M12 2l2 2-2 2M12 10l2 2-2 2M8.4 6.1 9 5.3" /></svg>
-            Shuffle
-          </button>
-        </div>
-
-        <label className="lab-hue">
-          <span>Colour</span>
-          <input
-            type="range"
-            min={0}
-            max={359}
-            value={Math.round(brand.h)}
-            onChange={(e) => setBrand({ ...brand, name: "Custom", h: Number(e.target.value) })}
-            aria-label="Brand hue"
-          />
-        </label>
-
-        <div className="lab-contrast" aria-live="polite">
-          <span className="chip" style={{ background: t.primary }}>Aa</span>
-          <span>
-            White on <code>{t.primary}</code> is <b>{t.ratio.toFixed(1)}:1</b>, passing AA.
-            {t.darkened > 0 ? ` Picasso darkened it by ${t.darkened}% to get there.` : " No darkening needed."}
-          </span>
-        </div>
-
-        <div className="lab-controls">
-          <Seg label="Mode" options={["light", "dark"]} value={mode} onChange={(v) => setMode(v as typeof mode)} />
-          <Seg label="Greys" options={Object.keys(neutrals)} value={neutral} onChange={(v) => setNeutral(v as keyof typeof neutrals)} />
-          <Seg label="Corners" options={Object.keys(radii)} value={radius} onChange={(v) => setRadius(v as keyof typeof radii)} />
-          <Seg label="Spacing" options={Object.keys(spacings)} value={space} onChange={(v) => setSpace(v as keyof typeof spacings)} />
-          <Seg label="Font" options={Object.keys(fonts)} value={font} onChange={(v) => setFont(v as keyof typeof fonts)} />
-          <Seg label="Code font" options={Object.keys(codeFonts)} value={code} onChange={(v) => setCode(v as keyof typeof codeFonts)} />
-        </div>
-      </div>
-
       <div className="lab-stage" style={vars}>
-        <div className="lab-tabs" role="tablist" aria-label="Screen">
-          {scenes.map((s) => (
-            <button key={s} type="button" role="tab" aria-selected={scene === s} className={scene === s ? "on" : ""} onClick={() => setScene(s)}>
-              {s}
-            </button>
-          ))}
+        <div className="lab-app" aria-live="polite" aria-label={`${scenes[scene]} screen in the ${brand.name} brand`}>
+          <Screen />
         </div>
-        <div className="lab-app" role="tabpanel" aria-label={scene}>
-          {scene === "Dashboard" && <Dashboard />}
-          {scene === "Computers" && <Computers />}
-          {scene === "Settings" && <Settings />}
-          {scene === "Dialog" && <Dialog />}
-        </div>
-      </div>
 
-      <div className="lab-file">
-        <div className="lab-file-head">
-          <span>The whole brand is this one file</span>
-          <button type="button" onClick={copyFile}>{copied ? "Copied" : "Copy"}</button>
-        </div>
-        <pre><code>{file}</code></pre>
-      </div>
-
-      <div className="lab-swatches">
-        {Object.entries(t.status).map(([k, v]) => (
-          <div key={k}>
-            <i style={{ background: v }} />
-            <span>{k}</span>
-            <small>{v}</small>
+        <div className="lab-dock">
+          <div className="lab-dock-tabs" role="tablist" aria-label="Screen">
+            {scenes.map((s, i) => (
+              <button key={s} type="button" role="tab" aria-selected={scene === i} className={scene === i ? "on" : ""} onClick={() => setScene(i)}>
+                {s}
+              </button>
+            ))}
           </div>
-        ))}
-        <div>
-          <i style={{ background: t.primary }} />
-          <span>primary</span>
-          <small>{t.primary}</small>
+          <div className="lab-dock-brands" role="group" aria-label="Brand">
+            {presets.map((p) => (
+              <button key={p.name} type="button" aria-pressed={brand.name === p.name} className={brand.name === p.name ? "on" : ""} onClick={() => setBrand(p)}>
+                <span className="dots" aria-hidden="true">
+                  {dots(p).map((c, i) => <i key={i} style={{ background: c }} />)}
+                </span>
+                {p.name}
+              </button>
+            ))}
+            <span className="sep" aria-hidden="true" />
+            <button type="button" className={brand.name === "Shuffled" ? "on" : ""} onClick={shuffle} aria-label="Shuffle a new brand">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h2.5l6 7h3M2 11.5h2.5l1.8-2.1M10.5 4.5h3M11.5 2.5l2 2-2 2M11.5 9.5l2 2-2 2" /></svg>
+              Shuffle
+            </button>
+            <button type="button" aria-pressed={dark} onClick={() => setDark(!dark)} aria-label="Dark mode">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                {dark ? <path d="M8 2.5v1.2M8 12.3v1.2M2.5 8h1.2M12.3 8h1.2M4.1 4.1l.9.9M11 11l.9.9M4.1 11.9l.9-.9M11 5l.9-.9M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" /> : <path d="M13 9.5A5.5 5.5 0 1 1 6.5 3a4.5 4.5 0 0 0 6.5 6.5Z" />}
+              </svg>
+              {dark ? "Light" : "Dark"}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  );
-}
 
-function Seg({ label, options, value, onChange }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
-  return (
-    <div className="lab-seg" role="group" aria-label={label}>
-      <span>{label}</span>
-      <div>
-        {options.map((o) => (
-          <button key={o} type="button" aria-pressed={o === value} className={o === value ? "on" : ""} onClick={() => onChange(o)}>
-            {o}
-          </button>
-        ))}
-      </div>
+      <p className="lab-note" aria-live="polite">
+        White text on <code>{t.primary}</code> is {t.ratio.toFixed(1)}:1.
+        {t.darkened > 0 ? ` Picasso darkened the colour ${t.darkened}% so it passes AA.` : " It already passes AA, so Picasso left it alone."}{" "}
+        <button type="button" className="lab-link-btn" aria-expanded={showFile} onClick={() => setShowFile(!showFile)}>
+          {showFile ? "Hide the brand file" : "See the brand file"}
+        </button>
+      </p>
+      {showFile && (
+        <div className="lab-file">
+          <pre><code>{file}</code></pre>
+          <button type="button" className="lab-copy" onClick={copyFile}>{copied ? "Copied" : "Copy"}</button>
+        </div>
+      )}
     </div>
   );
 }
