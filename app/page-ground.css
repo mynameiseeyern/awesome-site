@@ -1,0 +1,40 @@
+/* Warm page background (components/PageGround.tsx). Overrides the stone palette with a warmer,
+   coffee-tinged one, in light and dark. Colours are kept close to the base so text never loses contrast. */
+:root{
+  --paper:#F1E9DD;   /* warm cream ground */
+  --paper-2:#F8F3EB; /* raised card */
+  --rule:#DCCFBE;
+  --pg-latte:#E7D1B7;--pg-caramel:#E2BF98;--pg-crema:#F7EAD6;--pg-mocha:#CFB08D;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#17120E;--paper-2:#221B16;--rule:#33291F;
+  --pg-latte:#2E2118;--pg-caramel:#3D2A1B;--pg-crema:#1F1712;--pg-mocha:#4A3221;
+}}
+:root[data-theme="dark"]{
+  --paper:#17120E;--paper-2:#221B16;--rule:#33291F;
+  --pg-latte:#2E2118;--pg-caramel:#3D2A1B;--pg-crema:#1F1712;--pg-mocha:#4A3221;
+}
+
+.pg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--paper)}
+.pg-blobs{position:absolute;inset:-25%;filter:blur(110px)}
+.pg-blobs i{position:absolute;border-radius:50%;will-change:transform}
+.pg-blobs .b1{width:55%;height:60%;left:0;top:2%;background:var(--pg-latte);opacity:.75;animation:pg-d1 46s ease-in-out infinite alternate}
+.pg-blobs .b2{width:42%;height:48%;right:2%;top:18%;background:var(--pg-caramel);opacity:.42;animation:pg-d2 58s ease-in-out infinite alternate}
+.pg-blobs .b3{width:60%;height:50%;left:22%;bottom:0;background:var(--pg-crema);opacity:.9;animation:pg-d3 52s ease-in-out infinite alternate}
+.pg-blobs .b4{width:30%;height:34%;right:20%;bottom:12%;background:var(--pg-mocha);opacity:.28;animation:pg-d4 64s ease-in-out infinite alternate}
+@keyframes pg-d1{to{transform:translate(10%,8%)}}
+@keyframes pg-d2{to{transform:translate(-12%,10%)}}
+@keyframes pg-d3{to{transform:translate(-8%,-10%)}}
+@keyframes pg-d4{to{transform:translate(12%,-8%)}}
+.pg-grain{position:absolute;inset:0;width:100%;height:100%;opacity:.22;mix-blend-mode:multiply}
+:root[data-theme="dark"] .pg-grain{opacity:.5;mix-blend-mode:overlay}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pg-grain{opacity:.5;mix-blend-mode:overlay}}
+@media (prefers-reduced-motion:reduce){.pg-blobs i{animation:none}}
+
+/* The dot grid (and ruled lines) move from the body's own background to a layer above the ground,
+   so they still scroll with the page. */
+html body,html body.ruled{background-color:transparent;background-image:none;position:relative}
+body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(var(--rule) 1.1px,transparent 1.2px);background-size:24px 24px}
+body.ruled::after{background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
+html{background:var(--paper)}
