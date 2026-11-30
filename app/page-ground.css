@@ -1,10 +1,10 @@
 /* Warm page background (components/PageGround.tsx). Overrides the stone palette with a warmer,
    coffee-tinged one, in light and dark. Colours are kept close to the base so text never loses contrast. */
 :root{
-  --paper:#F5F1EB;   /* warm off-white ground */
-  --paper-2:#FBF8F4; /* raised card */
-  --rule:#E0D8CC;
-  --pg-latte:#EEE4D7;--pg-caramel:#EBDCC8;--pg-crema:#FBF6EF;--pg-mocha:#E2D3C0;
+  --paper:#F9F7F3;   /* warm off-white ground */
+  --paper-2:#FDFCFA; /* raised card */
+  --rule:#E7E1D8;
+  --pg-latte:#F3ECE2;--pg-caramel:#F1E7DA;--pg-crema:#FDFAF6;--pg-mocha:#EBE1D3;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#17120E;--paper-2:#221B16;--rule:#33291F;
@@ -26,15 +26,17 @@
 @keyframes pg-d2{to{transform:translate(-12%,10%)}}
 @keyframes pg-d3{to{transform:translate(-8%,-10%)}}
 @keyframes pg-d4{to{transform:translate(12%,-8%)}}
-.pg-grain{position:absolute;inset:0;width:100%;height:100%;opacity:.42;mix-blend-mode:multiply}
+.pg-grain{position:absolute;inset:0;width:100%;height:100%;opacity:.26;mix-blend-mode:multiply}
 :root[data-theme="dark"] .pg-grain{opacity:.5;mix-blend-mode:overlay}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pg-grain{opacity:.5;mix-blend-mode:overlay}}
 @media (prefers-reduced-motion:reduce){.pg-blobs i{animation:none}}
 
-/* The dot grid (and ruled lines) move from the body's own background to a layer above the ground,
-   so they still scroll with the page. */
+/* Ruled lines sit on a layer above the ground, so they scroll with the page. */
 html body,html body.ruled{background-color:transparent;background-image:none;position:relative}
-body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(var(--rule) 1.1px,transparent 1.2px);background-size:24px 24px}
-body.ruled::after{background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
+/* No dot grid: the grain is the texture now. Ruled pages keep their lines. */
+body.ruled::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
 html{background:var(--paper)}
+
+/* The top bar lets the ground show through, so it doesn't read as a flat strip. */
+header.top{background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
