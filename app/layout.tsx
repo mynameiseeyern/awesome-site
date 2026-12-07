@@ -7,6 +7,7 @@ import "./places.css";
 import "./card-art.css";
 import "./plates.css";
 import { PageGround } from "@/components/PageGround";
+import { Sounds } from "@/components/Sounds";
 
 // Fonts ship with the build (no Google Fonts request at runtime): Geist and Geist Mono from the geist package,
 // Newsreader from Fontsource. places.css maps them into --font-sans, --font-mono and --font-serif.
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <PageGround />
+        <Sounds />
         {children}
       </body>
     </html>

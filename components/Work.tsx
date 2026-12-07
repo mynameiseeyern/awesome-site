@@ -7,6 +7,7 @@ import Image from "next/image";
 import { getCaseStudy } from "@/content/case-studies";
 import { CardArt } from "./CardArt";
 import { cardArt } from "@/content/card-art";
+import { play } from "./sound";
 
 const Check = () => (
   <svg className="chk lbean" viewBox="0 0 18 18" aria-hidden="true">
@@ -23,6 +24,7 @@ export function Work() {
   const show = (p: Project) => {
     lastFocus.current = document.activeElement as HTMLElement;
     setOpen(p);
+    play("open");
   };
   const hide = () => {
     setOpen(null);
