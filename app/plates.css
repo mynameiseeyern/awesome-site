@@ -1,0 +1,166 @@
+/* Figure plates: every case-study screen and diagram sits on a solid panel in the project's deep colour.
+   One colour per study (set as --plate on main), white type and lines, mono labels, numbered by CSS counter. */
+.cs article{counter-reset:fig}
+.cs figure.plate{counter-increment:fig;position:relative;margin:40px 0 0;padding:clamp(18px,3.2vw,30px);border-radius:var(--radius);overflow:hidden;
+  background:var(--plate);color:#fff;border-top:0;isolation:isolate;
+  --pi:#fff;--pi2:rgba(255,255,255,.7);--pi3:rgba(255,255,255,.48);--pline:rgba(255,255,255,.24);--pcell:rgba(255,255,255,.08);--pcell2:rgba(255,255,255,.14)}
+/* fine paper grain, like a printed plate */
+.cs figure.plate::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.plate-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:clamp(16px,2.6vw,24px);border-bottom:1px solid var(--pline);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pi2)}
+.plate-top::before{content:var(--plate-name)}
+.plate-top::after{content:"Fig. " counter(fig,decimal-leading-zero)}
+.cs .plate figcaption{margin-top:clamp(16px,2.6vw,22px);padding:0;font-size:13.5px;line-height:1.55;color:var(--pi2);max-width:60ch}
+
+/* screens */
+.plate-img{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+.plate-img img{display:block;width:100%;height:auto}
+
+/* diagram heading */
+.cs .plate .dg-head h3{margin:0;font-family:var(--font-sans);font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1.12;letter-spacing:-.02em;color:var(--pi);text-wrap:balance}
+.cs .plate .dg-foot{color:var(--pi2)}
+.cs .plate .dg-foot b{color:var(--pi);font-weight:500}
+
+/* blueprint */
+.plate .dg-scroll{margin-top:clamp(18px,3vw,26px)}
+.plate .bp-stages span{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--pi3);font-weight:400}
+.plate .bp-stages span.hot{color:var(--pi);font-weight:400}
+.plate .bp-name{font-weight:500;color:var(--pi)}
+.plate .bp-cell{background:var(--pcell);color:var(--pi);border-radius:6px;box-shadow:none}
+.plate .bp-cell.empty{background:none;border:1px dashed var(--pline)}
+.plate .bp-cell.hot:not(.empty){background:#fff;color:var(--plate);box-shadow:none;font-weight:500}
+.plate .bp-line{border-top:1px dashed var(--pline);color:var(--pi3);font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+
+/* merchant IDs */
+.plate .mid-grid{margin-top:clamp(18px,3vw,26px);gap:10px}
+.plate .mid-card{padding:12px 12px 14px;border-radius:10px;background:var(--pcell)}
+.plate .mid-card .art{background:none;padding:0}
+.plate .mid-card h4{color:var(--pi);font-weight:500}
+.cs .plate .mid-card p{color:var(--pi2)}
+.plate svg *{stroke:var(--pi2);stroke-width:1.4}
+.plate svg .fill{fill:var(--plate)}
+.plate svg .pen{stroke:#fff;stroke-width:1.8}
+.plate svg text{fill:var(--pi);font-family:var(--font-mono);font-weight:400;font-size:9.5px;letter-spacing:.08em}
+
+/* failure paths */
+.plate .fp{margin-top:clamp(18px,3vw,26px)}
+.plate .fill-chip{background:#fff;color:var(--plate);border:0;font-weight:500;border-radius:999px;padding:9px 16px}
+.plate .fp-arrow path,.plate .pc-move path,.plate .pd-row path{stroke:var(--pi2)}
+.plate .fp-list{border-left:1px solid var(--pline);gap:6px}
+.plate .fp-list li{background:var(--pcell);border-radius:8px}
+.plate .fp-list li::before{border-top:1px solid var(--pline)}
+.plate .fp-list li:first-child{background:#fff}
+.plate .fp-list li:first-child .fp-label,.plate .fp-list li:first-child .fp-then{color:var(--plate)}
+.plate .fp-list li:first-child .fp-what{color:color-mix(in srgb,var(--plate) 70%,#fff)}
+.plate .fp-label{color:var(--pi);font-weight:500}
+.plate .fp-what{color:var(--pi2)}
+.plate .fp-then{color:var(--pi)}
+
+/* passcodes */
+.plate .pc{margin-top:clamp(18px,3vw,26px)}
+.plate .pc-box{background:var(--pcell)}
+.plate .pc-box h4{color:var(--pi);font-weight:500}
+.cs .plate .pc-box p,.plate .pc-moves{color:var(--pi2)}
+.plate .pc-move b{color:var(--pi);font-weight:500}
+.plate .pc-people span{background:none;border:1px solid var(--pi2);color:var(--pi);font-family:var(--font-mono);font-weight:400;font-size:10.5px}
+.plate .pc-people span.added{border-style:dashed}
+
+/* patient defaults */
+.plate .pd{margin-top:clamp(18px,3vw,26px)}
+.plate .pd-h span{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--pi3)}
+.plate .pd-chips i{background:none;border:1px solid var(--pi2);color:var(--pi);font-family:var(--font-mono);font-weight:400;font-size:12px}
+.plate .pd-chips i.pick{background:#fff;border-color:#fff;color:var(--plate)}
+
+/* clean entrance where the browser supports scroll-driven animation */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .cs figure.plate > *{animation:plate-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .cs figure.plate > :nth-child(3){animation-range:entry 8% entry 70%}
+    .cs figure.plate > :nth-child(4){animation-range:entry 14% entry 78%}
+  }
+}
+@keyframes plate-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* individual screens from Figma, laid out on the plate */
+.shots-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.6vw,24px) clamp(10px,2vw,18px)}
+.shot{display:flex;flex-direction:column;gap:10px;min-width:0}
+.shot-img{border-radius:10px;overflow:hidden;background:#fff;aspect-ratio:9/16;box-shadow:0 24px 44px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14)}
+.shot-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--pi2);line-height:1.4}
+.shot-label i{font-style:normal;color:var(--pi3);margin-right:4px}
+@media (max-width:560px){
+  .shots-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(18px,3.2vw,30px);margin-inline:calc(-1 * clamp(18px,3.2vw,30px));padding-inline:clamp(18px,3.2vw,30px);padding-bottom:6px;scrollbar-width:none}
+  .shots-row::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 46%;scroll-snap-align:start}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .shots-row .shot{animation:plate-in linear both;animation-timeline:view();animation-range:entry 5% entry 65%}
+    .shots-row .shot:nth-child(3n+2){animation-range:entry 10% entry 72%}
+    .shots-row .shot:nth-child(3n){animation-range:entry 15% entry 80%}
+  }
+}
+
+/* four across when a figure has four screens */
+.shots.n4 .shots-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Dibby diagrams on plates: roles told apart by fill, not tint */
+.plate .dl-key span{background:var(--pcell);color:var(--pi);font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;border:1px solid transparent}
+.plate .dl-key .r-organiser{background:none;border-color:var(--pi2)}
+.plate .dl-key .r-dibby{background:#fff;color:var(--plate)}
+.cs .plate .dl-loop{margin-top:clamp(18px,3vw,26px);gap:8px}
+.plate .dl-loop li{background:var(--pcell);color:var(--pi2)}
+.plate .dl-loop li b{color:var(--pi);font-weight:500}
+.plate .dl-loop li .n{font-family:var(--font-mono);color:var(--pi3)}
+.plate .dl-loop li.r-organiser{background:none;box-shadow:inset 0 0 0 1px var(--pi3)}
+.plate .dl-loop li.r-dibby{background:#fff;color:color-mix(in srgb,var(--plate) 72%,#fff)}
+.plate .dl-loop li.r-dibby b,.plate .dl-loop li.r-dibby .n{color:var(--plate)}
+.plate .dl-loop li:not(:nth-child(4n))::after{border-top:1px solid var(--pline)}
+.plate .dl-back{color:var(--pi3);font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.plate .dl-back svg *,.plate .dl-up svg *,.plate .dl-joins svg *{stroke:var(--pi2);stroke-width:1}
+.plate .dl-ladder{margin-top:clamp(18px,3vw,26px)}
+.plate .dl-row>span{background:var(--pcell);color:var(--pi)}
+.plate .dl-h>span{background:none;font-family:var(--font-mono);font-size:10px;color:var(--pi3)}
+.plate .dl-row .dl-level{background:none;color:var(--pi);font-weight:500}
+.plate .dl-level i{border:1px solid var(--pi2);font-family:var(--font-mono);font-size:11px}
+.plate .dl-step:last-child .dl-row>span[role=cell]{background:#fff;color:var(--plate)}
+.plate .dl-up{color:var(--pi3)}
+.plate .dl-stack{margin-top:clamp(18px,3vw,26px)}
+.plate .dl-box{border:0;background:var(--pcell);color:var(--pi2)}
+.plate .dl-box b{color:var(--pi);font-weight:500}
+.plate .dl-box.dl-hub{background:#fff;color:color-mix(in srgb,var(--plate) 72%,#fff)}
+.plate .dl-box.dl-hub b{color:var(--plate)}
+.cs .plate .dl-side{color:var(--pi2)}
+.plate .dl-side b{color:var(--pi);font-weight:400}
+@media (max-width:560px){.shots.n4 .shots-row{display:flex}}
+
+/* provisioning: access model */
+.am{min-width:520px;display:flex;flex-direction:column;gap:6px}
+.am-row{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:6px;align-items:stretch}
+.am-row>span{padding:11px 12px;border-radius:8px;background:var(--pcell);font-size:13.5px;line-height:1.4;color:var(--pi)}
+.am-h>span{background:none;padding:0 12px 4px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--pi3)}
+.am-row .am-role{background:#fff;color:var(--plate);font-weight:500}
+.am-where{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.am-where i{font-style:normal;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid var(--pi2)}
+.am-where i.all{background:#fff;color:var(--plate);border-color:#fff}
+
+/* chapters: numbered sections with a sticky sub-nav, for case studies that cover several projects */
+.cs article{counter-reset:fig chap}
+.cs h2.chapter{counter-increment:chap;scroll-margin-top:120px;padding-top:28px;border-top:1px solid var(--rule);margin-top:56px}
+.cs h2.chapter::before{content:counter(chap,decimal-leading-zero);display:block;margin-bottom:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent)}
+.chapters{position:sticky;top:60px;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -6px 22px;padding:8px 6px;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chapters::-webkit-scrollbar{display:none}
+.chapters a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper-2);
+  color:var(--ink-2);font-size:13px;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.chapters a i{font-style:normal;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)}
+.chapters a:hover,.chapters a.on{border-color:var(--ink);color:var(--ink)}
+.chapters a.on i{color:var(--accent)}
+.cs .chapters + .demo-note{margin-top:0}
+.shots.n2 .shots-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:68%;margin-inline:auto}
+@media (max-width:560px){.shots.n2 .shots-row{max-width:none;display:flex}}
+
+/* Merchant app: terminals table */
+.tm .am-row{grid-template-columns:.7fr 1.1fr 2fr}
+.tm{min-width:600px}

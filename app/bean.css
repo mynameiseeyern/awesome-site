@@ -1,0 +1,7 @@
+/* Coffee bean bullets for lists in case studies and the peek panel (replaces the tick).
+   Element + class selectors so these win over the older .chk stroke rules in globals.css. */
+:root{--bean:#7A4A2A;--bean-crease:#EAD7C1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bean:#B9825A;--bean-crease:#2A1D14}}
+:root[data-theme="dark"]{--bean:#B9825A;--bean-crease:#2A1D14}
+svg.chk.lbean ellipse.bean-body{fill:var(--bean);stroke:none}
+svg.chk.lbean path.bean-crease{fill:none;stroke:var(--bean-crease);stroke-width:1.3;stroke-linecap:round}

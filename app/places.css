@@ -1,0 +1,251 @@
+/* Places-inspired look, layered over globals.css.
+   Reference: Places by Raya (calm stone ground, light serif for names and headlines, quiet grey labels with
+   dark values, one accent used for links). Palette is cooler stone and terracotta rather than beige and brass,
+   dark mode is graphite. Serif is used only for headlines and project names; everything else is Geist. */
+
+:root{
+  --paper:#E9E8E4;        /* stone ground */
+  --paper-2:#F3F2EF;      /* raised card */
+  --ink:#1C1D1F;
+  --ink-2:#55575B;
+  --ink-3:#86888C;
+  --rule:#D5D4CF;
+  --line:#2A2B2E;
+  --accent:#B8441B;       /* terracotta, links and the one primary action */
+  --primary:#1C1D1F;      /* buttons are ink, not colour */
+  --primary-press:#34363A;
+  --pen:#B8441B;
+  /* the pastel tints used by diagrams and sketches, pulled toward the stone ground */
+  --peach:#EAD9CC;--rose:#E7D5D2;--mint:#D6DED7;--lavender:#DCDBE3;--sky:#D3DCE2;--yellow:#E8E0C8;
+  --font-serif:"Newsreader Variable",Georgia,"Times New Roman",serif;
+  --font-mono:var(--font-geist-mono),ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-hand:var(--font-sans);
+  --radius:14px;
+  --shadow:0 24px 48px -12px rgba(28,29,31,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#161718;--paper-2:#202123;--ink:#ECEBE7;--ink-2:#AEAFB2;--ink-3:#808286;--rule:#2E3033;--line:#E4E3DF;
+    --accent:#EE8458;--primary:#ECEBE7;--primary-press:#D2D1CD;--pen:#EE8458;
+    --peach:#33281F;--rose:#33252A;--mint:#212B25;--lavender:#27272F;--sky:#20282E;--yellow:#2F2B1E;
+    --shadow:0 24px 48px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#161718;--paper-2:#202123;--ink:#ECEBE7;--ink-2:#AEAFB2;--ink-3:#808286;--rule:#2E3033;--line:#E4E3DF;
+  --accent:#EE8458;--primary:#ECEBE7;--primary-press:#D2D1CD;--pen:#EE8458;
+  --peach:#33281F;--rose:#33252A;--mint:#212B25;--lavender:#27272F;--sky:#20282E;--yellow:#2F2B1E;
+  --shadow:0 24px 48px -12px rgba(0,0,0,.6);
+}
+
+/* ground: plain stone, no dot grid */
+body,body.ruled,body.plain{background-image:none;font-size:16px}
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+:focus-visible{outline-color:var(--accent)}
+.hand{display:none}
+
+/* nav: name in serif, quiet text links, current one underlined */
+.top{height:64px;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.top .name{font-family:var(--font-serif);font-weight:400;font-size:21px;letter-spacing:-.01em}
+.top ul a,.top ul button{color:var(--ink-3);border-radius:999px}
+.top ul a:hover,.top ul button:hover{background:none;color:var(--ink)}
+
+/* hero: one serif headline, one line of context, one action, the real photo */
+.hero{padding-block:clamp(56px,10vh,96px) clamp(40px,7vh,72px)}
+.hero h1{display:block;font-family:var(--font-serif);font-weight:300;font-size:clamp(38px,5.6vw,58px);line-height:1.06;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+.hero .sub{margin-top:20px;font-size:17px;line-height:1.55;color:var(--ink-2);max-width:44ch}
+.cta{margin-top:30px}
+.portrait{rotate:0deg;border-radius:var(--radius);width:clamp(180px,22vw,250px);aspect-ratio:1;box-shadow:none;background:var(--paper-2)}
+.portrait .photo{opacity:1;object-position:50% 30%}
+.portrait:hover{rotate:0deg;scale:1;background:var(--paper-2)}
+.portrait:hover .photo{opacity:1}
+
+/* buttons: ink pills, one accent never used as a fill */
+.btn{height:44px;padding-inline:20px;border-radius:999px;border-color:var(--rule);background:transparent;font-weight:500}
+.btn:hover{background:var(--paper-2)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--paper)}
+.btn.primary:hover{background:var(--primary-press)}
+.copy{border-radius:999px}
+.copy.done{background:var(--primary);border-color:var(--primary);color:var(--paper)}
+
+/* section headings: serif, no floating notes */
+.sec{border-top:1px solid var(--rule);padding-block:clamp(48px,8vh,88px)}
+.sec h2{font-family:var(--font-serif);font-weight:300;font-size:clamp(28px,3.4vw,36px);letter-spacing:-.015em;line-height:1.1}
+
+/* work: real covers as the card, title in serif below, no chips */
+.grid{margin-top:32px;gap:36px 24px}
+.card{background:none;border-radius:0}
+.card:hover{transform:none}
+.card .thumb{height:auto;aspect-ratio:16/10;border-radius:var(--radius);background:color-mix(in srgb,var(--tint,var(--paper-2)) 70%,var(--paper-2))}
+.card .thumb.photo{background:var(--paper-2)}
+.card .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .thumb img{transform:scale(1.025)}
+.card .body{padding:16px 2px 0}
+.card h3{font-family:var(--font-serif);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1.15;transition:color .3s var(--ease)}
+.card:hover h3{color:var(--accent)}
+.card p{font-size:15px;margin-top:6px;max-width:48ch}
+.card .meta{font-size:13px;margin-top:8px;color:var(--ink-3)}
+.card.featured{flex-direction:column}
+.card.featured .thumb{flex:none;aspect-ratio:16/8.5;min-height:0;border-radius:var(--radius)}
+.card.featured .body{padding:18px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+.card.featured h3{font-size:32px;grid-row:span 2}
+.card.featured p{font-size:16px;margin-top:4px}
+@media (max-width:560px){.card.featured .body{grid-template-columns:1fr}.card.featured h3{font-size:26px}.card.featured .thumb{aspect-ratio:16/10}}
+
+/* peek panel follows the same surfaces */
+.peek{background:var(--paper)}
+.peek h2{font-family:var(--font-serif);font-weight:300;font-size:34px;letter-spacing:-.015em}
+.peek .hero-img{border-radius:var(--radius)}
+.peek .ph{border:0;padding:0;font-size:14px;color:var(--ink-3)}
+
+/* how I work, experience: spacing instead of a rule under every row */
+.todo{border-bottom:0;padding-block:16px}
+.todo h3{font-weight:500}
+.todo .box .tick{stroke:var(--accent)}
+.xp .r{border-bottom:0;padding-block:10px;grid-template-columns:170px 1fr}
+.xp .y{font-size:13.5px}
+.mentoring blockquote{border-left:0;padding-left:0}
+.mentoring blockquote p{font-family:var(--font-serif);font-size:24px;font-weight:300;line-height:1.35;letter-spacing:-.01em}
+.contact .big{font-family:var(--font-serif);font-weight:300;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.015em;max-width:22ch}
+.email{border-bottom-color:var(--rule)}
+.email:hover{border-color:var(--accent);color:var(--accent)}
+.links a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* footer */
+.foot{font-size:13px;color:var(--ink-3)}
+
+/* ---------- case studies ---------- */
+.cs .back{border-radius:999px}
+.cs h1{font-family:var(--font-serif);font-weight:300;font-size:clamp(38px,5.4vw,56px);letter-spacing:-.02em;line-height:1.04}
+.cs h1 span{font-family:var(--font-sans);font-size:clamp(17px,2vw,20px);color:var(--ink-2);margin-top:12px}
+.cs figure{border-radius:var(--radius);background:var(--paper-2)}
+.cs figcaption{font-size:13px}
+.cs .summary{font-size:clamp(18px,2vw,20px);line-height:1.55;color:var(--ink)}
+.cs .impact{background:var(--paper-2);border-radius:var(--radius)}
+.cs .impact h2{font-family:var(--font-sans);font-weight:500;font-size:15px;letter-spacing:0}
+.cs h2{font-family:var(--font-serif);font-weight:300;font-size:clamp(26px,3vw,32px);letter-spacing:-.015em;line-height:1.15;margin-top:56px}
+.cs h3{font-weight:500}
+.cs p a,.cs li a,.cs dd a{color:var(--accent)}
+.cs .ticks .chk .tick{stroke:var(--accent)}
+.cs blockquote.aside{display:block;transform:none;margin:28px 0 0;font-family:var(--font-serif);font-style:italic;font-weight:300;font-size:clamp(22px,2.6vw,27px);line-height:1.3;color:var(--ink);max-width:30ch}
+.cs blockquote.aside::first-letter{text-transform:uppercase}
+.cs .ph{border:1px solid var(--rule);border-radius:var(--radius)}
+.cs .next a{background:var(--paper-2);border-radius:var(--radius)}
+.cs .next a b{font-family:var(--font-serif);font-weight:400;font-size:20px}
+
+/* the label: kept as the coffee nod, set as a quiet spec sheet */
+.bag{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2)}
+.bag::before{display:none}
+.bag .lot{font-family:var(--font-mono);font-weight:400;border:0;padding:0;letter-spacing:.08em;color:var(--ink-3)}
+.bag-rows div{border-bottom:0;padding:5px 0}
+.bag-rows dt,.bag .k,.recipe dt{font-family:var(--font-mono);font-weight:400;font-size:10.5px;letter-spacing:.08em}
+.bag-notes .notes-line{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.bag-blend li{grid-template-columns:1fr auto}
+.bag-blend li b{font-weight:400;color:var(--ink)}
+.recipe{background:none;border-top:1px solid var(--rule);border-radius:0;padding:20px 0 0}
+.recipe h2{font-family:var(--font-serif);font-weight:300;font-size:26px;margin:0}
+.recipe dl div{border-top:0;padding-top:4px}
+
+/* decision cards, diagrams, process: same surfaces and accent */
+.cs .decision{border:1px solid var(--rule);background:var(--paper-2);border-radius:var(--radius)}
+.cs .decision dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em}
+.dg-head h3,.process-head h3{font-family:var(--font-serif);font-weight:400;font-size:22px;letter-spacing:-.01em}
+.dg svg .pen,.process .art svg .pen{stroke:var(--accent)}
+.process .n{border-color:var(--ink-3);color:var(--ink-2);font-size:12px;font-family:var(--font-mono)}
+.pd-chips i.pick{border-color:var(--accent)}
+.bp-stages span,.pd-h span{font-family:var(--font-mono);font-size:10.5px}
+/* nav spans the window so its backdrop isn't a box the width of the column */
+.top.col{width:100%;padding-inline:max(20px,calc((100% - 760px) / 2))}
+/* case study pages: the nav lines up with the wider reading column plus label */
+.top.col.wide{padding-inline:max(20px,calc((100% - 1100px) / 2))}
+@media (max-width:1099px){.top.col.wide{padding-inline:max(20px,calc((100% - 760px) / 2))}}
+/* very wide covers (e.g. Picasso) sit inside the frame instead of being cropped */
+.card .thumb.wide img{object-fit:contain;padding:6%}
+/* one serif headline per section: the contact line drops to body size */
+.contact .big{font-family:var(--font-sans);font-weight:400;font-size:clamp(18px,2vw,21px);letter-spacing:-.005em;line-height:1.5;color:var(--ink-2);max-width:34ch}
+@media (max-width:820px){.hero-grid .portrait{display:block;width:112px;order:-1;margin-bottom:8px}}
+/* demo-data note: on the home page and under every case study's opening */
+.demo-note{margin:10px 0 0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;line-height:1.55;color:var(--ink-3);max-width:60ch}
+.cs p.demo-note{margin:-14px 0 24px;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
+
+/* hero: a cup on the desk beside the portrait. Tap it for the next order. */
+.portrait-wrap{position:relative;justify-self:end}
+.coffee{position:absolute;left:-58px;bottom:-34px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;
+  opacity:0;translate:0 10px;transition:opacity .7s var(--ease) .55s,translate .7s var(--ease) .55s}
+.ld.in~.coffee{opacity:1;translate:0 0}
+.brew{position:relative;width:104px;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;
+  -webkit-tap-highlight-color:transparent;transition:rotate .5s var(--ease),scale .3s var(--ease)}
+.brew svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(60,40,25,.16)) drop-shadow(0 1px 2px rgba(60,40,25,.12))}
+.brew .saucer{fill:#fff;stroke:rgba(0,0,0,.06)}
+.brew .saucer-ring{fill:none;stroke:rgba(0,0,0,.05)}
+.brew:hover{rotate:-8deg}
+.brew:active{scale:.96}
+.brew:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.brew .drink{transform-box:fill-box;transform-origin:center;animation:brew-pour .9s var(--ease) both}
+.brew.small .drink{scale:.86}
+.brew.drinking .drink{animation:brew-sip .6s var(--ease) both}
+@keyframes brew-pour{from{scale:.2;opacity:.2}to{scale:1;opacity:1}}
+.brew.small .drink{animation-name:brew-pour-s}
+@keyframes brew-pour-s{from{scale:.2;opacity:.2}to{scale:.86;opacity:1}}
+@keyframes brew-sip{to{scale:.05;opacity:0}}
+.brew-steam{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none}
+.brew-steam i{position:absolute;bottom:0;width:7px;height:46px;border-radius:99px;margin-left:-3.5px;
+  background:linear-gradient(to top,transparent,color-mix(in srgb,var(--ink-3) 40%,transparent) 45%,transparent);
+  filter:blur(3px);opacity:0;animation:brew-steam 3.6s ease-in-out infinite}
+.brew-steam i:nth-child(1){left:-12px;animation-delay:0s}
+.brew-steam i:nth-child(2){left:0;animation-delay:1.2s;height:56px}
+.brew-steam i:nth-child(3){left:12px;animation-delay:2.4s}
+@keyframes brew-steam{0%{opacity:0;translate:0 10px;scale:1 .6}30%{opacity:.9}60%{translate:5px -26px}100%{opacity:0;translate:-4px -52px;scale:1.4 1.1}}
+.brew.drinking .brew-steam i{animation-play-state:paused;opacity:0}
+.coffee-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.coffee-tag span{color:var(--ink-2);margin-right:4px}
+@media (max-width:820px){.portrait-wrap{justify-self:start;order:-1;margin-bottom:8px}.portrait-wrap .portrait{order:0;margin-bottom:0}
+  .coffee{left:auto;right:-96px;bottom:-14px;align-items:flex-start}.brew{width:76px}}
+/* latte art, poured: the stream lands, milk spreads, then a drag-through shapes it */
+.latte .stream{opacity:0;transform-box:fill-box;transform-origin:center}
+.latte .through{stroke-dasharray:1;stroke-dashoffset:0}
+.latte.heart .through{opacity:0}
+.latte .milk,.latte .tl{transform-box:fill-box;transform-origin:center}
+.latte.heart .milk{animation:milk-grow 1.15s cubic-bezier(.2,.7,.3,1) .25s both}
+.latte.heart .stream{animation:stream-heart 2.3s ease-in-out .2s both}
+.latte.heart .through{animation:through-heart 2.3s ease-in-out .2s both}
+@keyframes milk-grow{0%{scale:.05;opacity:0}10%{opacity:1}70%{scale:1.03}100%{scale:1;opacity:1}}
+@keyframes stream-heart{0%{opacity:0;scale:.4}6%{opacity:1;scale:1}30%{scale:1.15}50%{scale:.9}58%{translate:0 0;scale:1;opacity:1}
+  80%{translate:0 17px;scale:.6;opacity:1}88%,100%{translate:0 18px;scale:.2;opacity:0}}
+@keyframes through-heart{0%,56%{stroke-dashoffset:1;opacity:.9}78%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.latte.tulip .tl.a{animation:tl-a 2.5s cubic-bezier(.3,.6,.3,1) .25s both}
+.latte.tulip .tl.b{animation:tl-b 2.5s cubic-bezier(.3,.6,.3,1) .25s both}
+.latte.tulip .tl.c{animation:tl-c 2.5s cubic-bezier(.3,.6,.3,1) .25s both}
+.latte.tulip .stream{animation:stream-tulip 2.5s ease-in-out .2s both}
+.latte.tulip .through{animation:through-tulip 2.5s ease-in-out .25s both}
+@keyframes tl-a{0%{scale:.08;translate:0 25px;opacity:0}4%{opacity:1}22%{scale:.9;translate:0 25px}30%{scale:.92;translate:0 25px}
+  48%{scale:1;translate:0 12px}62%{translate:0 12px}84%,100%{scale:1;translate:0 0;opacity:1}}
+@keyframes tl-b{0%,29%{scale:.08;translate:0 13px;opacity:0}32%{opacity:1}50%{scale:.95;translate:0 13px}62%{translate:0 13px}84%,100%{scale:1;translate:0 0;opacity:1}}
+@keyframes tl-c{0%,61%{scale:.08;opacity:0}64%{opacity:1}86%,100%{scale:1;opacity:1}}
+@keyframes stream-tulip{0%{opacity:0;scale:.4}4%{opacity:1;scale:1}22%{opacity:1}26%{opacity:.15;scale:.5}31%{opacity:1;scale:1}
+  56%{opacity:1}59%{opacity:.15;scale:.5}64%{opacity:1;scale:1}84%{opacity:1;translate:0 0}92%,100%{opacity:0;translate:0 9px;scale:.3}}
+@keyframes through-tulip{0%,84%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+/* rosetta, swan, rabbit: pieces pop in on a stagger (--d), lines draw, ears pull up */
+.latte .pop,.latte .ear{transform-box:fill-box;transform-origin:center}
+.latte .pop{animation:brew-pop .5s cubic-bezier(.2,.7,.3,1) var(--d,0s) both}
+.latte .pop.slow{animation-duration:.95s}
+.latte .ear{transform-origin:50% 100%;animation:brew-ear .45s cubic-bezier(.3,.6,.3,1) var(--d,0s) both}
+.latte .draw{stroke-dasharray:1;stroke-dashoffset:0;animation:brew-draw .45s ease-in-out var(--d,0s) both}
+@keyframes brew-pop{0%{scale:.05;opacity:0}30%{opacity:1}100%{scale:1;opacity:1}}
+@keyframes brew-ear{0%{scale:.9 0;opacity:0}20%{opacity:1}100%{scale:1 1;opacity:1}}
+@keyframes brew-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.latte .stream.rise{animation:stream-rise 1.6s ease-in-out .25s both}
+@keyframes stream-rise{0%{opacity:0;scale:.4}6%{opacity:1;scale:1}20%{translate:-1.3px -6px}35%{translate:1.3px -13px}50%{translate:-1.3px -19px}
+  65%{translate:1.3px -26px}82%{translate:0 -34px;opacity:1}100%{translate:0 -36px;opacity:0;scale:.3}}
+.latte .stream.sit{animation:stream-sit 1.9s ease-in-out .2s both}
+@keyframes stream-sit{0%{opacity:0;scale:.4}6%{opacity:1;scale:1}35%{scale:1.2}55%{scale:.9}80%{opacity:1;scale:1}100%{opacity:0;scale:.3}}
+@media (prefers-reduced-motion:reduce){.brew .drink,.latte *{animation:none}.brew-steam{display:none}.coffee{transition:none}}
+
+/* previous and next case study: two cards from the home grid */
+.case-nav{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule)}
+.case-nav .grid{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-nav .case-nav-next:only-child{grid-column:2}
+.case-nav-dir{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.case-nav .card h3{font-size:22px}
+.case-nav .card p{font-size:14.5px}
+@media (max-width:560px){.case-nav .grid{grid-template-columns:1fr}.case-nav .case-nav-next:only-child{grid-column:auto}}

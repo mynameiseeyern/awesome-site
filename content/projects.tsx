@@ -19,22 +19,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "dibby",
+    title: "Dibby",
+    blurb: "My own social app for group plans that actually happen, taken from idea to App Store on my own.",
+    notes: ["No app to join", "0 to 1", "Web and iOS"],
+    company: "Personal project",
+    years: "2026",
+    role: "Founder, designer and engineer",
+    lead:
+      "A group-planning app for uni students and Gen Z. Make a plan, drop one link in the group chat, and your mates vote and say they're in with no app or account. I did the research, product calls, design system, brand, code and launch.",
+    did: [
+      "What to build, what to leave out, and the launch",
+      "Every screen on the web and iPhone, plus the shared colours and parts",
+      "Brand, Dibby the character and the launch film",
+      "The website and the iPhone and Android app, in code",
+    ],
+    tint: "yellow",
+    href: "/work/dibby",
+    Sketch: () => (
+      <svg viewBox="0 0 380 170" aria-hidden="true">
+        <rect className="fill" x="146" y="18" width="88" height="134" rx="12" />
+        <path d="M160 46h44M160 60h58M160 74h30" />
+        <rect className="fill" x="160" y="122" width="60" height="16" rx="5" />
+        <rect className="fill" x="52" y="44" width="70" height="26" rx="8" />
+        <rect className="fill" x="258" y="80" width="70" height="26" rx="8" />
+        <path d="M62 57h40M268 93h34" />
+        <circle cx="300" cy="44" r="7" />
+      </svg>
+    ),
+  },
+  {
     slug: "clarion",
     title: "Clarion",
-    blurb: "An endpoint widget plus a fleet dashboard for contact-centre IT, on IR's Iris AI platform.",
-    notes: ["Fleet visibility","Alert states","Shipped React"],
+    blurb: "A desktop app that tells call-centre agents if they're ready for calls, and a dashboard for IT.",
+    notes: ["Plain-language states","See every computer","Built in React"],
     company: "Integrated Research",
     years: "2026",
     role: "Sole product designer, design engineering",
     lead:
-      "A new cloud product on IR's Iris AI platform for contact-centre IT: a widget that lives on every endpoint, and a fleet dashboard that shows admins the health of all of them at once. I own it from problem framing to shipped React.",
+      "A new cloud product from IR for call centres. A small app on each agent's computer says whether they're ready for calls, and a dashboard shows IT which computers need help. I designed it and built it in React.",
     did: [
-      "Telemetry alert states and degraded-connectivity behaviour",
-      "User management flows, including deactivation and deletion logic",
-      "UX copy and error states for the widget install page",
-      "Shipped in React, Next.js and Tailwind on shadcn/ui",
+      "Every state of the desktop app, including reconnecting and waiting for data",
+      "Managing users, including deactivating and deleting them",
+      "The words and error messages for installing the app",
+      "Built in React and Next.js on Picasso",
     ],
     tint: "sky",
+    href: "/work/clarion",
     Sketch: () => (
       <svg viewBox="0 0 380 170" aria-hidden="true">
         <rect className="fill" x="40" y="30" width="180" height="110" rx="5" />
@@ -48,18 +79,18 @@ export const projects: Project[] = [
   {
     slug: "picasso",
     title: "Picasso design system",
-    blurb: "IR's first design system: OKLCH tokens, a shadcn component library and multibrand theming.",
-    notes: ["OKLCH tokens","Multibrand","Handoff"],
+    blurb: "IR's first design system: shared colours, ready-made parts and room for more than one brand.",
+    notes: ["One set of colours","More than one brand","Made with engineers"],
     company: "Integrated Research",
     years: "2026",
-    role: "Design ops lead, author of tokens and components",
+    role: "Only designer, wrote the colours, parts and docs",
     lead:
-      "IR's first design system, built from zero. An OKLCH token architecture, a shadcn-based component library and a design-to-engineering handoff that lets every product theme off one token set. Multibrand-ready from day one.",
+      "IR's first design system, built from nothing. Every product uses the same colours and ready-made parts, so they look like one company, and adding another brand takes a few choices rather than a rebuild.",
     did: [
-      "OKLCH primitive and semantic token architecture",
-      "Component library with Figma variables mapped to code",
-      "Design-to-engineering handoff conventions",
-      "Token sync across Clarion, the provisioning portal and future products",
+      "A colour system that keeps text readable in every brand",
+      "A library of parts that matches between Figma and code",
+      "A shared way of handing designs over to engineering",
+      "Keeping Clarion, the provisioning portal and future products in step",
     ],
     tint: "lavender",
     href: "/work/picasso",
@@ -76,19 +107,20 @@ export const projects: Project[] = [
   {
     slug: "provisioning-portal",
     title: "Provisioning portal",
-    blurb: "The internal control plane DevSecOps uses to stand up and manage customer tenants.",
-    notes: ["Tenant lifecycle","Shared control plane","DevSecOps"],
+    blurb: "Two consoles for the Iris platform: IR provisions a customer, then the customer runs their own access.",
+    notes: ["Customer setup","One place for every product","Access by group"],
     company: "Integrated Research",
     years: "2026",
     role: "Product designer, working directly with DevSecOps",
     lead:
-      "The internal portal DevSecOps uses to stand up and manage customer tenants. A shared control plane across all of IR's cloud products, so the same flows serve every product rather than being rebuilt per team.",
+      "The tool IR's DevSecOps team uses to set up and look after customers, plus the admin console customers use themselves. It's shared across all of IR's cloud products, so each team doesn't have to build its own.",
     did: [
-      "Tenant lifecycle from creation to retirement",
+      "Setting customers up and looking after them, start to finish",
       "Subscription expiry states and labels",
-      "Admin permissions and audit visibility",
+      "Admin permissions and an audit log",
     ],
     tint: "mint",
+    href: "/work/provisioning-portal",
     Sketch: () => (
       <svg viewBox="0 0 380 170" aria-hidden="true">
         <rect className="fill" x="40" y="34" width="300" height="104" rx="5" />
@@ -100,22 +132,53 @@ export const projects: Project[] = [
     ),
   },
   {
+    slug: "iris",
+    title: "Iris AI chat",
+    blurb: "Why operators couldn't trust IR's AI chat, four questions to fix it, and a prototype of what better looks like.",
+    notes: ["Trust in AI", "Evidence first", "Prototype"],
+    company: "Integrated Research",
+    years: "2026",
+    role: "Product designer: testing, workshop and prototype",
+    lead:
+      "An open-ended look at Iris, the AI chat inside Prognosis. I tested it like an operator, checked every answer against the page, and found the real problem was trust, not missing features. The product managers ranked four themes, and I built a clickable prototype of the fixes.",
+    did: [
+      "Operator-style testing, re-tested to rule out demo data",
+      "Four themes written as operators' questions",
+      "Ranking workshop for product managers",
+      "Clickable prototype and a shared failure checklist",
+    ],
+    tint: "rose",
+    href: "/work/iris",
+    Sketch: () => (
+      <svg viewBox="0 0 380 170" aria-hidden="true">
+        <rect className="fill" x="40" y="30" width="190" height="110" rx="5" />
+        <path d="M40 50h190M58 70h80M58 86h110M58 102h64" />
+        <rect className="fill" x="248" y="30" width="92" height="110" rx="5" />
+        <rect className="fill" x="276" y="44" width="54" height="16" rx="8" />
+        <rect className="fill" x="258" y="70" width="72" height="40" rx="5" />
+        <path d="M266 82h48M266 94h30" />
+        <circle cx="266" cy="124" r="5" />
+      </svg>
+    ),
+  },
+  {
     slug: "westpac-health-claiming",
-    title: "Westpac health claiming",
-    blurb: "A regulated health claims flow on the payment terminal, designed end to end.",
-    notes: ["Regulated flow","Accessibility","Discovery"],
+    title: "Westpac Health: Claim Now",
+    blurb: "A brand new health claiming app on Westpac's payment terminals, built to compete with HICAPS.",
+    notes: ["Brand new product","Research","Designed for failure"],
     company: "mx51",
     years: "2023 - 2025",
     role: "Lead product designer",
     lead:
-      "Westpac's health claims solution, designed end to end: discovery with clinics, customers and health funds, then interaction design, prototyping and delivery in a domain where compliance and accessibility both had to hold without hurting usability.",
+      "Westpac's health claiming app for the front desk, designed end to end. I started with research and workshops, designed every claiming flow, and worked with engineering through to the first release, keeping it compliant and accessible without making it slower to use.",
     did: [
-      "Discovery interviews and workshops with clinics and health funds",
-      "Terminal and merchant app flows for claiming and settlement",
-      "Usability testing and session replay analysis",
-      "Delivery alongside engineering through to release",
+      "Interviews and workshops with clinics and health funds",
+      "Every claiming and settlement flow on the terminal",
+      "Usability testing and watching recordings of real sessions",
+      "Working with engineering through to release",
     ],
     tint: "rose",
+    href: "/work/westpac-health-claiming",
     Sketch: () => (
       <svg viewBox="0 0 380 170" aria-hidden="true">
         <rect className="fill" x="146" y="18" width="88" height="140" rx="12" />
@@ -128,13 +191,13 @@ export const projects: Project[] = [
   {
     slug: "chameleon",
     title: "Chameleon design system",
-    blurb: "One white-labelled library serving CBA, Westpac and Till Payments.",
-    notes: ["Consistency","Half-day onboarding","WCAG 2.1"],
+    blurb: "One design system that let CBA, Westpac and Till Payments each keep their own brand.",
+    notes: ["Consistency","Half-day setup","Accessible by default"],
     company: "mx51",
     years: "2022 - 2026",
-    role: "Built and maintained across two squads",
+    role: "Built and looked after across two teams",
     lead:
-      "mx51's white-labelled design system, serving CBA, Westpac and Till Payments from one library. Tokens, components, patterns and contribution guidelines that let three brands share one codebase without looking like each other.",
+      "mx51's design system, shared by CBA, Westpac and Till Payments. One set of colours, parts and guidelines meant three brands could share the same code without looking alike.",
     did: ["Multi-brand token model and theming", "Component and pattern library", "Contribution guidelines for other teams"],
     tint: "yellow",
     href: "/work/chameleon",
@@ -153,20 +216,21 @@ export const projects: Project[] = [
   {
     slug: "merchant-experience-app",
     title: "Merchant experience app",
-    blurb: "Tipping, receipts and stored advice on the terminal. About 60% more feature usage, 30% fewer tickets.",
+    blurb: "Tipping, receipts and offline payments on the terminal. About 60% more use and 30% fewer support tickets.",
     notes: ["Tipping","Receipts","Fewer tickets"],
     company: "mx51",
     years: "2022 - 2025",
-    role: "Lead IC across two squads",
+    role: "Lead designer across two teams",
     lead:
-      "Merchant-facing work on the Android terminal app: tipping and tip limits, receipts settings, stored advice and the surrounding UX copy. Shipped features saw around 60% more usage and related support tickets fell by about 30%.",
+      "Work on the Android app businesses use on their payment terminals: tipping and tip limits, receipt settings, offline payments and the words around them. The features we shipped were used about 60% more, and related support tickets fell by about 30%.",
     did: [
-      "Tipping and tip-limit flows",
-      "Receipts settings and stored advice UI",
-      "UX copy across the terminal",
-      "About 60% lift in feature usage, 30% fewer related support tickets",
+      "Tipping and tip limits",
+      "Receipt settings and offline payments",
+      "Clearer wording across the terminal",
+      "About 60% more use, 30% fewer related support tickets",
     ],
     tint: "peach",
+    href: "/work/merchant-experience-app",
     Sketch: () => (
       <svg viewBox="0 0 380 170" aria-hidden="true">
         <rect className="fill" x="130" y="18" width="120" height="136" rx="10" />
@@ -183,12 +247,12 @@ export const projects: Project[] = [
     slug: "xoda",
     title: "XODA",
     blurb: "Rebranding Zenbly as XODA and simplifying a health-business platform, as its first designer.",
-    notes: ["Simplicity","Faster onboarding","Deals closed"],
+    notes: ["Simplicity","Faster setup","Deals closed"],
     company: "Zenbly / XODA",
     years: "2022",
     role: "Lead designer, first and only designer",
     lead:
-      "XODA brings operations, finances, marketing and people management into one platform for health businesses. I led the rebrand from Zenbly, simplified the product, built the design system and prototyped the integrations sales used to close deals.",
+      "XODA puts bookings, money, marketing and staff for health businesses in one place. I led the rename from Zenbly, simplified the product, built the design system and made the prototypes sales used to close deals.",
     did: ["Simplified navigation and single-job screens, onboarding about 80% faster", "Website booking integration prototype, built in two days", "Design system on Tailwind tints, Roobert and Nunito", "Weekly design digest for the whole company"],
     tint: "mint",
     href: "/work/xoda",

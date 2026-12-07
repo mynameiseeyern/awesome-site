@@ -6,11 +6,10 @@ export function Experience() {
       <h2 id="experience">Experience</h2>
       <div className="xp rv">
         {site.experience.map((r) => (
-          <div className={`r${r.current ? " now" : ""}`} key={r.when + r.role}>
+          <div className="r" key={r.when + r.role}>
             <span className="y">{r.when}</span>
             <div>
               <b>
-                {r.current && <span className="hand">current</span>}
                 {r.role}
               </b>{" "}
               <span>{r.where}</span>
@@ -42,7 +41,7 @@ export function Mentoring() {
   return (
     <section className="sec col mentoring">
       <h2 id="mentoring">
-        Mentoring <span className="hand">free, 15 minutes</span>
+        Mentoring
       </h2>
       <p className="rv">{site.mentoring.intro}</p>
       <blockquote className="rv">

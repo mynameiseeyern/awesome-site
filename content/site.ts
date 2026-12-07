@@ -6,25 +6,29 @@ export const site = {
   url: "https://eeyernng.com",
   location: "Sydney, Australia",
   hero: {
-    lede: "I design products end to end, then write the React that ships them.",
-    sub: "Principal Product Designer at Integrated Research in Sydney. Design systems, gnarly enterprise flows, and the copy in between.",
+    lede: "I make complicated products feel simple.",
+    sub: "Product designer in Sydney and coffee enthusiast, hence the bag labels on every project. Most recently Principal at Integrated Research. Design systems, payments and health claiming, and I build what I design.",
   },
   how: [
     {
-      title: "Design and build in the same loop",
-      body: "I ship production React, Next.js and Tailwind on a shadcn component library instead of handing over mockups. The design is done when it runs.",
+      title: "Start with the problem",
+      body: "I work with product owners on clear requirements: what we're solving for, and why, before anything gets drawn.",
     },
     {
-      title: "Make the product call in the room",
-      body: "Deactivation logic, alert states, what happens when connectivity drops: I work those out with product owners and engineers, and write the copy while I'm there.",
+      title: "Explore, then converge",
+      body: "Concepts go back and forth until we've mapped the best possible experience. Feedback happens on the canvas, in person and in our internal tools.",
     },
     {
-      title: "Ticket to prototype in hours",
-      body: "Claude Code and the Figma MCP are part of the daily loop, so the team reviews working behaviour the same day rather than a picture of it.",
+      title: "Prove it in code",
+      body: "I double down on prototypes that show the actual experience in code, edge cases included. Workshops speed run the review, so decisions get made in the same meeting.",
     },
   ],
+  howBase: {
+    title: "On a design system agents can read",
+    body: "All of it sits on a robust design system: in parity with the codebase, flexible enough to grow, and readable by AI agents. Built in close partnership with engineering.",
+  },
   experience: [
-    { when: "Apr 2026 - now", role: "Principal Product Designer", where: "at Integrated Research (ASX: IRI)", current: true },
+    { when: "Apr - Nov 2026", role: "Principal Product Designer", where: "at Integrated Research (ASX: IRI)" },
     { when: "Jun 2022 - Mar 2026", role: "Senior Product Designer", where: "at mx51, Series B fintech" },
     { when: "Feb - Jun 2022", role: "Founding Designer / Product Owner", where: "at Zenbly / XODA" },
     { when: "Feb 2021 - Feb 2022", role: "UX Growth and Marketing Lead", where: "at WithYouWithMe" },

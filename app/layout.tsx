@@ -1,34 +1,44 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
-import "@fontsource-variable/caveat";
+import { GeistMono } from "geist/font/mono";
+import "@fontsource-variable/newsreader";
 import "./globals.css";
+import "./places.css";
+import "./card-art.css";
+import "./plates.css";
+import { PageGround } from "@/components/PageGround";
 import { Sounds } from "@/components/Sounds";
 
-// Fonts ship with the build (no Google Fonts request at runtime): Geist from the geist package,
-// Caveat from Fontsource. Both expose a CSS variable / family that globals.css maps into --font-sans and --font-hand.
+// Fonts ship with the build (no Google Fonts request at runtime): Geist and Geist Mono from the geist package,
+// Newsreader from Fontsource. places.css maps them into --font-sans, --font-mono and --font-serif.
 const geist = GeistSans;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eeyernng.com"),
   title: "Ee Yern Ng",
   description:
-    "Principal Product Designer in Sydney. I design products end to end, then write the React that ships them.",
+    "Product designer in Sydney. I make complicated products feel simple, and I build what I design.",
   openGraph: {
     title: "Ee Yern Ng",
-    description: "Product designer who ships the code. Design systems, enterprise flows, and the copy in between.",
+    description: "Product designer in Sydney. Design systems, payments and health claiming, and I build what I design.",
     url: "https://eeyernng.com",
     siteName: "Ee Yern Ng",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ee Yern Ng, illustrated portrait" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
-  icons: { icon: "/favicon.svg" },
+  twitter: { card: "summary_large_image" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "48x48" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBFBF9" },
-    { media: "(prefers-color-scheme: dark)", color: "#191919" },
+    { media: "(prefers-color-scheme: light)", color: "#E9E8E4" },
+    { media: "(prefers-color-scheme: dark)", color: "#161718" },
   ],
 };
 
@@ -37,11 +47,12 @@ const themeInit = `(function(){try{var t=localStorage.getItem('eyn-theme');if(t)
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={geist.variable} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body>
+        <PageGround />
         <Sounds />
         {children}
       </body>

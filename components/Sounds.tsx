@@ -16,8 +16,10 @@ export function Sounds() {
       if (el.classList.contains("card")) return play("select");
       if (el.closest(".top nav")) return play("nav");
       if (el.classList.contains("copy")) return play("copy");
-      if (el.closest(".pic-control")) return play("tick");
-      if (el.closest(".pic-swatches")) return play("copy");
+      if (el.matches('[role="tab"]')) return play("tick");
+      if (el.closest(".pic-control, .lab-dock-tabs, .lab-dock-brands")) return play("tick");
+      if (el.closest(".pic-swatches") || el.classList.contains("lab-copy")) return play("copy");
+      if (el.classList.contains("brew")) return play("select");
       if (el.classList.contains("close") || el.classList.contains("scrim")) return play("close");
       if (el.matches("label")) return; // handled by change below
       play("tap");
@@ -33,7 +35,6 @@ export function Sounds() {
         window.dispatchEvent(new Event("eyn-sound-change"));
         return;
       }
-      if (/^[gtc]$/i.test(e.key)) play("tick");
       if (e.key === "Escape") play("close");
     };
     document.addEventListener("click", onClick, true);
