@@ -1,4 +1,5 @@
 import { ThemeToggle } from "./ThemeToggle";
+import { SoundToggle } from "./Sounds";
 import { site } from "@/content/site";
 
 export function Nav() {
@@ -13,6 +14,7 @@ export function Nav() {
           <li><a href="/#how">How I work</a></li>
           <li><a href="/#experience">Experience</a></li>
           <li><a href="/#contact">Contact</a></li>
+          <li><SoundToggle /></li>
           <li><ThemeToggle /></li>
         </ul>
       </nav>

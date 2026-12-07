@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { toggleTheme } from "./theme";
+import { play } from "./sound";
 import { site } from "@/content/site";
 
 // Footer plus every easter egg: C for a handful of coffee beans, G to change the paper, T for the theme,
@@ -43,6 +44,7 @@ export function Footer() {
       b.style.animationDelay = `${i * 70}ms, ${3200 + i * 70 + Math.random() * 800}ms`;
       b.innerHTML = BEAN;
       document.body.appendChild(b);
+      setTimeout(() => play("pop"), i * 70 + 120);
       beansAlive.current++;
       b.addEventListener("animationend", (e) => {
         if (e.animationName === "bean-out") {
@@ -95,7 +97,7 @@ export function Footer() {
         <div style={{ display: "grid", gap: 6 }}>
           <span>{site.name}, {new Date().getFullYear()}</span>
           <span>
-            Press <kbd>C</kbd> for coffee beans, <kbd>G</kbd> to change the paper, <kbd>T</kbd> for the theme
+            Press <kbd>C</kbd> for coffee beans, <kbd>G</kbd> to change the paper, <kbd>T</kbd> for the theme, <kbd>S</kbd> for sound
           </span>
         </div>
         <button ref={cupRef} className={`cup${sip ? " sip" : ""}`} type="button" aria-label="Pour a coffee" title="Pour a coffee" onClick={onCup}>

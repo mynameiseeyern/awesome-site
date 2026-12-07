@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/content/projects";
 import Link from "next/link";
 import { Crayon } from "./Crayon";
+import { play } from "./sound";
 
 const Check = () => (
   <svg className="chk" viewBox="0 0 18 18" aria-hidden="true">
@@ -19,6 +20,7 @@ export function Work() {
   const show = (p: Project) => {
     lastFocus.current = document.activeElement as HTMLElement;
     setOpen(p);
+    play("open");
   };
   const hide = () => {
     setOpen(null);

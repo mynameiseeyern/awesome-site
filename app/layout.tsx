@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import "@fontsource-variable/caveat";
 import "./globals.css";
+import { Sounds } from "@/components/Sounds";
 
 // Fonts ship with the build (no Google Fonts request at runtime): Geist from the geist package,
 // Caveat from Fontsource. Both expose a CSS variable / family that globals.css maps into --font-sans and --font-hand.
@@ -40,7 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Sounds />
+        {children}
+      </body>
     </html>
   );
 }
